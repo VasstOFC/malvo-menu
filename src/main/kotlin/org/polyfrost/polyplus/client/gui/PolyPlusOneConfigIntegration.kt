@@ -107,16 +107,9 @@ object PolyPlusOneConfigIntegration {
     }
 
     @JvmStatic
-    fun openCosmetics() = OneConfigUI.open(wardrobePage)
+    fun openCosmetics() = Unit
 
-    fun openCosmeticsFromKeybind() {
-        val screen = ClientPlatform.currentScreen()
-        if (screen is PolyPlusLobbyScreen) {
-            screen.showPage(LobbyPage.Wardrobe)
-        } else if (screen == null || screen is TitleScreen || MainMenuReplacement.isMenu(screen)) {
-            openCosmetics()
-        }
-    }
+    fun openCosmeticsFromKeybind() = Unit
 
     @JvmStatic
     fun openMods() = OneConfigUI.open(MODS_PAGE)

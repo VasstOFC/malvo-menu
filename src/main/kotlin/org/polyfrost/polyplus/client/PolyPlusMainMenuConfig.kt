@@ -83,7 +83,7 @@ object PolyPlusMainMenuConfig : Config(
         description = "Hide the Wardrobe tab in the lobby.",
         subcategory = "Elements",
     )
-    var hideMainMenuCosmetics = false
+    var hideMainMenuCosmetics = true
 
     @JvmStatic
     @Switch(

@@ -587,7 +587,6 @@ private fun RightColumn(modifier: Modifier, screen: Screen, onAccounts: () -> Un
             SocialPill(screen, Modifier.fillMaxWidth())
         }
         if (!PolyPlusMainMenuConfig.hideMainMenuCosmetics) {
-            WardrobePill(Modifier.fillMaxWidth())
         }
     }
 }

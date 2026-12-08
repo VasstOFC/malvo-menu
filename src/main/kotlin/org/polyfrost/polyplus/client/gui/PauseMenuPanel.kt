@@ -335,7 +335,6 @@ object PauseMenuPanel {
                 buttonIcons += buttonIcon(icon, x, y, layout.width, label, text)
             }
             layout.socialY?.let { y -> addIconButton("Social", "social", layout.x, y) { openSocial(screen) } }
-            addIconButton("Wardrobe", "wardrobe", layout.x, layout.wardrobeY) { openWardrobe(screen) }
             layout.hostWorldY?.let { y ->
                 addIconButton(Component.translatable("polyplus.hostWorld").string, "host-world", layout.x, y) { openHostWorld(screen) }
             }
