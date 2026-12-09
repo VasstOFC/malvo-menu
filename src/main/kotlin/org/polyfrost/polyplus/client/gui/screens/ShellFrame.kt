@@ -2,6 +2,8 @@
 
 package org.polyfrost.polyplus.client.gui.screens
 
+import org.polyfrost.polyplus.client.i18n.trp
+
 import org.polyfrost.design.ui.ExperimentalDesignUiApi
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.animateFloatAsState
@@ -160,7 +162,7 @@ internal fun ShellPanel(
                     tooltipPlacement = TooltipPlacement.BelowEnd,
                 )
             }
-            if (close) IconButton(SOCIAL_ASSETS + "x-close.svg", "Close", onBack, tooltipPlacement = TooltipPlacement.BelowEnd)
+            if (close) IconButton(SOCIAL_ASSETS + "x-close.svg", trp("Close"), onBack, tooltipPlacement = TooltipPlacement.BelowEnd)
         }
         if (switch != null && switch.switchHint && !VanillaScreenHint.dismissed) SwitchHint()
         CompositionLocalProvider(LocalVanillaSwitch provides null) {
@@ -185,7 +187,7 @@ private fun SwitchHint() {
             overflow = TextOverflow.Ellipsis,
             softWrap = false,
         )
-        TextButton("Open", PolyPlusOneConfigIntegration::openScreensSettings, style = ControlStyle.Ghost, size = ControlSize.Compact)
+        TextButton(trp("Open"), PolyPlusOneConfigIntegration::openScreensSettings, style = ControlStyle.Ghost, size = ControlSize.Compact)
         IconButton(
             SOCIAL_ASSETS + "x-close.svg",
             "Got it",

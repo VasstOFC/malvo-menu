@@ -2,6 +2,8 @@
 
 package org.polyfrost.polyplus.client.gui.lobbyshell
 
+import org.polyfrost.polyplus.client.i18n.trp
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -66,9 +68,9 @@ private val ServerIconSize = 28.dp
 private val ServerSelectWidth = 150.dp
 
 private fun modeLabel(mode: SceneMode): String = when (mode) {
-    SceneMode.AUTOMATIC -> "Automatic"
-    SceneMode.PICK -> "Pick"
-    SceneMode.FOLLOW_SERVER -> "Follow server"
+    SceneMode.AUTOMATIC -> trp("Automatic")
+    SceneMode.PICK -> trp("Pick")
+    SceneMode.FOLLOW_SERVER -> trp("Follow server")
 }
 
 @Composable
@@ -96,14 +98,14 @@ internal fun SceneSection(lobby: LobbyShell, state: CustomizeState) {
         SceneGroupLabel("Your scenes")
         val own = ownTiles(selected)
         val bundled = LobbySceneStore.bundledScenes
-        if (own.isEmpty()) PanelHint("Spots you capture show up here") else SceneTileGrid(own, selected, !following)
+        if (own.isEmpty()) PanelHint(trp("Spots you capture show up here")) else SceneTileGrid(own, selected, !following)
         SceneGroupLabel("Polyfrost scenes")
         SceneTileGrid(bundled, selected, !following)
     }
-    DrillRow("image-01", "See all", plural(LobbySceneStore.captures.size + LobbySceneStore.bundledScenes.size, "scene"), { state.open(CustomizePage.AllScenes) })
-    DrillRow("globe-01", "Server scenes", if (serverCount == 0) "None set" else "$serverCount set", { state.open(CustomizePage.ServerScenes) })
-    DrillRow("video-recorder", "Capture", if (LobbySceneStore.captureEnabled) "On" else "Off", { state.open(CustomizePage.Capture) })
-    PanelHint("Capture spots from the pause menu")
+    DrillRow("image-01", trp("See all"), plural(LobbySceneStore.captures.size + LobbySceneStore.bundledScenes.size, "scene"), { state.open(CustomizePage.AllScenes) })
+    DrillRow("globe-01", trp("Server scenes"), if (serverCount == 0) trp("None set") else "$serverCount set", { state.open(CustomizePage.ServerScenes) })
+    DrillRow("video-recorder", trp("Capture"), if (LobbySceneStore.captureEnabled) "On" else trp("Off"), { state.open(CustomizePage.Capture) })
+    PanelHint(trp("Capture spots from the pause menu"))
     ResetRow(
         {
             LobbySceneStore.resetChoice()
@@ -114,8 +116,8 @@ internal fun SceneSection(lobby: LobbyShell, state: CustomizeState) {
 }
 
 private fun modeHint(mode: SceneMode, pinned: String?, following: Boolean): String = when {
-    following -> "Your party leader picks the scene right now"
-    mode == SceneMode.AUTOMATIC -> "Shows your best recent spot"
+    following -> trp("Your party leader picks the scene right now")
+    mode == SceneMode.AUTOMATIC -> trp("Shows your best recent spot")
     mode == SceneMode.PICK -> sceneLabel(pinned)?.let { "Always shows $it" } ?: "Pick a scene below"
     else -> LobbySceneStore.lastWorld?.let { "Following ${worldLabel(it)}" } ?: "Follows the last server you played"
 }
@@ -253,11 +255,11 @@ internal fun ServerScenesPage(lobby: LobbyShell, state: CustomizeState) {
     val revision = LobbyPacks.revision
     PanelPageColumn {
         PanelSection(null, divider = false) {
-            PanelHint("In Follow server mode, the lobby shows the scene set for the last server you played. Servers on Automatic use your newest capture from there.")
+            PanelHint(trp("In Follow server mode, the lobby shows the scene set for the last server you played. Servers on Automatic use your newest capture from there."))
         }
-        PanelSection("Recent servers") {
+        PanelSection(trp("Recent servers")) {
             if (servers.isEmpty()) {
-                PanelHint("Servers you join show up here.")
+                PanelHint(trp("Servers you join show up here."))
             } else {
                 val options = remember(revision) { listOf<String?>(null) + (LobbySceneStore.usableScenes + LobbySceneStore.bundledScenes).map { it.id }.distinct() }
                 servers.forEach { entry -> key(entry.data.ip) { ServerSceneRow(lobby, entry, options) } }

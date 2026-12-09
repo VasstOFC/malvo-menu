@@ -1,5 +1,7 @@
 package org.polyfrost.polyplus.client.gui.screens.settings
 
+import org.polyfrost.polyplus.client.i18n.trp
+
 //? if > 1.8.9 {
 import net.minecraft.client.gui.screens.Screen
 //?} else {
@@ -57,7 +59,7 @@ internal object InputSettingsPlatform {
         }
         return listOf(
             SettingSection(text("options.skinCustomisation.title"), parts),
-            SettingSection("Hand", listOfNotNull(row(o.mainHand()))),
+            SettingSection(trp("Hand"), listOfNotNull(row(o.mainHand()))),
         )
     }
 
@@ -87,7 +89,7 @@ internal object InputSettingsPlatform {
         val grouped = groups.flatMap { it.second }.toSet()
         val rest = all.filter { it !in grouped }
         val sections = groups.map { (title, list) -> SettingSection(title, list.filter { it in all }.mapNotNull { row(it) }) }
-        return sections + SettingSection("More", rest.mapNotNull { row(it) })
+        return sections + SettingSection(trp("More"), rest.mapNotNull { row(it) })
     }
 
     fun fontSection(): SettingSection =
@@ -171,7 +173,7 @@ internal object InputSettingsPlatform {
 
     fun accessibilitySections(): List<SettingSection> = emptyList()
 
-    fun fontSection(): SettingSection = SettingSection("Font", SettingsLegacyOptions.rows(GameOptions.Option.FORCE_UNICODE_FONT))
+    fun fontSection(): SettingSection = SettingSection(trp("Font"), SettingsLegacyOptions.rows(GameOptions.Option.FORCE_UNICODE_FONT))
 
     fun languageWarning(): String = text("options.languageWarning")
 

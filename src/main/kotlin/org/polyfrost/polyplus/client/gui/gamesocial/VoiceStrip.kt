@@ -2,6 +2,8 @@
 
 package org.polyfrost.polyplus.client.gui.gamesocial
 
+import org.polyfrost.polyplus.client.i18n.trp
+
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -48,12 +50,12 @@ internal fun VoiceStrip(window: SocialWindowState, modifier: Modifier = Modifier
             horizontalArrangement = Arrangement.spacedBy(6.dp),
         ) {
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                Text("In voice", style = PolyTheme.current.typography.body.copy(fontWeight = FontWeight.Medium), maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+                Text(trp("In voice"), style = PolyTheme.current.typography.body.copy(fontWeight = FontWeight.Medium), maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
                 Text(stripDetail(party), color = PolyTheme.current.mutedText, style = PolyTheme.current.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
             }
             VoiceButtons(party, leave = false)
-            IconButton(icon = SOUNDBOARD_ICON, contentDescription = "Soundboard", onClick = window::showSoundboard, modifier = Modifier.size(34.dp), tint = PolyTheme.current.textColor, tooltipPlacement = TooltipPlacement.BelowStart)
-            IconButton(icon = PartyIcons.SETTINGS, contentDescription = "Voice and devices", onClick = window::showVoice, modifier = Modifier.size(34.dp), tint = PolyTheme.current.textColor, tooltipPlacement = TooltipPlacement.BelowStart)
+            IconButton(icon = SOUNDBOARD_ICON, contentDescription = trp("Soundboard"), onClick = window::showSoundboard, modifier = Modifier.size(34.dp), tint = PolyTheme.current.textColor, tooltipPlacement = TooltipPlacement.BelowStart)
+            IconButton(icon = PartyIcons.SETTINGS, contentDescription = trp("Voice and devices"), onClick = window::showVoice, modifier = Modifier.size(34.dp), tint = PolyTheme.current.textColor, tooltipPlacement = TooltipPlacement.BelowStart)
             LeaveVoiceButton()
         }
     }
@@ -64,7 +66,7 @@ private fun stripDetail(party: Party): String {
     val talking = partyCells(party).firstOrNull { it.speaking }?.name
     return when {
         talking != null -> "$talking talking"
-        party.settings.voiceMode == PartyVoiceMode.Proximity -> "Proximity"
-        else -> "Everyone"
+        party.settings.voiceMode == PartyVoiceMode.Proximity -> trp("Proximity")
+        else -> trp("Everyone")
     }
 }

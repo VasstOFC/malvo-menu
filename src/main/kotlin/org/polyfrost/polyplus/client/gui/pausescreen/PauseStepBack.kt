@@ -2,6 +2,8 @@
 
 package org.polyfrost.polyplus.client.gui.pausescreen
 
+import org.polyfrost.polyplus.client.i18n.trp
+
 import org.polyfrost.compose.host.controller.focusWhenShown
 import org.polyfrost.polyplus.client.gui.lobbyshell.headShape
 import org.polyfrost.polyplus.client.gui.lobbyshell.centerVerticallyExact
@@ -200,10 +202,10 @@ private fun StepBackNav(screen: OneClientPauseScreen) {
     ) {
         Box(Modifier.weight(1f)) { Wordmark() }
         val tabs = buildList {
-            add(TabItem(PauseNavTab.Game, "Game"))
+            add(TabItem(PauseNavTab.Game, trp("Game")))
             if (screen.online) {
                 val dot = socialDotLabel(groups.any { it.unread }, invites.isNotEmpty())
-                add(TabItem(PauseNavTab.Social, "Social", badge = navTabBadge(dot != null), badgeDescription = dot))
+                add(TabItem(PauseNavTab.Social, trp("Social"), badge = navTabBadge(dot != null), badgeDescription = dot))
             }
         }
         NavTabRow(tabs, PauseNavTab.Game, { tab ->
@@ -215,7 +217,7 @@ private fun StepBackNav(screen: OneClientPauseScreen) {
         })
         Row(Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End), verticalAlignment = Alignment.CenterVertically) {
             CustomizeButton(screen)
-            IconButton(icon = "settings", contentDescription = "Settings", onClick = screen::openSettings)
+            IconButton(icon = "settings", contentDescription = trp("Settings"), onClick = screen::openSettings)
             Spacer(Modifier.width(2.dp))
             Text(ClientPlatform.localPlayerName(), style = PolyTheme.current.typography.body.copy(fontWeight = FontWeight.Medium), maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
             PlayerHead(playerId = ClientPlatform.localPlayerUuid(), size = 38.dp, modifier = Modifier, shape = headShape(38.dp))
@@ -244,7 +246,7 @@ private fun PartyBar(screen: OneClientPauseScreen, modifier: Modifier) {
                             PlayerHead(playerId = ClientPlatform.localPlayerUuid(), size = BAR_HEAD, modifier = Modifier.centerVerticallyExact(), shape = headShape(BAR_HEAD))
                             Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                                 Text(ClientPlatform.localPlayerName(), style = PolyTheme.current.typography.body.copy(fontWeight = FontWeight.Medium), maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
-                                Text("You", color = PolyTheme.current.mutedText, style = PolyTheme.current.typography.caption, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+                                Text(trp("You"), color = PolyTheme.current.mutedText, style = PolyTheme.current.typography.caption, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
                             }
                         }
                     }
@@ -320,7 +322,7 @@ private fun AvatarTagCard(where: String, modifier: Modifier) {
     ) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(ClientPlatform.localPlayerName(), style = PolyTheme.current.typography.body.copy(fontWeight = FontWeight.Medium), maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
-            Text("You", color = PolyTheme.current.mutedText, style = PolyTheme.current.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+            Text(trp("You"), color = PolyTheme.current.mutedText, style = PolyTheme.current.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
         }
         Text(where, color = PolyTheme.current.mutedText, style = PolyTheme.current.typography.caption, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
     }

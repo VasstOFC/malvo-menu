@@ -2,6 +2,8 @@
 
 package org.polyfrost.polyplus.client.gui.lobbyshell
 
+import org.polyfrost.polyplus.client.i18n.trp
+
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
@@ -38,7 +40,7 @@ private val NAV_UNDERLINE_HEIGHT = 2.dp
 internal fun Wordmark(modifier: Modifier = Modifier, mark: Modifier = Modifier, word: Modifier = Modifier) {
     Row(modifier, verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
         Box(mark) { LobbyIcon("logo", size = 28.dp) }
-        Box(word) { Text("ONECLIENT", style = PolyTheme.current.typography.body.copy(fontSize = 22.sp, fontWeight = FontWeight.Bold, letterSpacing = 2.5.sp, fontFamily = Outfit), maxLines = 1, softWrap = false) }
+        Box(word) { Text(trp("ONECLIENT"), style = PolyTheme.current.typography.body.copy(fontSize = 22.sp, fontWeight = FontWeight.Bold, letterSpacing = 2.5.sp, fontFamily = Outfit), maxLines = 1, softWrap = false) }
     }
 }
 
@@ -63,9 +65,9 @@ internal fun <T> NavTabRow(tabs: List<TabItem<T>>, selected: T, onSelect: (T) ->
 internal fun navTabBadge(unread: Boolean): String? = if (unread) "" else null
 
 internal fun socialDotLabel(unread: Boolean, invites: Boolean = false): String? = when {
-    unread && invites -> "Unread messages and invites"
-    unread -> "Unread messages"
-    invites -> "New invites"
+    unread && invites -> trp("Unread messages and invites")
+    unread -> trp("Unread messages")
+    invites -> trp("New invites")
     else -> null
 }
 

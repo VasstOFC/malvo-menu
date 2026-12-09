@@ -2,6 +2,8 @@
 
 package org.polyfrost.polyplus.client.gui.gamesocial
 
+import org.polyfrost.polyplus.client.i18n.trp
+
 import org.polyfrost.design.ui.ExperimentalDesignUiApi
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -105,14 +107,14 @@ internal fun WorldPane(window: SocialWindowState, state: SocialPageState, snapsh
                 PanelTitle(heading.title)
                 Text(heading.status, color = PolyTheme.current.mutedText, style = PolyTheme.current.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
             }
-            if (hosting != null) TextButton(text = "Stop hosting", onClick = SocialHosting::stop, modifier = Modifier, size = ControlSize.Large)
-            if (closable && !back) IconButton(icon = LobbyIcons.CLOSE, contentDescription = "Close world", onClick = window::closeWorld, modifier = Modifier.size(34.dp), tint = PolyTheme.current.textColor, tooltipPlacement = TooltipPlacement.BelowStart)
+            if (hosting != null) TextButton(text = trp("Stop hosting"), onClick = SocialHosting::stop, modifier = Modifier, size = ControlSize.Large)
+            if (closable && !back) IconButton(icon = LobbyIcons.CLOSE, contentDescription = trp("Close world"), onClick = window::closeWorld, modifier = Modifier.size(34.dp), tint = PolyTheme.current.textColor, tooltipPlacement = TooltipPlacement.BelowStart)
         }
         Divider()
         val body = Modifier.fillMaxWidth().weight(1f)
         when {
             hosting != null -> InviteFriends(state, snapshot, body)
-            !SocialHosting.singleplayer -> EmptyState("Nothing to host", body, text = "Open a singleplayer world to host it for friends.")
+            !SocialHosting.singleplayer -> EmptyState(trp("Nothing to host"), body, text = trp("Open a singleplayer world to host it for friends."))
             lan -> LanStatus(flow, link, body)
             else -> HostSetup(window, body)
         }
@@ -122,8 +124,8 @@ internal fun WorldPane(window: SocialWindowState, state: SocialPageState, snapsh
 @Composable
 private fun LanStatus(flow: HostFlowState, link: E4mcCompat.Link?, modifier: Modifier) {
     if (link == null) {
-        EmptyState("Open on your network", modifier, text = "Players on your network can join from Multiplayer. Host for friends to invite people anywhere.") {
-            TextButton(text = "Host for friends", onClick = { flow.forFriends = true }, modifier = Modifier, style = ControlStyle.Primary, size = ControlSize.Large)
+        EmptyState(trp("Open on your network"), modifier, text = trp("Players on your network can join from Multiplayer. Host for friends to invite people anywhere.")) {
+            TextButton(text = trp("Host for friends"), onClick = { flow.forFriends = true }, modifier = Modifier, style = ControlStyle.Primary, size = ControlSize.Large)
         }
         return
     }
@@ -132,10 +134,10 @@ private fun LanStatus(flow: HostFlowState, link: E4mcCompat.Link?, modifier: Mod
     } else {
         "e4mc put this world online. Anyone can join from Multiplayer with ${link.address}"
     }
-    EmptyState("Shared with e4mc", modifier, text = text) {
+    EmptyState(trp("Shared with e4mc"), modifier, text = text) {
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-            TextButton(text = "Copy address", onClick = { copyAddress(link.address) }, modifier = Modifier, style = ControlStyle.Primary, size = ControlSize.Large)
-            TextButton(text = "Host for friends", onClick = { flow.forFriends = true }, modifier = Modifier, style = ControlStyle.Secondary, size = ControlSize.Large)
+            TextButton(text = trp("Copy address"), onClick = { copyAddress(link.address) }, modifier = Modifier, style = ControlStyle.Primary, size = ControlSize.Large)
+            TextButton(text = trp("Host for friends"), onClick = { flow.forFriends = true }, modifier = Modifier, style = ControlStyle.Secondary, size = ControlSize.Large)
         }
     }
 }
@@ -186,7 +188,7 @@ private fun InviteFriends(state: SocialPageState, snapshot: SocialSnapshot, modi
         ScrollFade(list, 2.dp, paging = paging) {
             PeopleSection("Online ${online.size}", online, state, snapshot)
             if (invitable.isNotEmpty()) {
-                SectionHeader("Groups", Modifier.padding(top = 10.dp, bottom = 6.dp))
+                SectionHeader(trp("Groups"), Modifier.padding(top = 10.dp, bottom = 6.dp))
                 invitable.forEach { GroupRow(it) }
             }
             PeopleSection("Offline ${offline.size}", offline, state, snapshot)
@@ -197,10 +199,10 @@ private fun InviteFriends(state: SocialPageState, snapshot: SocialSnapshot, modi
 @Composable
 private fun NoInvitees(state: SocialPageState, noFriends: Boolean, modifier: Modifier) {
     if (!noFriends) {
-        EmptyState("No friends match that", modifier)
+        EmptyState(trp("No friends match that"), modifier)
         return
     }
-    EmptyState("No friends to invite yet", modifier) {
+    EmptyState(trp("No friends to invite yet"), modifier) {
         TextButton(
             text = "Add friend",
             icon = SOCIAL_ASSETS + "user-plus-01.svg",
@@ -228,7 +230,7 @@ private fun PeopleSection(title: String, people: List<SocialPerson>, state: Soci
 private fun GroupRow(group: GroupSummary) {
     val self = ChatIdentity.selfId()
     val members = group.members.filterNot { it == self }
-    val invite = MenuAction("Invite group", { SocialHosting.inviteGroup(group, self) })
+    val invite = MenuAction(trp("Invite group"), { SocialHosting.inviteGroup(group, self) })
     InviteRow(group.name ?: "Group", "${members.size} members", { SocialGroupAvatar(members, RowHead, ringColor = Color.Transparent, grid = true) }, { listOf(invite) }) {
         TextButton(text = invite.label, onClick = invite.onClick, modifier = Modifier, style = ControlStyle.Primary, size = ControlSize.Large)
     }

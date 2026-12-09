@@ -2,6 +2,8 @@
 
 package org.polyfrost.polyplus.client.gui.gamesocial
 
+import org.polyfrost.polyplus.client.i18n.trp
+
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
@@ -94,8 +96,8 @@ internal fun ColumnScope.SoundboardSettings(control: Dp?) {
 
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         val status = when {
-            blocked -> "Your party leader muted your soundboard. Only you will hear these."
-            !voice.inVoice -> "You're not in voice, so only you will hear these."
+            blocked -> trp("Your party leader muted your soundboard. Only you will hear these.")
+            !voice.inVoice -> trp("You're not in voice, so only you will hear these.")
             !voice.soundsReady -> if (voice.deafened) "Undeafen to play sounds for your party." else "Your party can't hear sounds right now."
             else -> null
         }
@@ -103,7 +105,7 @@ internal fun ColumnScope.SoundboardSettings(control: Dp?) {
         (notice ?: problem)?.let { message ->
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(message, Modifier.weight(1f), color = PolyTheme.current.warning, style = PolyTheme.current.typography.small)
-                IconButton(icon = LobbyIcons.CLOSE, contentDescription = "Dismiss", onClick = {
+                IconButton(icon = LobbyIcons.CLOSE, contentDescription = trp("Dismiss"), onClick = {
                     notice = null
                     Soundboard.clearProblem()
                 }, modifier = Modifier.size(28.dp), tooltipPlacement = TooltipPlacement.BelowCenter)
@@ -111,21 +113,21 @@ internal fun ColumnScope.SoundboardSettings(control: Dp?) {
         }
 
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            TextButton(text = if (picking) "Choosing..." else "Add sound", onClick = ::addSound, style = ControlStyle.Primary, enabled = !picking)
+            TextButton(text = if (picking) trp("Choosing...") else trp("Add sound"), onClick = ::addSound, style = ControlStyle.Primary, enabled = !picking)
             val openFolder = { Multithreading.submit { DesktopHelper.open(Soundboard.folder.toFile()) } }
             if (compact) {
-                IconButton(icon = FOLDER, contentDescription = "Open sounds folder", onClick = { openFolder() }, modifier = Modifier.size(34.dp), tooltipPlacement = TooltipPlacement.BelowCenter)
+                IconButton(icon = FOLDER, contentDescription = trp("Open sounds folder"), onClick = { openFolder() }, modifier = Modifier.size(34.dp), tooltipPlacement = TooltipPlacement.BelowCenter)
             } else {
-                TextButton(text = "Open folder", onClick = { openFolder() })
+                TextButton(text = trp("Open folder"), onClick = { openFolder() })
             }
-            IconButton(icon = LobbyIcons.REFRESH, contentDescription = "Reload sounds", onClick = Soundboard::reload, modifier = Modifier.size(34.dp), tooltipPlacement = TooltipPlacement.BelowCenter)
+            IconButton(icon = LobbyIcons.REFRESH, contentDescription = trp("Reload sounds"), onClick = Soundboard::reload, modifier = Modifier.size(34.dp), tooltipPlacement = TooltipPlacement.BelowCenter)
             Row(Modifier.weight(1f), horizontalArrangement = Arrangement.End) {
-                if (playing.isNotEmpty()) TextButton(text = "Stop all", onClick = Soundboard::stopAll)
+                if (playing.isNotEmpty()) TextButton(text = trp("Stop all"), onClick = Soundboard::stopAll)
             }
         }
     }
 
-    Section("Volume", compact) {
+    Section(trp("Volume"), compact) {
         WideRow("Your party hears", control) { modifier ->
             PercentSlider(PartyVoiceSettings.soundboardVolume(), 200f, modifier, "Soundboard volume for your party", PartyVoiceSettings::setSoundboardVolume)
         }
@@ -137,7 +139,7 @@ internal fun ColumnScope.SoundboardSettings(control: Dp?) {
         }
     }
 
-    Section(if (sounds.isEmpty()) "Sounds" else "Sounds (${sounds.size})", compact) {
+    Section(if (sounds.isEmpty()) trp("Sounds") else "Sounds (${sounds.size})", compact) {
         if (sounds.isEmpty()) {
             EmptyState(
                 title = "No sounds yet",
@@ -167,7 +169,7 @@ internal fun ColumnScope.SoundboardSettings(control: Dp?) {
         val others = PartyRepository.others(current)
         if (others.isNotEmpty()) {
             val names by PlayerNamesRepository.names.collectAsState()
-            Section("Party members' sounds", compact) {
+            Section(trp("Party members' sounds"), compact) {
                 others.forEach { member ->
                     MemberSoundRow(member.player, names[member.player] ?: PlayerNamesRepository.nameOr(member.player), member.soundboardMuted, compact)
                 }
@@ -256,8 +258,8 @@ private fun SoundRow(sound: Soundboard.Sound, playing: Boolean, compact: Boolean
 private fun DeleteSoundRow(sound: Soundboard.Sound, onCancel: () -> Unit, onDelete: () -> Unit) {
     Row(Modifier.fillMaxWidth().height(34.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
         Text("Delete ${sound.name}?", Modifier.weight(1f), style = PolyTheme.current.typography.body, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
-        TextButton(text = "Cancel", onClick = onCancel)
-        TextButton(text = "Delete", onClick = onDelete, style = ControlStyle.Danger)
+        TextButton(text = trp("Cancel"), onClick = onCancel)
+        TextButton(text = trp("Delete"), onClick = onDelete, style = ControlStyle.Danger)
     }
 }
 
@@ -268,7 +270,7 @@ private fun MemberSoundRow(player: String, name: String, leaderMuted: Boolean, c
     Row(Modifier.fillMaxWidth().height(40.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(if (compact) 4.dp else 6.dp)) {
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(1.dp)) {
             Text(name, style = PolyTheme.current.typography.body, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
-            if (leaderMuted) Text("Muted by the party leader", color = PolyTheme.current.mutedText, style = PolyTheme.current.typography.caption, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+            if (leaderMuted) Text(trp("Muted by the party leader"), color = PolyTheme.current.mutedText, style = PolyTheme.current.typography.caption, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
         }
         Slider(
             value = volume,

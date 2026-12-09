@@ -2,6 +2,8 @@
 
 package org.polyfrost.polyplus.client.gui.lobbyshell
 
+import org.polyfrost.polyplus.client.i18n.trp
+
 import org.polyfrost.design.ui.components.ControlSize
 import org.polyfrost.design.ui.components.rememberHoverState
 import org.polyfrost.oneconfig.api.ui.v1.components.PlayerHead
@@ -188,7 +190,7 @@ private fun InviteSeat(party: Party, modifier: Modifier) {
                 horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
             ) {
                 ThemedIcon(PartyIcons.INVITE, PolyTheme.current.mutedText, 16.dp)
-                Text("Invite", color = PolyTheme.current.mutedText, style = PolyTheme.current.typography.body, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+                Text(trp("Invite"), color = PolyTheme.current.mutedText, style = PolyTheme.current.typography.body, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
             }
         },
         modifier,
@@ -296,7 +298,7 @@ internal fun PartyActions(party: Party?, onVoice: (() -> Unit)? = null) {
     val joinShown = party != null && !inVoice && PartyVoiceSettings.voiceAvailable()
     val policy = remember(joinShown) { PartyActionsPolicy(joinShown) }
     Layout({
-        Box { if (party?.settings?.voiceMode == PartyVoiceMode.Proximity) Text("Proximity", Modifier.padding(end = 4.dp), color = PolyTheme.current.mutedText, style = PolyTheme.current.typography.caption, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false) }
+        Box { if (party?.settings?.voiceMode == PartyVoiceMode.Proximity) Text(trp("Proximity"), Modifier.padding(end = 4.dp), color = PolyTheme.current.mutedText, style = PolyTheme.current.typography.caption, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false) }
         Box { VoiceButtons(party) }
         Box { if (joinShown) NavIconButton(PartyIcons.MIC, JOIN_VOICE, PartyVoice::join) }
         Box { PartyButtons(party, onVoice) }
@@ -382,9 +384,9 @@ private fun MicBlockedButton(notice: String, blocked: Boolean) {
     val warning = if (blocked) "Can't talk" else "No sound yet"
     PartyPopupButton(WARNING, warning, SocialDangerColor) { close ->
         Column(Modifier.width(PartyPopoverWidth).popup().padding(12.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            Text(if (blocked) "Your microphone is blocked" else "We can't hear your microphone", style = PolyTheme.current.typography.body.copy(fontWeight = FontWeight.Medium), maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+            Text(if (blocked) trp("Your microphone is blocked") else trp("We can't hear your microphone"), style = PolyTheme.current.typography.body.copy(fontWeight = FontWeight.Medium), maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
             Text(notice, color = PolyTheme.current.mutedText, style = PolyTheme.current.typography.small)
-            TextButton(text = "Try again", modifier = Modifier.fillMaxWidth(), size = ControlSize.Large, onClick = {
+            TextButton(text = trp("Try again"), modifier = Modifier.fillMaxWidth(), size = ControlSize.Large, onClick = {
                 close()
                 PartyVoice.retryMic()
             })
@@ -407,7 +409,7 @@ internal fun SceneTagInvite(player: String) {
     if (outgoing.any { PartyRepository.samePlayer(it.recipient, player) }) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
             ThemedIcon("check-circle", SocialSuccessColor, 14.dp)
-            Text("Invited", color = PolyTheme.current.mutedText, style = PolyTheme.current.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+            Text(trp("Invited"), color = PolyTheme.current.mutedText, style = PolyTheme.current.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
         }
     } else {
         NavIconButton(PartyIcons.INVITE, "Invite to party", { PartyRepository.invite(player) }, frameSize = TagInviteSize)

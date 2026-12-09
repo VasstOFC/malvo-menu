@@ -2,6 +2,8 @@
 
 package org.polyfrost.polyplus.client.gui.widgets
 
+import org.polyfrost.polyplus.client.i18n.trp
+
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.hoverable
 import androidx.compose.foundation.layout.Arrangement
@@ -101,8 +103,8 @@ private fun MediaCard(reduced: Boolean) {
                     Spacer(Modifier.width(INNER_GAP))
                     Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
                         if (track == null) {
-                            Text("Nothing playing", color = PolyTheme.current.mutedText, style = PolyTheme.current.typography.body.copy(fontSize = 14.sp, fontWeight = FontWeight.Medium), maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
-                            Text("Play something in another app", color = PolyTheme.current.mutedText, style = PolyTheme.current.typography.body.copy(fontSize = 12.sp), maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+                            Text(trp("Nothing playing"), color = PolyTheme.current.mutedText, style = PolyTheme.current.typography.body.copy(fontSize = 14.sp, fontWeight = FontWeight.Medium), maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+                            Text(trp("Play something in another app"), color = PolyTheme.current.mutedText, style = PolyTheme.current.typography.body.copy(fontSize = 12.sp), maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
                         } else {
                             Title(track.displayTitle, 14.sp, hover.hovered && !reduced)
                             MetaLine(track, accent, reduced)
@@ -113,9 +115,9 @@ private fun MediaCard(reduced: Boolean) {
                 }
                 Spacer(Modifier.height(ROW_GAP))
                 Row(Modifier.fillMaxWidth().height(BOTTOM_ROW), verticalAlignment = Alignment.CenterVertically) {
-                    SkipButton(MediaGlyph.PREVIOUS, "Previous", SKIP, SKIP_ICON, track?.canPrevious == true, SystemMedia::previous)
+                    SkipButton(MediaGlyph.PREVIOUS, trp("Previous"), SKIP, SKIP_ICON, track?.canPrevious == true, SystemMedia::previous)
                     Progress(track, accent, Modifier.weight(1f).padding(horizontal = PROGRESS_GAP))
-                    SkipButton(MediaGlyph.NEXT, "Next", SKIP, SKIP_ICON, track?.canNext == true, SystemMedia::next)
+                    SkipButton(MediaGlyph.NEXT, trp("Next"), SKIP, SKIP_ICON, track?.canNext == true, SystemMedia::next)
                 }
             }
         }

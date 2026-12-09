@@ -2,6 +2,8 @@
 
 package org.polyfrost.polyplus.client.gui.singleplayer
 
+import org.polyfrost.polyplus.client.i18n.trp
+
 import org.polyfrost.oneconfig.api.platform.v1.Platform
 import org.polyfrost.polyplus.client.gui.KitDangerColor
 import org.polyfrost.design.ui.ExperimentalDesignUiApi
@@ -116,7 +118,7 @@ private fun WorldTagItems(world: SingleplayerWorld) {
 @Composable
 private fun WorldTags(world: SingleplayerWorld, lastPlayed: Boolean, modifier: Modifier = Modifier) {
     Row(modifier, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-        if (lastPlayed) Badge("LAST PLAYED", tone = BadgeTone.Accent, style = BadgeStyle.Solid)
+        if (lastPlayed) Badge(trp("LAST PLAYED"), tone = BadgeTone.Accent, style = BadgeStyle.Solid)
         WorldTagItems(world)
     }
 }
@@ -137,11 +139,11 @@ private fun WorldCardText(world: SingleplayerWorld, titleSize: Int = 16) {
 
 private fun worldMenuItems(state: SingleplayerState, world: SingleplayerWorld, onHost: (String) -> Unit): List<MenuAction> = listOfNotNull(
     MenuAction(world.primaryLabel, icon = SOCIAL_ASSETS + "log-in-04.svg", enabled = world.canPlay, onClick = { state.flows.play(world) }),
-    MenuAction("Host", icon = SOCIAL_ASSETS + "log-in-04.svg", enabled = world.canPlay, onClick = { onHost(world.id) }).takeIf { hostWorldAllowed() },
-    MenuAction("Edit", icon = SOCIAL_ASSETS + "edit-02.svg", enabled = world.canEdit, onClick = { state.flows.edit(world) }),
-    MenuAction("Backup", icon = LobbyIcons.COPY, enabled = world.canBackup, onClick = { state.flows.backup(world) }),
-    MenuAction("Recreate", icon = LobbyIcons.REFRESH, enabled = world.canRecreate, onClick = { state.flows.recreate(world) }),
-    MenuAction("Delete", { state.flows.delete(world) }, icon = LobbyIcons.TRASH, enabled = world.canDelete, danger = true, dangerColor = KitDangerColor),
+    MenuAction(trp("Host"), icon = SOCIAL_ASSETS + "log-in-04.svg", enabled = world.canPlay, onClick = { onHost(world.id) }).takeIf { hostWorldAllowed() },
+    MenuAction(trp("Edit"), icon = SOCIAL_ASSETS + "edit-02.svg", enabled = world.canEdit, onClick = { state.flows.edit(world) }),
+    MenuAction(trp("Backup"), icon = LobbyIcons.COPY, enabled = world.canBackup, onClick = { state.flows.backup(world) }),
+    MenuAction(trp("Recreate"), icon = LobbyIcons.REFRESH, enabled = world.canRecreate, onClick = { state.flows.recreate(world) }),
+    MenuAction(trp("Delete"), { state.flows.delete(world) }, icon = LobbyIcons.TRASH, enabled = world.canDelete, danger = true, dangerColor = KitDangerColor),
 )
 
 @Composable
@@ -190,7 +192,7 @@ internal fun WorldDetailsPanel(state: SingleplayerState, onHost: (String) -> Uni
     val world = state.selected
     Column(modifier.panel().padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         if (world == null) {
-            EmptyState("No world selected", Modifier.fillMaxSize(), "Select a world to see its details.")
+            EmptyState(trp("No world selected"), Modifier.fillMaxSize(), trp("Select a world to see its details."))
             return@Column
         }
         Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
@@ -198,10 +200,10 @@ internal fun WorldDetailsPanel(state: SingleplayerState, onHost: (String) -> Uni
             Text(world.id, color = PolyTheme.current.mutedText, style = PolyTheme.current.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
         }
         Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            if (world.gameMode.isNotEmpty()) DetailRow("Game mode", world.gameMode)
-            DetailRow("Last played", world.lastPlayedDate)
-            if (world.version.isNotEmpty()) DetailRow("Version", world.version)
-            if (world.gameMode.isNotEmpty()) DetailRow("Cheats", if (world.commands) "On" else "Off")
+            if (world.gameMode.isNotEmpty()) DetailRow(trp("Game mode"), world.gameMode)
+            DetailRow(trp("Last played"), world.lastPlayedDate)
+            if (world.version.isNotEmpty()) DetailRow(trp("Version"), world.version)
+            if (world.gameMode.isNotEmpty()) DetailRow(trp("Cheats"), if (world.commands) "On" else trp("Off"))
         }
         world.status?.let { Text(it, color = world.statusTone.color, style = PolyTheme.current.typography.small, maxLines = 4, overflow = TextOverflow.Ellipsis) }
         Spacer(Modifier.weight(1f))
@@ -213,7 +215,7 @@ internal fun WorldDetailsPanel(state: SingleplayerState, onHost: (String) -> Uni
             }
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 ActionButton("Recreate", LobbyIcons.REFRESH, world.canRecreate, fixingTooltip(world, "recreate"), Modifier.weight(1f)) { state.flows.recreate(world) }
-                TextButton(text = "Delete", icon = LobbyIcons.TRASH, onClick = { state.flows.delete(world) }, modifier = Modifier.weight(1f), style = ControlStyle.Danger, size = ControlSize.Large, enabled = world.canDelete, dangerColor = KitDangerColor)
+                TextButton(text = trp("Delete"), icon = LobbyIcons.TRASH, onClick = { state.flows.delete(world) }, modifier = Modifier.weight(1f), style = ControlStyle.Danger, size = ControlSize.Large, enabled = world.canDelete, dangerColor = KitDangerColor)
             }
         }
     }

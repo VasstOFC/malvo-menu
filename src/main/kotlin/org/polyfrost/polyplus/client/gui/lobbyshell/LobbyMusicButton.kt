@@ -2,6 +2,8 @@
 
 package org.polyfrost.polyplus.client.gui.lobbyshell
 
+import org.polyfrost.polyplus.client.i18n.trp
+
 import androidx.compose.foundation.hoverable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -185,8 +187,8 @@ private fun MusicPopover(
     var volume by remember { mutableFloatStateOf(view.volume) }
     var ambience by remember { mutableFloatStateOf(view.ambience) }
     val mode = when {
-        view.music == LobbyMusic.OFF -> "Off"
-        view.muted -> "Muted"
+        view.music == LobbyMusic.OFF -> trp("Off")
+        view.muted -> trp("Muted")
         else -> view.music.toString()
     }
     Column(
@@ -197,7 +199,7 @@ private fun MusicPopover(
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Text("Music", style = PolyTheme.current.typography.body.copy(fontWeight = FontWeight.Medium), maxLines = 1)
+            Text(trp("Music"), style = PolyTheme.current.typography.body.copy(fontWeight = FontWeight.Medium), maxLines = 1)
             Spacer(Modifier.weight(1f))
             Text(mode, Modifier.padding(start = 12.dp), color = PolyTheme.current.mutedText, style = PolyTheme.current.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
         }

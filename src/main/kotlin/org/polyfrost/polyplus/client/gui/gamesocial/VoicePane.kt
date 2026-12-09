@@ -2,6 +2,8 @@
 
 package org.polyfrost.polyplus.client.gui.gamesocial
 
+import org.polyfrost.polyplus.client.i18n.trp
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -88,14 +90,14 @@ internal fun VoicePane(window: SocialWindowState, modifier: Modifier) {
         ) {
             if (back) BackButton(window::closeVoice)
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                PanelTitle("Voice and devices")
+                PanelTitle(trp("Voice and devices"))
                 Text(voiceStatus(party, voice.inVoice), color = PolyTheme.current.mutedText, style = PolyTheme.current.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
             }
             if (party != null) VoiceButtons(party)
-            if (!back) IconButton(icon = LobbyIcons.CLOSE, contentDescription = "Close voice settings", onClick = window::closeVoice, modifier = Modifier.size(34.dp), tint = PolyTheme.current.textColor, tooltipPlacement = TooltipPlacement.BelowStart)
+            if (!back) IconButton(icon = LobbyIcons.CLOSE, contentDescription = trp("Close voice settings"), onClick = window::closeVoice, modifier = Modifier.size(34.dp), tint = PolyTheme.current.textColor, tooltipPlacement = TooltipPlacement.BelowStart)
         }
         Divider()
-        val tabs = remember { listOf(TabItem(VoiceTab.Settings, "Voice"), TabItem(VoiceTab.Soundboard, "Soundboard")) }
+        val tabs = remember { listOf(TabItem(VoiceTab.Settings, trp("Voice")), TabItem(VoiceTab.Soundboard, trp("Soundboard"))) }
         TabRow(tabs, window.voiceTab, { window.voiceTab = it }, Modifier.padding(horizontal = Edge, vertical = 8.dp), style = TabStyle.Underline, fill = false)
         DisposableEffect(Unit) { onDispose { PartyVoice.setMicTest(false) } }
         BoxWithConstraints(Modifier.fillMaxWidth().weight(1f)) {
@@ -113,14 +115,14 @@ internal fun VoicePane(window: SocialWindowState, modifier: Modifier) {
 
 @Composable
 private fun VoiceSettings(party: Party?, voice: PartyVoice.Ui, control: Dp) {
-    Section("Devices") {
-        SettingRow("Microphone") { DeviceSelect(true, control) }
-        SettingRow("Microphone volume") { VolumeControl(true, control) }
-        SettingRow("Speaker") { DeviceSelect(false, control) }
-        SettingRow("Speaker volume") { VolumeControl(false, control) }
+    Section(trp("Devices")) {
+        SettingRow(trp("Microphone")) { DeviceSelect(true, control) }
+        SettingRow(trp("Microphone volume")) { VolumeControl(true, control) }
+        SettingRow(trp("Speaker")) { DeviceSelect(false, control) }
+        SettingRow(trp("Speaker volume")) { VolumeControl(false, control) }
     }
     VoiceOptions(voice, control) {
-        if (party != null) SettingRow("Voice mode") { ModeControl(party, control) }
+        if (party != null) SettingRow(trp("Voice mode")) { ModeControl(party, control) }
     }
 }
 
@@ -136,7 +138,7 @@ internal fun VoiceOptions(voice: PartyVoice.Ui, control: Dp?, talking: @Composab
     var echo by remember { mutableStateOf(PartyVoiceSettings.echoCancellation()) }
     var announce by remember { mutableStateOf(PartyVoiceSettings.announceJoins()) }
     val rnnoise = NoiseSuppressor.available
-    Section("Talking", compact) {
+    Section(trp("Talking"), compact) {
         talking()
         WideRow("Input", control) { modifier ->
             InputControl(inputMode, modifier) {
@@ -147,7 +149,7 @@ internal fun VoiceOptions(voice: PartyVoice.Ui, control: Dp?, talking: @Composab
         if (inputMode == VoiceInputMode.PUSH_TO_TALK) {
             WideRow("Mic level", control) { modifier -> Box(modifier) { LevelMeter(null) } }
         } else {
-            SettingRow("Automatic sensitivity", row) {
+            SettingRow(trp("Automatic sensitivity"), row) {
                 Switch(
                     checked = automatic && rnnoise,
                     onCheckedChange = {
@@ -181,8 +183,8 @@ internal fun VoiceOptions(voice: PartyVoice.Ui, control: Dp?, talking: @Composab
             }
         }
     }
-    Section("Sound processing", compact) {
-        SettingRow("Noise suppression", row) {
+    Section(trp("Sound processing"), compact) {
+        SettingRow(trp("Noise suppression"), row) {
             Switch(
                 checked = suppressing && rnnoise,
                 onCheckedChange = {
@@ -201,7 +203,7 @@ internal fun VoiceOptions(voice: PartyVoice.Ui, control: Dp?, talking: @Composab
             }
         }
         if (!rnnoise) VoiceHint("Noise suppression and automatic sensitivity don't work on this computer.")
-        SettingRow("Echo cancellation", row) {
+        SettingRow(trp("Echo cancellation"), row) {
             Switch(
                 checked = echo,
                 onCheckedChange = {
@@ -218,11 +220,11 @@ internal fun VoiceOptions(voice: PartyVoice.Ui, control: Dp?, talking: @Composab
             },
         )
     }
-    Section("Mic test", compact) {
+    Section(trp("Mic test"), compact) {
         val hint = when {
-            voice.micTestFailed -> "Couldn't open your microphone. Check which one is selected and try again."
-            voice.micTest -> "Talk and you'll hear yourself. Wear headphones so you don't get an echo."
-            else -> "Hear what your party hears, with noise suppression and your volume applied."
+            voice.micTestFailed -> trp("Couldn't open your microphone. Check which one is selected and try again.")
+            voice.micTest -> trp("Talk and you'll hear yourself. Wear headphones so you don't get an echo.")
+            else -> trp("Hear what your party hears, with noise suppression and your volume applied.")
         }
         if (compact) {
             MicTestButton(voice)
@@ -234,8 +236,8 @@ internal fun VoiceOptions(voice: PartyVoice.Ui, control: Dp?, talking: @Composab
             }
         }
     }
-    if (VoiceAnnouncer.SUPPORTED) Section("Announcements", compact) {
-        SettingRow("Read out voice joins", row) {
+    if (VoiceAnnouncer.SUPPORTED) Section(trp("Announcements"), compact) {
+        SettingRow(trp("Read out voice joins"), row) {
             Switch(
                 checked = announce,
                 onCheckedChange = {
@@ -281,10 +283,10 @@ private fun LevelMeter(threshold: Float?) {
 }
 
 private fun voiceStatus(party: Party?, inVoice: Boolean): String = when {
-    !PartyVoiceSettings.voiceAvailable() -> "Voice isn't available here"
-    party == null -> "Join a party to use voice"
-    inVoice -> "Connected"
-    else -> "Not in voice"
+    !PartyVoiceSettings.voiceAvailable() -> trp("Voice isn't available here")
+    party == null -> trp("Join a party to use voice")
+    inVoice -> trp("Connected")
+    else -> trp("Not in voice")
 }
 
 @Composable
@@ -348,7 +350,7 @@ private fun VolumeControl(input: Boolean, width: Dp) {
 
 @Composable
 private fun ModeControl(party: Party, width: Dp) {
-    val tabs = remember { listOf(TabItem(PartyVoiceMode.Party, "Everyone"), TabItem(PartyVoiceMode.Proximity, "Proximity")) }
+    val tabs = remember { listOf(TabItem(PartyVoiceMode.Party, trp("Everyone")), TabItem(PartyVoiceMode.Proximity, trp("Proximity"))) }
     val mode = if (party.settings.voiceMode == PartyVoiceMode.Proximity) PartyVoiceMode.Proximity else PartyVoiceMode.Party
     TabRow(tabs, mode, { PartyRepository.setVoiceMode(it) }, Modifier.width(width), style = TabStyle.Segmented, enabled = PartyRepository.isLeader(party))
 }
@@ -362,9 +364,9 @@ private fun InputControl(mode: VoiceInputMode, modifier: Modifier, onSelect: (Vo
         modifier = modifier,
         label = {
             when (it) {
-                VoiceInputMode.VOICE_ACTIVITY -> "Voice activity"
-                VoiceInputMode.PUSH_TO_TALK -> "Push to talk"
-                VoiceInputMode.PUSH_TO_MUTE -> "Push to mute"
+                VoiceInputMode.VOICE_ACTIVITY -> trp("Voice activity")
+                VoiceInputMode.PUSH_TO_TALK -> trp("Push to talk")
+                VoiceInputMode.PUSH_TO_MUTE -> trp("Push to mute")
             }
         },
         contentDescription = "Input mode",

@@ -2,6 +2,8 @@
 
 package org.polyfrost.polyplus.client.gui
 
+import org.polyfrost.polyplus.client.i18n.trp
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -69,7 +71,7 @@ private fun ColumnScope.DialogBody(content: @Composable ColumnScope.() -> Unit) 
 
 @Composable
 private fun ColumnScope.BadModsContent(warnings: List<BadMods.Warning>, onDismiss: () -> Unit, onDisable: () -> Unit) {
-    DialogTitle(if (warnings.size == 1) "Problematic mod detected" else "${warnings.size} problematic mods detected")
+    DialogTitle(if (warnings.size == 1) trp("Problematic mod detected") else "${warnings.size} problematic mods detected")
     Text(
         "These mods are known to cause crashes or conflicts with OneClient. We recommend removing them.",
         color = SocialTextSecondary,
@@ -82,7 +84,7 @@ private fun ColumnScope.BadModsContent(warnings: List<BadMods.Warning>, onDismis
         }
     }
     Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        TextButton(text = "Don't show again", onClick = onDisable, modifier = Modifier.weight(1f), size = ControlSize.Large)
+        TextButton(text = trp("Don't show again"), onClick = onDisable, modifier = Modifier.weight(1f), size = ControlSize.Large)
         TextButton(text = "OK", onClick = onDismiss, modifier = Modifier.weight(1f), style = ControlStyle.Primary, size = ControlSize.Large)
     }
 }

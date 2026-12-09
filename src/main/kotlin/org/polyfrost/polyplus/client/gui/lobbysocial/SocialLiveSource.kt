@@ -1,5 +1,7 @@
 package org.polyfrost.polyplus.client.gui.lobbysocial
 
+import org.polyfrost.polyplus.client.i18n.trp
+
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -59,7 +61,7 @@ internal fun seedOf(id: String): UUID =
 private fun relativeTime(sentAt: String): String? = runCatching {
     val elapsed = Duration.between(Instant.parse(sentAt), Instant.now())
     when {
-        elapsed.toMinutes() < 1 -> "Now"
+        elapsed.toMinutes() < 1 -> trp("Now")
         elapsed.toMinutes() < MINUTES_PER_HOUR -> "${elapsed.toMinutes()}m"
         elapsed.toHours() < HOURS_PER_DAY -> "${elapsed.toHours()}h"
         else -> "${elapsed.toDays()}d"
@@ -71,7 +73,7 @@ private fun clockTime(sentAt: String): String? = runCatching {
     val days = ChronoUnit.DAYS.between(sent.toLocalDate(), LocalDate.now(sent.zone))
     when {
         days < 1 -> messageClock(sent)
-        days == 1L -> "Yesterday"
+        days == 1L -> trp("Yesterday")
         days < DAYS_PER_WEEK -> WEEKDAY_FORMAT.format(sent)
         else -> DATE_FORMAT.format(sent)
     }

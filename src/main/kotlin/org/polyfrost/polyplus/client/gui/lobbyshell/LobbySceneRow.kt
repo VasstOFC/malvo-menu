@@ -2,6 +2,8 @@
 
 package org.polyfrost.polyplus.client.gui.lobbyshell
 
+import org.polyfrost.polyplus.client.i18n.trp
+
 import androidx.compose.animation.AnimatedVisibility
 import org.polyfrost.polyplus.client.gui.KitDangerColor
 import androidx.compose.animation.animateColorAsState
@@ -201,12 +203,12 @@ private fun StatusLine(entry: LobbySceneEntry?, chosen: String?) {
     val theme = PolyTheme.current
     Row(Modifier.height(StatusHeight), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
         when {
-            picked -> Badge("Picked".uppercase(), tone = BadgeTone.Accent, style = BadgeStyle.Solid)
-            showing -> Badge("Showing".uppercase(), style = BadgeStyle.Hairline)
+            picked -> Badge(trp("Picked").uppercase(), tone = BadgeTone.Accent, style = BadgeStyle.Solid)
+            showing -> Badge(trp("Showing").uppercase(), style = BadgeStyle.Hairline)
         }
-        if (entry?.manual == true) Badge("Manual".uppercase(), style = BadgeStyle.Hairline)
+        if (entry?.manual == true) Badge(trp("Manual").uppercase(), style = BadgeStyle.Hairline)
         if (unavailable) DangerTag("Unavailable".uppercase())
-        if (!picked && !showing && entry?.manual != true && !unavailable) Text("Not in use", color = theme.mutedText, style = theme.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+        if (!picked && !showing && entry?.manual != true && !unavailable) Text(trp("Not in use"), color = theme.mutedText, style = theme.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
     }
 }
 
@@ -252,12 +254,12 @@ private fun SceneOverflow(state: SceneBrowserState, entry: LobbySceneEntry?, can
     val inUse = chosenId() == (entry?.id ?: AUTOMATIC_KEY)
     val usable = entry == null || LobbySceneStore.usable(entry)
     val entries = buildList<MenuEntry> {
-        add(MenuAction(if (inUse) "In use" else "Use", { pickScene(entry?.id) }, enabled = canPick && usable && !inUse))
+        add(MenuAction(if (inUse) trp("In use") else trp("Use"), { pickScene(entry?.id) }, enabled = canPick && usable && !inUse))
         if (entry != null && !entry.bundled) {
-            if (LobbySceneStore.canRename(entry)) add(MenuAction("Rename", { state.renaming = entry }))
-            add(MenuAction(if (entry.favourite) "Unfavourite" else "Favourite", { LobbySceneStore.setFavourite(entry, !entry.favourite) }))
+            if (LobbySceneStore.canRename(entry)) add(MenuAction(trp("Rename"), { state.renaming = entry }))
+            add(MenuAction(if (entry.favourite) trp("Unfavourite") else trp("Favourite"), { LobbySceneStore.setFavourite(entry, !entry.favourite) }))
             add(MenuSeparator)
-            add(MenuAction("Delete", { state.pending = singleDeletion(entry) }, danger = true, dangerColor = KitDangerColor))
+            add(MenuAction(trp("Delete"), { state.pending = singleDeletion(entry) }, danger = true, dangerColor = KitDangerColor))
         }
     }
     Box {

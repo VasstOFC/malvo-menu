@@ -2,6 +2,8 @@
 
 package org.polyfrost.polyplus.client.gui.lobbyshell
 
+import org.polyfrost.polyplus.client.i18n.trp
+
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.AnimationVector1D
 import androidx.compose.animation.core.Spring
@@ -365,8 +367,8 @@ private fun pinnedMenuItems(lobby: LobbyShell, entry: ServerEntry, index: Int, c
 }
 
 private fun pinMoves(lobby: LobbyShell, index: Int, count: Int): List<MenuAction> = listOf(
-    MenuAction("Move left", { lobby.servers.movePinned(index, index - 1) }, enabled = index > 0),
-    MenuAction("Move right", { lobby.servers.movePinned(index, index + 1) }, enabled = index in 0 until count - 1),
+    MenuAction(trp("Move left"), { lobby.servers.movePinned(index, index - 1) }, enabled = index > 0),
+    MenuAction(trp("Move right"), { lobby.servers.movePinned(index, index + 1) }, enabled = index in 0 until count - 1),
 )
 
 @Composable
@@ -398,12 +400,12 @@ private fun RealmChip(lobby: LobbyShell, chip: RealmPinChip, index: Int, count: 
 
 private fun realmPinMenuItems(lobby: LobbyShell, chip: RealmPinChip, index: Int, count: Int): List<MenuAction> {
     val realm = chip.realm
-    val unpin = MenuAction("Unpin from home", {
+    val unpin = MenuAction(trp("Unpin from home"), {
         PolyPlusRecentServers.setRealmPinned(chip.pin.realm, chip.pin.name, false)
         lobby.servers.rebuild()
     }, icon = PINNED_ICON)
     if (realm == null) {
-        return listOf(MenuAction("Open in Realms", lobby::openRealms, icon = REALM_ICON)) + pinMoves(lobby, index, count) + unpin
+        return listOf(MenuAction(trp("Open in Realms"), lobby::openRealms, icon = REALM_ICON)) + pinMoves(lobby, index, count) + unpin
     }
     val items = realmMenuItems(lobby, realm)
     return items.take(1) + pinMoves(lobby, index, count) + items.drop(1)

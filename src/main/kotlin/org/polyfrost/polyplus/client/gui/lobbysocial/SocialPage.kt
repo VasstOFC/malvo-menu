@@ -2,6 +2,8 @@
 
 package org.polyfrost.polyplus.client.gui.lobbysocial
 
+import org.polyfrost.polyplus.client.i18n.trp
+
 import androidx.compose.foundation.layout.height
 import org.polyfrost.design.ui.ExperimentalDesignUiApi
 import androidx.compose.foundation.layout.Arrangement
@@ -120,7 +122,7 @@ internal fun BlockedMessage(availability: SocialAvailability, source: SocialSour
                 },
             ) {
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    TextButton(text = "Back", onClick = onBack, modifier = Modifier, size = ControlSize.Large)
+                    TextButton(text = trp("Back"), onClick = onBack, modifier = Modifier, size = ControlSize.Large)
                     TextButton(
                         text = "Try again",
                         icon = LobbyIcons.REFRESH,
@@ -135,7 +137,7 @@ internal fun BlockedMessage(availability: SocialAvailability, source: SocialSour
                     )
                 }
             }
-            else -> EmptyState("Connecting", Modifier.width(ConsentWidth).socialSurface(), state = LoadState.Loading)
+            else -> EmptyState(trp("Connecting"), Modifier.width(ConsentWidth).socialSurface(), state = LoadState.Loading)
         }
     }
 }

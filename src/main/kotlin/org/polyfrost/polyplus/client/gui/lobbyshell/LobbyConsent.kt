@@ -2,6 +2,8 @@
 
 package org.polyfrost.polyplus.client.gui.lobbyshell
 
+import org.polyfrost.polyplus.client.i18n.trp
+
 import org.polyfrost.design.ui.ExperimentalDesignUiApi
 import org.polyfrost.design.ui.components.ControlSize
 import org.polyfrost.design.ui.components.ControlStyle
@@ -49,9 +51,9 @@ internal fun ConsentStep(reason: String, modifier: Modifier, onDismiss: () -> Un
         LegalDocuments.load().onSuccess { document = it }.onFailure { failed = true }
     }
     Column(modifier.socialSurface().padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        PanelTitle("Turn on online services")
+        PanelTitle(trp("Turn on online services"))
         Text(reason, Modifier, theme.mutedText, theme.typography.body)
-        Text("Declining turns off crash reports and Polyfrost's online features. Minecraft multiplayer still works.", Modifier, theme.mutedText, theme.typography.small)
+        Text(trp("Declining turns off crash reports and Polyfrost's online features. Minecraft multiplayer still works."), Modifier, theme.mutedText, theme.typography.small)
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             TextButton(
                 text = "Terms of Service",
@@ -64,17 +66,17 @@ internal fun ConsentStep(reason: String, modifier: Modifier, onDismiss: () -> Un
                 modifier = Modifier.weight(1f), size = ControlSize.Large,
             )
         }
-        ToggleRow(label = "I agree to both", checked = agreed, onCheckedChange = { agreed = it }, modifier = Modifier)
+        ToggleRow(label = trp("I agree to both"), checked = agreed, onCheckedChange = { agreed = it }, modifier = Modifier)
         val loaded = document
         when {
             loaded != null -> Unit
-            failed -> Text("Couldn't load the current terms. Check your connection and try again.", Modifier, SocialDangerText, theme.typography.small)
-            else -> Text("Loading the current terms...", Modifier, theme.mutedText, theme.typography.small)
+            failed -> Text(trp("Couldn't load the current terms. Check your connection and try again."), Modifier, SocialDangerText, theme.typography.small)
+            else -> Text(trp("Loading the current terms..."), Modifier, theme.mutedText, theme.typography.small)
         }
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            TextButton(text = "Not now", onClick = onDismiss, modifier = Modifier.weight(1f), size = ControlSize.Large)
+            TextButton(text = trp("Not now"), onClick = onDismiss, modifier = Modifier.weight(1f), size = ControlSize.Large)
             if (loaded == null && failed) {
-                TextButton(text = "Retry", onClick = { attempt++ }, modifier = Modifier.weight(1f), size = ControlSize.Large, style = ControlStyle.Primary)
+                TextButton(text = trp("Retry"), onClick = { attempt++ }, modifier = Modifier.weight(1f), size = ControlSize.Large, style = ControlStyle.Primary)
             } else {
                 TextButton(
                     text = if (loaded == null) "Loading..." else "Agree",

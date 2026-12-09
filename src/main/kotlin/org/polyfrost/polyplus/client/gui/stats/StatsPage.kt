@@ -2,6 +2,8 @@
 
 package org.polyfrost.polyplus.client.gui.stats
 
+import org.polyfrost.polyplus.client.i18n.trp
+
 import org.polyfrost.oneconfig.api.platform.v1.Platform
 import org.polyfrost.design.ui.ExperimentalDesignUiApi
 import androidx.compose.foundation.Image
@@ -104,7 +106,7 @@ private fun StatusSheet(loading: Boolean, onBack: () -> Unit, modifier: Modifier
     Column(modifier.panel().padding(horizontal = 18.dp, vertical = 12.dp)) {
         PageHeader(onBack)
         if (loading) {
-            EmptyState("Loading stats", Modifier.fillMaxWidth().weight(1f))
+            EmptyState(trp("Loading stats"), Modifier.fillMaxWidth().weight(1f))
         } else {
             EmptyState(
                 "No stats yet",
@@ -121,7 +123,7 @@ private fun PageHeader(onBack: () -> Unit) {
         "Stats",
         titleStyle = pageTitleStyle(),
         leading = { BackButton(onBack) },
-        actions = { Text("Saved only on this PC", color = PolyTheme.current.mutedText, style = PolyTheme.current.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false) },
+        actions = { Text(trp("Saved only on this PC"), color = PolyTheme.current.mutedText, style = PolyTheme.current.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false) },
         spacing = 8.dp,
     )
 }
@@ -143,7 +145,7 @@ private fun HeroSheet(report: StatsReport, onBack: () -> Unit, modifier: Modifie
 @Composable
 private fun TotalFigure(report: StatsReport, modifier: Modifier) {
     Column(modifier, verticalArrangement = Arrangement.spacedBy(6.dp)) {
-        SectionHeader("Total playtime", contentPadding = PaddingValues(0.dp))
+        SectionHeader(trp("Total playtime"), contentPadding = PaddingValues(0.dp))
         Text(formatDuration(report.totalMillis), style = PolyTheme.current.typography.body.copy(fontSize = 64.sp, fontWeight = FontWeight.SemiBold), maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
         Text(playSplit(report), color = PolyTheme.current.mutedText, style = PolyTheme.current.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
     }
@@ -158,9 +160,9 @@ private fun playSplit(report: StatsReport): String = listOfNotNull(
 private fun WeekFigure(report: StatsReport, modifier: Modifier) {
     val played = report.weekMillis > 0L
     Column(modifier, verticalArrangement = Arrangement.spacedBy(6.dp)) {
-        SectionHeader("This week", contentPadding = PaddingValues(0.dp))
+        SectionHeader(trp("This week"), contentPadding = PaddingValues(0.dp))
         if (played) Text(formatDuration(report.weekMillis), style = PolyTheme.current.typography.body.copy(fontSize = 36.sp, fontWeight = FontWeight.SemiBold), maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
-        Text(if (played) "Last 7 days" else "Counted from now on", color = PolyTheme.current.mutedText, style = PolyTheme.current.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+        Text(if (played) trp("Last 7 days") else trp("Counted from now on"), color = PolyTheme.current.mutedText, style = PolyTheme.current.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
     }
 }
 
@@ -226,7 +228,7 @@ private fun PlacesSheet(lobby: LobbyShell, report: StatsReport, modifier: Modifi
     Row(modifier.panel().padding(16.dp), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
         PlaceColumn("Most played worlds", Modifier.weight(1f)) {
             if (report.worlds.isEmpty()) {
-                EmptyState("No worlds yet", Modifier.fillMaxSize(), "Play a singleplayer world and it shows up here.")
+                EmptyState(trp("No worlds yet"), Modifier.fillMaxSize(), trp("Play a singleplayer world and it shows up here."))
             } else {
                 WorldRows(lobby, report.worlds)
             }
@@ -234,7 +236,7 @@ private fun PlacesSheet(lobby: LobbyShell, report: StatsReport, modifier: Modifi
         Divider(vertical = true)
         PlaceColumn("Most played servers", Modifier.weight(1f)) {
             if (report.servers.isEmpty()) {
-                EmptyState("No servers yet", Modifier.fillMaxSize(), "Vanilla doesn't save server time, so it's counted from now on. Join a server to start.")
+                EmptyState(trp("No servers yet"), Modifier.fillMaxSize(), trp("Vanilla doesn't save server time, so it's counted from now on. Join a server to start."))
             } else {
                 ServerRows(lobby, report.servers)
             }
@@ -317,11 +319,11 @@ private fun ShareBar(share: Float) {
 private fun TotalsSheet(report: StatsReport, modifier: Modifier) {
     val rows = totalRows(report)
     if (rows.isEmpty()) {
-        EmptyState("No world stats yet", modifier.panel(), "Blocks mined, mobs killed and more come from your singleplayer worlds.")
+        EmptyState(trp("No world stats yet"), modifier.panel(), trp("Blocks mined, mobs killed and more come from your singleplayer worlds."))
         return
     }
     Column(modifier.panel().padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-        PanelTitle("Totals")
+        PanelTitle(trp("Totals"))
         ScrollFade(Modifier.fillMaxWidth().weight(1f), 0.dp) {
             rows.forEachIndexed { index, row ->
                 if (index > 0) Divider()

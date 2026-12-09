@@ -2,6 +2,8 @@
 
 package org.polyfrost.polyplus.client.gui.lobbysocial
 
+import org.polyfrost.polyplus.client.i18n.trp
+
 import androidx.compose.foundation.layout.height
 import org.polyfrost.polyplus.client.gui.KitDangerColor
 import androidx.compose.ui.text.style.TextOverflow
@@ -134,7 +136,7 @@ internal fun FillWhenEmpty(paging: ListPaging?) {
 @Composable
 internal fun PageLoadingRow() {
     Box(Modifier.fillMaxWidth().height(32.dp), contentAlignment = Alignment.Center) {
-        Text("Loading more...", color = PolyTheme.current.mutedText, style = PolyTheme.current.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+        Text(trp("Loading more..."), color = PolyTheme.current.mutedText, style = PolyTheme.current.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
     }
 }
 
@@ -334,7 +336,7 @@ internal fun InboxItem.menuItems(): List<MenuAction> = listOfNotNull(
     MenuAction(dismissLabel, dismiss),
 ) + more()
 
-internal fun blockMenuItem(name: String, onBlock: () -> Unit): MenuAction = MenuAction("Block", {
+internal fun blockMenuItem(name: String, onBlock: () -> Unit): MenuAction = MenuAction(trp("Block"), {
     Confirm.ask("Block $name?", "You won't see their messages or requests. You can unblock them later.", "Block", onBlock, icon = LobbyIcons.CLOSE)
 }, danger = true, dangerColor = KitDangerColor)
 
@@ -344,7 +346,7 @@ internal fun blockMenuItem(source: SocialSource, person: SocialPerson, onBlocked
 }
 
 internal fun friendMenuItems(state: SocialPageState, person: SocialPerson): List<MenuAction> = listOf(
-    MenuAction("Remove friend", {
+    MenuAction(trp("Remove friend"), {
         Confirm.ask("Remove ${person.name}?", "They will be removed from your friends list.", "Remove friend", {
             state.selected = null
             state.source.remove(person)
@@ -356,9 +358,9 @@ internal fun friendMenuItems(state: SocialPageState, person: SocialPerson): List
 internal fun friendshipMenuItem(state: SocialPageState, snapshot: SocialSnapshot, person: SocialPerson): MenuAction {
     val request = snapshot.requestWith(person.id)
     return when {
-        request == null -> MenuAction("Add friend", { state.source.addFriend(person) }, icon = SOCIAL_ASSETS + "user-plus-01.svg")
-        request.incoming -> MenuAction("Accept friend request", { state.source.accept(request) }, icon = SOCIAL_ASSETS + "user-plus-01.svg")
-        else -> MenuAction("Friend request sent", {}, icon = SOCIAL_ASSETS + "user-plus-01.svg", enabled = false)
+        request == null -> MenuAction(trp("Add friend"), { state.source.addFriend(person) }, icon = SOCIAL_ASSETS + "user-plus-01.svg")
+        request.incoming -> MenuAction(trp("Accept friend request"), { state.source.accept(request) }, icon = SOCIAL_ASSETS + "user-plus-01.svg")
+        else -> MenuAction(trp("Friend request sent"), {}, icon = SOCIAL_ASSETS + "user-plus-01.svg", enabled = false)
     }
 }
 
@@ -382,7 +384,7 @@ internal fun worldInviteItem(state: SocialPageState, person: SocialPerson, hosti
 }
 
 internal fun friendRowItems(state: SocialPageState, person: SocialPerson): List<MenuAction> = listOfNotNull(
-    MenuAction("Message", { state.source.message(person) }, icon = SOCIAL_ASSETS + "message-chat-circle.svg"),
+    MenuAction(trp("Message"), { state.source.message(person) }, icon = SOCIAL_ASSETS + "message-chat-circle.svg"),
     partyInviteItem(person.id).takeIf { person.online },
     worldInviteItem(state, person),
 ) + friendMenuItems(state, person)
@@ -415,7 +417,7 @@ internal fun FriendDetailPanel(state: SocialPageState, snapshot: SocialSnapshot,
                 Text(person.status, color = if (person.online) SocialTextPrimary else PolyTheme.current.mutedText, style = PolyTheme.current.typography.body, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
             }
             FriendMenu(state, person)
-            IconButton(icon = LobbyIcons.CLOSE, contentDescription = "Close", onClick = { state.selected = null }, modifier = Modifier.size(34.dp), tint = PolyTheme.current.textColor, tooltipPlacement = TooltipPlacement.BelowStart)
+            IconButton(icon = LobbyIcons.CLOSE, contentDescription = trp("Close"), onClick = { state.selected = null }, modifier = Modifier.size(34.dp), tint = PolyTheme.current.textColor, tooltipPlacement = TooltipPlacement.BelowStart)
         }
         person.since?.let { Text("Friends since $it", color = PolyTheme.current.mutedText, style = PolyTheme.current.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false) }
         TextButton(
@@ -429,7 +431,7 @@ internal fun FriendDetailPanel(state: SocialPageState, snapshot: SocialSnapshot,
         )
         WorldAction(state, snapshot, person, Modifier.fillMaxWidth())
         if (person.online) PartyInvitePrompt(person.id, Modifier.fillMaxWidth())
-        if (groups.isNotEmpty()) SectionHeader("Shared groups")
+        if (groups.isNotEmpty()) SectionHeader(trp("Shared groups"))
         ScrollFade(Modifier.weight(1f).fillMaxWidth(), 6.dp) {
             groups.forEach { group ->
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -443,7 +445,7 @@ internal fun FriendDetailPanel(state: SocialPageState, snapshot: SocialSnapshot,
 
 @Composable
 internal fun NoFriendsMessage(state: SocialPageState, modifier: Modifier) {
-    EmptyState("No friends yet", modifier.fillMaxSize(), text = "Add a friend by username to see when they are online.") {
+    EmptyState(trp("No friends yet"), modifier.fillMaxSize(), text = trp("Add a friend by username to see when they are online.")) {
         TextButton(
             text = "Add friend",
             icon = SOCIAL_ASSETS + "user-plus-01.svg",

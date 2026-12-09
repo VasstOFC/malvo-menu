@@ -2,6 +2,8 @@
 
 package org.polyfrost.polyplus.client.gui.news
 
+import org.polyfrost.polyplus.client.i18n.trp
+
 import androidx.compose.foundation.lazy.rememberLazyListState
 import org.polyfrost.design.ui.ExperimentalDesignUiApi
 import org.polyfrost.design.ui.components.ControlSize
@@ -87,7 +89,7 @@ private fun NewsHeader(onBack: () -> Unit) {
         Modifier.height(54.dp).panel(16.dp).padding(horizontal = 12.dp),
         titleStyle = pageTitleStyle(),
         leading = { BackButton(onBack) },
-        actions = { TextButton(text = "Open blog", icon = LINK_ICON, onClick = { NewsFeed.openBlog() }, style = ControlStyle.Secondary, size = ControlSize.Large) },
+        actions = { TextButton(text = trp("Open blog"), icon = LINK_ICON, onClick = { NewsFeed.openBlog() }, style = ControlStyle.Secondary, size = ControlSize.Large) },
         spacing = 8.dp,
     )
 }
@@ -95,12 +97,12 @@ private fun NewsHeader(onBack: () -> Unit) {
 @Composable
 private fun NewsStatus(modifier: Modifier) {
     when {
-        !NewsFeed.enabled -> EmptyState("News is off", modifier, "Turn on online features to see posts from the Polyfrost blog.")
-        NewsFeed.loading || !NewsFeed.loaded -> EmptyState("Loading news", modifier)
-        NewsFeed.failed -> EmptyState("Couldn't load news", modifier, "Check your connection and try again.") {
-            TextButton(text = "Try again", onClick = { NewsFeed.refresh(force = true) }, style = ControlStyle.Primary, size = ControlSize.Large)
+        !NewsFeed.enabled -> EmptyState(trp("News is off"), modifier, trp("Turn on online features to see posts from the Polyfrost blog."))
+        NewsFeed.loading || !NewsFeed.loaded -> EmptyState(trp("Loading news"), modifier)
+        NewsFeed.failed -> EmptyState(trp("Couldn't load news"), modifier, trp("Check your connection and try again.")) {
+            TextButton(text = trp("Try again"), onClick = { NewsFeed.refresh(force = true) }, style = ControlStyle.Primary, size = ControlSize.Large)
         }
-        else -> EmptyState("No news yet", modifier, "New posts from the Polyfrost blog show up here.")
+        else -> EmptyState(trp("No news yet"), modifier, trp("New posts from the Polyfrost blog show up here."))
     }
 }
 
@@ -113,7 +115,7 @@ private fun FeaturePanel(post: NewsPost, modifier: Modifier) {
             Text(post.title, style = PolyTheme.current.typography.body.copy(fontSize = 28.sp, fontWeight = FontWeight.Medium), maxLines = 2, overflow = TextOverflow.Ellipsis)
             if (post.summary.isNotEmpty()) Text(post.summary, color = PolyTheme.current.mutedText, style = PolyTheme.current.typography.heading.copy(fontWeight = FontWeight.Normal), maxLines = 3, overflow = TextOverflow.Ellipsis)
             Box(Modifier.padding(top = 6.dp)) {
-                TextButton(text = "Read on the blog", icon = LINK_ICON, onClick = { NewsFeed.open(post) }, style = ControlStyle.Primary, size = ControlSize.Large)
+                TextButton(text = trp("Read on the blog"), icon = LINK_ICON, onClick = { NewsFeed.open(post) }, style = ControlStyle.Primary, size = ControlSize.Large)
             }
         }
     }
@@ -122,7 +124,7 @@ private fun FeaturePanel(post: NewsPost, modifier: Modifier) {
 @Composable
 private fun PostList(posts: List<NewsPost>, selected: NewsPost?, onSelect: (NewsPost) -> Unit, modifier: Modifier) {
     Column(modifier.panel().padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        PanelTitle("All posts", Modifier.padding(start = 4.dp, top = 4.dp))
+        PanelTitle(trp("All posts"), Modifier.padding(start = 4.dp, top = 4.dp))
         val list = rememberLazyListState()
         ScrollContainer(list, Modifier.fillMaxWidth().weight(1f), scrollbar = false) {
             LazyColumn(Modifier.fillMaxSize(), list, verticalArrangement = Arrangement.spacedBy(4.dp)) {

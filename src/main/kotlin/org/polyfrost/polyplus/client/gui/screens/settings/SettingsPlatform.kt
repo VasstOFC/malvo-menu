@@ -1,5 +1,7 @@
 package org.polyfrost.polyplus.client.gui.screens.settings
 
+import org.polyfrost.polyplus.client.i18n.trp
+
 //? if > 1.8.9 {
 import net.minecraft.client.gui.screens.Screen
 //?} else {
@@ -146,9 +148,9 @@ internal object SettingsPlatform {
         val quality = listOf(o.biomeBlendRadius()) +
             all.filter { it !in display && it !in preferences && it !== o.graphicsMode() && it !== o.biomeBlendRadius() }
         return listOf(
-            SettingSection("Display", listOf(fullscreenModeRow()) + display.mapNotNull { row(it) }),
-            SettingSection("Quality", listOfNotNull(row(o.graphicsMode(), wide = true)) + quality.mapNotNull { row(it) }),
-            SettingSection("Preferences", listOfNotNull(row(o.fov())) + preferences.mapNotNull { row(it) }),
+            SettingSection(trp("Display"), listOf(fullscreenModeRow()) + display.mapNotNull { row(it) }),
+            SettingSection(trp("Quality"), listOfNotNull(row(o.graphicsMode(), wide = true)) + quality.mapNotNull { row(it) }),
+            SettingSection(trp("Preferences"), listOfNotNull(row(o.fov())) + preferences.mapNotNull { row(it) }),
         )
     }
     *///?}

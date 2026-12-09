@@ -2,6 +2,8 @@
 
 package org.polyfrost.polyplus.client.gui.lobbyshell
 
+import org.polyfrost.polyplus.client.i18n.trp
+
 import androidx.compose.animation.Crossfade
 import org.polyfrost.polyplus.client.gui.KitDangerColor
 import androidx.compose.animation.core.tween
@@ -173,7 +175,7 @@ private fun RowScope.SelectionBar(state: SceneBrowserState, captures: List<Lobby
         dangerColor = KitDangerColor,
         enabled = picked.isNotEmpty(),
     )
-    TextButton(text = "Cancel", onClick = state::leaveSelect, size = ControlSize.Regular, style = ControlStyle.Secondary)
+    TextButton(text = trp("Cancel"), onClick = state::leaveSelect, size = ControlSize.Regular, style = ControlStyle.Secondary)
 }
 
 @Composable
@@ -197,7 +199,7 @@ private fun SceneViewMenu(state: SceneBrowserState, captures: List<LobbySceneEnt
             size = ControlSize.Regular,
             contentDescription = "Sort and filter, $value",
             active = open,
-            leading = { Text("Sort", Modifier, theme.textColorSecondary, theme.typography.small) },
+            leading = { Text(trp("Sort"), Modifier, theme.textColorSecondary, theme.typography.small) },
             trailing = { ThemedIcon(SOCIAL_ASSETS + "chevron-up.svg", theme.textColor, 14.dp, Modifier.rotate(chevron)) },
         )
         DropdownMenu(open, { open = false }, entries, placement = Placement.BelowStart)
@@ -209,7 +211,7 @@ private fun SceneList(state: SceneBrowserState, items: List<SceneItem>, canPick:
     val list = state.list
     Box(modifier) {
         if (items.isEmpty()) {
-            EmptyState("Nothing matches", Modifier.fillMaxSize(), "Try another search or filter.")
+            EmptyState(trp("Nothing matches"), Modifier.fillMaxSize(), trp("Try another search or filter."))
         } else {
             ScrollContainer(list, Modifier.fillMaxSize(), scrollbar = false, fadingEdges = true) {
                 LazyColumn(Modifier.fillMaxSize(), list, verticalArrangement = Arrangement.spacedBy(6.dp)) {

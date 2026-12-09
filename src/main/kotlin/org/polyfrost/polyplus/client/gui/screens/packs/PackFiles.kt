@@ -1,5 +1,7 @@
 package org.polyfrost.polyplus.client.gui.screens.packs
 
+import org.polyfrost.polyplus.client.i18n.trp
+
 //? if >= 26.3 {
 import com.mojang.blaze3d.Blaze3D
 //?}
@@ -70,12 +72,12 @@ internal object PackFiles {
     fun validName(name: String): String? {
         val trimmed = name.trim()
         return when {
-            trimmed.isEmpty() -> "Give the folder a name."
+            trimmed.isEmpty() -> trp("Give the folder a name.")
             trimmed == "." || trimmed == ".." || trimmed.startsWith(".") -> "Folder names can't start with a dot."
             trimmed.any { it in INVALID || it.code < 32 } -> "Folder names can't use \\ / : * ? \" < > |"
             trimmed.endsWith(".") -> "Folder names can't end with a dot."
-            trimmed.uppercase(Locale.ROOT).substringBefore('.') in RESERVED -> "That name is reserved by the system."
-            trimmed.length > 64 -> "Use 64 characters or fewer."
+            trimmed.uppercase(Locale.ROOT).substringBefore('.') in RESERVED -> trp("That name is reserved by the system.")
+            trimmed.length > 64 -> trp("Use 64 characters or fewer.")
             else -> null
         }
     }

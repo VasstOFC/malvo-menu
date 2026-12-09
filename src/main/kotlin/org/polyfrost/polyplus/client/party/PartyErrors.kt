@@ -1,5 +1,7 @@
 package org.polyfrost.polyplus.client.party
 
+import org.polyfrost.polyplus.client.i18n.trp
+
 import org.polyfrost.polyplus.client.network.http.PartyApiException
 
 object PartyErrors {
@@ -42,8 +44,8 @@ object PartyErrors {
         val api = error as? PartyApiException ?: return fallback
         api.code?.let(MESSAGES::get)?.let { return it }
         return when (api.status) {
-            401, 403 -> "You can't do that"
-            404 -> "You're not in a party"
+            401, 403 -> trp("You can't do that")
+            404 -> trp("You're not in a party")
             429 -> MESSAGES.getValue(RATE_LIMITED)
             else -> fallback
         }

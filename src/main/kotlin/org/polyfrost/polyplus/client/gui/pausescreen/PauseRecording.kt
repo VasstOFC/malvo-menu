@@ -2,6 +2,8 @@
 
 package org.polyfrost.polyplus.client.gui.pausescreen
 
+import org.polyfrost.polyplus.client.i18n.trp
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -177,7 +179,7 @@ private fun StartPill() {
         Modifier.height(START_PILL).background(PolyTheme.accent, PolyTheme.current.shapes.pill).padding(horizontal = 12.dp),
         contentAlignment = Alignment.Center,
     ) {
-        Text("Start", color = PolyTheme.current.accentTextColor, style = PolyTheme.current.typography.small.copy(fontWeight = FontWeight.Medium), maxLines = 1, softWrap = false)
+        Text(trp("Start"), color = PolyTheme.current.accentTextColor, style = PolyTheme.current.typography.small.copy(fontWeight = FontWeight.Medium), maxLines = 1, softWrap = false)
     }
 }
 
@@ -213,7 +215,7 @@ private fun RecordingTime(live: LiveView) {
     val ink = if (live.paused) PolyTheme.current.mutedText else SocialTextPrimary
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         live.elapsedSeconds?.let { TabularLabel(elapsedText(it), TIME_TEXT, ink) }
-        Text(if (live.paused) "Paused" else "Recording", color = PolyTheme.current.mutedText, style = PolyTheme.current.typography.small.copy(fontWeight = FontWeight.Medium), maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+        Text(if (live.paused) trp("Paused") else trp("Recording"), color = PolyTheme.current.mutedText, style = PolyTheme.current.typography.small.copy(fontWeight = FontWeight.Medium), maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
     }
 }
 

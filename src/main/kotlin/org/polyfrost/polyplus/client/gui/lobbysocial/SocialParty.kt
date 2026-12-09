@@ -2,6 +2,8 @@
 
 package org.polyfrost.polyplus.client.gui.lobbysocial
 
+import org.polyfrost.polyplus.client.i18n.trp
+
 import androidx.compose.foundation.layout.height
 import org.polyfrost.polyplus.client.gui.KitDangerColor
 import androidx.compose.foundation.border
@@ -122,11 +124,11 @@ internal fun locationLabel(state: MemberState?, online: Boolean): String {
     if (!online) return "Offline"
     val location = state?.location ?: return "Online"
     return when (location.kind) {
-        LocationKind.Menu -> "In menu"
-        LocationKind.Singleplayer -> "Singleplayer"
+        LocationKind.Menu -> trp("In menu")
+        LocationKind.Singleplayer -> trp("Singleplayer")
         LocationKind.Server -> location.display?.let { "On $it" } ?: "On a server"
-        LocationKind.HostedWorld -> "In a hosted world"
-        LocationKind.Unknown -> "Online"
+        LocationKind.HostedWorld -> trp("In a hosted world")
+        LocationKind.Unknown -> trp("Online")
     }
 }
 
@@ -134,11 +136,11 @@ private fun voiceLabel(member: PartyMember?, state: MemberState?): String? {
     val voice = state?.voice ?: return null
     if (!voice.inVoice) return null
     return when {
-        voice.micBlocked -> "Can't talk (mic blocked)"
-        member?.voiceHardMuted == true -> "Muted by leader"
-        voice.deafened -> "Deafened"
-        voice.muted -> "Muted"
-        else -> "In voice"
+        voice.micBlocked -> trp("Can't talk (mic blocked)")
+        member?.voiceHardMuted == true -> trp("Muted by leader")
+        voice.deafened -> trp("Deafened")
+        voice.muted -> trp("Muted")
+        else -> trp("In voice")
     }
 }
 
@@ -230,9 +232,9 @@ internal fun memberMuteItem(cell: PartyCell): MenuAction? {
 }
 
 internal fun linkLabel(link: VoiceLink): String = when (link.quality) {
-    LinkQuality.Good -> "Good connection"
-    LinkQuality.Fair -> "Unstable connection"
-    LinkQuality.Poor -> "Bad connection"
+    LinkQuality.Good -> trp("Good connection")
+    LinkQuality.Fair -> trp("Unstable connection")
+    LinkQuality.Poor -> trp("Bad connection")
 }
 
 internal fun memberSoundMuteItem(cell: PartyCell): MenuAction? {
@@ -301,9 +303,9 @@ internal fun partyInviteItem(
     party: Party? = PartyRepository.party.value,
     outgoing: List<PartyInvite> = PartyRepository.outgoingInvites.value,
 ): MenuAction? = when {
-    party?.members?.any { PartyRepository.samePlayer(it.player, friendId) } == true -> MenuAction("In your party", {}, enabled = false)
-    outgoing.any { PartyRepository.samePlayer(it.recipient, friendId) } -> MenuAction("Invited to party", {}, enabled = false)
-    PartyRepository.canInvite(party) -> MenuAction("Invite to party", { PartyRepository.invite(friendId) }, icon = PartyIcons.INVITE)
+    party?.members?.any { PartyRepository.samePlayer(it.player, friendId) } == true -> MenuAction(trp("In your party"), {}, enabled = false)
+    outgoing.any { PartyRepository.samePlayer(it.recipient, friendId) } -> MenuAction(trp("Invited to party"), {}, enabled = false)
+    PartyRepository.canInvite(party) -> MenuAction(trp("Invite to party"), { PartyRepository.invite(friendId) }, icon = PartyIcons.INVITE)
     else -> null
 }
 
@@ -409,11 +411,11 @@ internal fun InvitePicker(party: Party?) {
         .sortedWith(compareByDescending<Friend> { it.online }.thenBy { (names[it.player] ?: it.player).lowercase() })
     Column(Modifier.width(PickerWidth).popup().padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Text("Invite to party", modifier = Modifier.weight(1f), style = PolyTheme.current.typography.heading.copy(fontWeight = FontWeight.Medium), maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+            Text(trp("Invite to party"), modifier = Modifier.weight(1f), style = PolyTheme.current.typography.heading.copy(fontWeight = FontWeight.Medium), maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
             Text("${members.size.coerceAtLeast(1)} of ${PartyRepository.MAX_MEMBERS}", color = PolyTheme.current.mutedText, style = PolyTheme.current.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
         }
         if (candidates.isEmpty()) {
-            Text("No friends to invite yet", color = PolyTheme.current.mutedText, style = PolyTheme.current.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+            Text(trp("No friends to invite yet"), color = PolyTheme.current.mutedText, style = PolyTheme.current.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
         }
         val paging = ListPaging(more, loading, friends.size, true, FriendsRepository.friendsPaging::loadMore)
         ScrollFade(Modifier, 6.dp, maxHeight = 280.dp, ink = PolyTheme.current.pageBackground, paging = paging) {
@@ -423,12 +425,12 @@ internal fun InvitePicker(party: Party?) {
                     PlayerHead(seedOf(friend.player), 28.dp, Modifier, shape = headShape(28.dp))
                     Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(1.dp)) {
                         Text(names[friend.player] ?: PlayerNamesRepository.nameOr(friend.player), style = PolyTheme.current.typography.body.copy(fontWeight = FontWeight.Medium), maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
-                        Text(if (friend.online) "Online" else "Offline", color = PolyTheme.current.mutedText, style = PolyTheme.current.typography.caption, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+                        Text(if (friend.online) trp("Online") else trp("Offline"), color = PolyTheme.current.mutedText, style = PolyTheme.current.typography.caption, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
                     }
                     if (invite != null) {
-                        TextButton(text = "Cancel invite", onClick = { PartyRepository.cancel(invite) }, modifier = Modifier, size = ControlSize.Large)
+                        TextButton(text = trp("Cancel invite"), onClick = { PartyRepository.cancel(invite) }, modifier = Modifier, size = ControlSize.Large)
                     } else {
-                        TextButton(text = "Invite", onClick = { PartyRepository.invite(friend.player) }, modifier = Modifier, style = ControlStyle.Primary, size = ControlSize.Large)
+                        TextButton(text = trp("Invite"), onClick = { PartyRepository.invite(friend.player) }, modifier = Modifier, style = ControlStyle.Primary, size = ControlSize.Large)
                     }
                 }
             }
@@ -439,7 +441,7 @@ internal fun InvitePicker(party: Party?) {
 @Composable
 internal fun VoiceModeChips(party: Party) {
     val leader = PartyRepository.isLeader(party)
-    val tabs = listOf(TabItem(PartyVoiceMode.Party, "Everyone"), TabItem(PartyVoiceMode.Proximity, "Proximity"))
+    val tabs = listOf(TabItem(PartyVoiceMode.Party, trp("Everyone")), TabItem(PartyVoiceMode.Proximity, trp("Proximity")))
     val selected = if (party.settings.voiceMode == PartyVoiceMode.Proximity) PartyVoiceMode.Proximity else PartyVoiceMode.Party
     TabRow(tabs, selected, { if (leader) PartyRepository.setVoiceMode(it) }, style = TabStyle.Chips, size = ChipDefaults.size, fill = false)
 }
@@ -474,7 +476,7 @@ internal fun PartyMenu(party: Party, onVoice: (() -> Unit)? = null, onClose: () 
         VoiceModeChips(party)
         if (leader) {
             PartyMenuHeading("Who can invite")
-            val tabs = listOf(TabItem(PartyInvitePolicy.Leader, "Only me"), TabItem(PartyInvitePolicy.Members, "Everyone"))
+            val tabs = listOf(TabItem(PartyInvitePolicy.Leader, trp("Only me")), TabItem(PartyInvitePolicy.Members, trp("Everyone")))
             val policy = if (party.settings.invitePolicy == PartyInvitePolicy.Members) PartyInvitePolicy.Members else PartyInvitePolicy.Leader
             TabRow(tabs, policy, { PartyRepository.setInvitePolicy(it) }, style = TabStyle.Chips, size = ChipDefaults.size, fill = false)
         }
@@ -534,14 +536,14 @@ private fun VoiceMenuPage(onBack: () -> Unit) {
 private fun PartyMenuPanel(title: String, onBack: () -> Unit, content: @Composable ColumnScope.() -> Unit) {
     PartyMenuHeading(title)
     ScrollFade(Modifier, 12.dp, maxHeight = PanelMenuHeight, ink = PolyTheme.current.pageBackground, content = content)
-    TextButton(text = "Back", onClick = onBack, modifier = Modifier.fillMaxWidth(), size = ControlSize.Large)
+    TextButton(text = trp("Back"), onClick = onBack, modifier = Modifier.fillMaxWidth(), size = ControlSize.Large)
 }
 
 @Composable
 private fun DevicePicker(input: Boolean, onBack: () -> Unit) {
     PartyMenuHeading(if (input) "Microphone" else "Speaker")
     DeviceOptions(input, onBack)
-    TextButton(text = "Back", onClick = onBack, modifier = Modifier.fillMaxWidth(), size = ControlSize.Large)
+    TextButton(text = trp("Back"), onClick = onBack, modifier = Modifier.fillMaxWidth(), size = ControlSize.Large)
 }
 
 @Composable
@@ -676,9 +678,9 @@ private fun LeaveWorldDialog() {
     val problem = pending.problem
     ModalDialog(
         PartyJoin::cancel,
-        title = { DialogTitle(if (problem != null) "Can't join" else "Leave this world?") },
+        title = { DialogTitle(if (problem != null) trp("Can't join") else trp("Leave this world?")) },
         buttons = {
-            TextButton(text = if (problem != null) "Close" else "Cancel", onClick = PartyJoin::cancel)
+            TextButton(text = if (problem != null) trp("Close") else trp("Cancel"), onClick = PartyJoin::cancel)
             if (problem == null) {
                 TextButton(
                     text = if (pending.ready) "Leave and join" else "Checking...",

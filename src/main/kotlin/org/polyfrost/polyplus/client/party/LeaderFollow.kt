@@ -1,5 +1,7 @@
 package org.polyfrost.polyplus.client.party
 
+import org.polyfrost.polyplus.client.i18n.trp
+
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -81,8 +83,8 @@ object LeaderFollow {
         val name: String get() = PlayerNamesRepository.nameOr(leader)
         val busy: Boolean get() = joining || requested
         val status: String? get() = when {
-            joining -> "Joining..."
-            requested -> "Requested..."
+            joining -> trp("Joining...")
+            requested -> trp("Requested...")
             else -> null
         }
     }

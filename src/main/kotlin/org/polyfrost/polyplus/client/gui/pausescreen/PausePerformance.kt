@@ -2,6 +2,8 @@
 
 package org.polyfrost.polyplus.client.gui.pausescreen
 
+import org.polyfrost.polyplus.client.i18n.trp
+
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.hoverable
@@ -273,36 +275,36 @@ private fun PerfPanel(view: PerfView) {
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Text("Performance", Modifier.weight(1f), style = PolyTheme.current.typography.label, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+            Text(trp("Performance"), Modifier.weight(1f), style = PolyTheme.current.typography.label, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
             Text("spark", color = PolyTheme.current.mutedText, style = PolyTheme.current.typography.caption, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
         }
-        PanelSection("Frame") {
-            PanelStat("FPS", view.fps.toString())
-            PanelStat("Frame time", view.frameMs?.let { "${millis(it)} ms" } ?: "--")
+        PanelSection(trp("Frame")) {
+            PanelStat(trp("FPS"), view.fps.toString())
+            PanelStat(trp("Frame time"), view.frameMs?.let { "${millis(it)} ms" } ?: "--")
         }
         if (view.singleplayer) {
-            PanelSection("Server") {
+            PanelSection(trp("Server")) {
                 val server = view.stats?.server
                 if (view.worldPaused) {
-                    Text("Paused while this menu is open", color = PolyTheme.current.mutedText, style = PolyTheme.current.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+                    Text(trp("Paused while this menu is open"), color = PolyTheme.current.mutedText, style = PolyTheme.current.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
                 } else {
-                    PanelStat("TPS, 10s", server?.tps10s?.let(::one) ?: "--")
-                    PanelStat("TPS, 1m", server?.tps1m?.let(::one) ?: "--")
-                    PanelStat("MSPT average", server?.msptMean?.let { "${millis(it)} ms" } ?: "--")
-                    PanelStat("MSPT max", server?.msptMax?.let { "${millis(it)} ms" } ?: "--")
+                    PanelStat(trp("TPS, 10s"), server?.tps10s?.let(::one) ?: "--")
+                    PanelStat(trp("TPS, 1m"), server?.tps1m?.let(::one) ?: "--")
+                    PanelStat(trp("MSPT average"), server?.msptMean?.let { "${millis(it)} ms" } ?: "--")
+                    PanelStat(trp("MSPT max"), server?.msptMax?.let { "${millis(it)} ms" } ?: "--")
                 }
             }
         }
         val cpuProcess = view.stats?.cpuProcess
         val cpuSystem = view.stats?.cpuSystem
         if (cpuProcess != null || cpuSystem != null) {
-            PanelSection("CPU") {
-                PanelStat("Game", cpuProcess?.let(::percent) ?: "--")
-                PanelStat("System", cpuSystem?.let(::percent) ?: "--")
+            PanelSection(trp("CPU")) {
+                PanelStat(trp("Game"), cpuProcess?.let(::percent) ?: "--")
+                PanelStat(trp("System"), cpuSystem?.let(::percent) ?: "--")
             }
         }
         Divider()
-        Text(if (view.profiling) "spark is profiling. Click for options." else "Click for spark tools", color = PolyTheme.current.mutedText, style = PolyTheme.current.typography.caption, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+        Text(if (view.profiling) "spark is profiling. Click for options." else trp("Click for spark tools"), color = PolyTheme.current.mutedText, style = PolyTheme.current.typography.caption, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
     }
 }
 
@@ -336,7 +338,7 @@ private fun profileItem(closeHost: () -> Unit, seconds: Int, label: String, view
 private fun menuItems(closeHost: () -> Unit, view: PerfView, refresh: () -> Unit): List<MenuAction> {
     val items = mutableListOf<MenuAction>()
     if (view.profiling) {
-        items += MenuAction("Stop and upload now", icon = asset("check-circle"), enabled = view.profile != SparkProfile.Uploading, onClick = {
+        items += MenuAction(trp("Stop and upload now"), icon = asset("check-circle"), enabled = view.profile != SparkProfile.Uploading, onClick = {
             if (!SparkCompat.stopProfile()) SocialErrors.emit("spark couldn't stop the profiler.")
             refresh()
         })
@@ -345,26 +347,26 @@ private fun menuItems(closeHost: () -> Unit, view: PerfView, refresh: () -> Unit
         items += profileItem(closeHost, SparkCompat.LONG_PROFILE_SECONDS, "Profile 2 minutes", view, refresh)
     }
     val health = SparkCompat.healthRunning
-    items += MenuAction(if (health) "Making health report" else "Health report", icon = asset("globe-01"), enabled = view.available && !health, onClick = {
+    items += MenuAction(if (health) trp("Making health report") else trp("Health report"), icon = asset("globe-01"), enabled = view.available && !health, onClick = {
         if (SparkCompat.healthReport()) {
             SocialNotices.emit("Making a health report")
         } else {
             SocialErrors.emit("spark couldn't make a health report.")
         }
     })
-    items += MenuAction("Copy stats", icon = asset("copy-01"), onClick = {
+    items += MenuAction(trp("Copy stats"), icon = asset("copy-01"), onClick = {
         SparkCompat.copy(snapshot(view))
         SocialNotices.emit("Stats copied")
     })
     SparkCompat.lastProfileUrl?.let { url ->
-        items += MenuAction("Copy last profile link", icon = asset("copy-01"), onClick = {
+        items += MenuAction(trp("Copy last profile link"), icon = asset("copy-01"), onClick = {
             SparkCompat.copy(url)
             SocialNotices.emit("Profile link copied")
         })
-        items += MenuAction("Open last profile", icon = asset("link-external-01"), onClick = { ClientPlatform.openUri(url) })
+        items += MenuAction(trp("Open last profile"), icon = asset("link-external-01"), onClick = { ClientPlatform.openUri(url) })
     }
     SparkCompat.lastHealthUrl?.let { url ->
-        items += MenuAction("Open last health report", icon = asset("link-external-01"), onClick = { ClientPlatform.openUri(url) })
+        items += MenuAction(trp("Open last health report"), icon = asset("link-external-01"), onClick = { ClientPlatform.openUri(url) })
     }
     return items
 }

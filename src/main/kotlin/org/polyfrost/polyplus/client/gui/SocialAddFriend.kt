@@ -2,6 +2,8 @@
 
 package org.polyfrost.polyplus.client.gui
 
+import org.polyfrost.polyplus.client.i18n.trp
+
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -71,10 +73,10 @@ internal fun AddFriendDialog(onDismiss: () -> Unit) {
     ModalDialog(
         onDismiss = onDismiss,
         width = 400.dp,
-        title = { DialogTitle("Add friend") },
+        title = { DialogTitle(trp("Add friend")) },
         buttonLayout = DialogButtonLayout.Fill,
         buttons = {
-            TextButton(text = "Cancel", icon = SOCIAL_ASSETS + "x-close.svg", onClick = onDismiss, modifier = Modifier.weight(1f), size = ControlSize.Large)
+            TextButton(text = trp("Cancel"), icon = SOCIAL_ASSETS + "x-close.svg", onClick = onDismiss, modifier = Modifier.weight(1f), size = ControlSize.Large)
             TextButton(
                 text = if (sending) "Sending…" else "Send request",
                 icon = SOCIAL_ASSETS + "user-plus-01.svg",
@@ -86,7 +88,7 @@ internal fun AddFriendDialog(onDismiss: () -> Unit) {
             )
         },
     ) {
-        Text("Enter a username to send a friend request", color = SocialTextSecondary, style = PolyTheme.current.typography.label.copy(fontWeight = FontWeight.Normal))
+        Text(trp("Enter a username to send a friend request"), color = SocialTextSecondary, style = PolyTheme.current.typography.label.copy(fontWeight = FontWeight.Normal))
         TextField(
             value = username,
             onValueChange = { username = it; error = null },

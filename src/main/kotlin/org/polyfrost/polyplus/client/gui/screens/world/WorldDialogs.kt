@@ -2,6 +2,8 @@
 
 package org.polyfrost.polyplus.client.gui.screens.world
 
+import org.polyfrost.polyplus.client.i18n.trp
+
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -88,10 +90,10 @@ fun DirectJoinDialog(draft: DirectJoinDraft) {
         onDismiss = draft::cancel,
         width = 440.dp,
         dismissOnScrim = false,
-        title = { DialogTitle("Direct connect") },
+        title = { DialogTitle(trp("Direct connect")) },
         buttons = {
-            TextButton("Cancel", draft::cancel)
-            TextButton("Join", { draft.join(target) }, style = ControlStyle.Primary, enabled = valid)
+            TextButton(trp("Cancel"), draft::cancel)
+            TextButton(trp("Join"), { draft.join(target) }, style = ControlStyle.Primary, enabled = valid)
         },
     ) {
         LaunchedEffect(Unit) { focus.requestFocus() }
@@ -105,6 +107,6 @@ fun DirectJoinDialog(draft: DirectJoinDraft) {
             focusRequester = focus,
             onSubmit = { if (valid) draft.join(target) },
         )
-        if (target.isNotEmpty() && !valid) Text("That address doesn't look right.", color = theme.textColorSecondary, style = theme.typography.small)
+        if (target.isNotEmpty() && !valid) Text(trp("That address doesn't look right."), color = theme.textColorSecondary, style = theme.typography.small)
     }
 }

@@ -2,6 +2,8 @@
 
 package org.polyfrost.polyplus.client.gui.screens.realms
 
+import org.polyfrost.polyplus.client.i18n.trp
+
 import org.polyfrost.oneconfig.api.ui.v1.ExperimentalOneConfigUiApi
 import org.polyfrost.design.ui.ExperimentalDesignUiApi
 //? if > 1.8.9 {
@@ -103,7 +105,7 @@ internal fun RealmsBody(screen: RealmsShellScreen) {
     val availability = screen.availability
     Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(PageGrid.Gap)) {
         when {
-            availability == null -> StateBlock("Checking Realms", loading = true)
+            availability == null -> StateBlock(trp("Checking Realms"), loading = true)
             availability.type() != RealmsAvailability.Type.SUCCESS -> Unavailable(screen, availability)
             else -> {
                 Toolbar(screen)
@@ -152,11 +154,11 @@ private fun ColumnScope.Unavailable(screen: RealmsShellScreen, result: RealmsAva
         RealmsAvailability.Type.INCOMPATIBLE_CLIENT -> StateBlock(
             "Realms doesn't support this version",
             "Realms only works on the latest release of Minecraft.",
-        ) { TextButton("More info", onClick = screen::openAvailabilityDetails, size = ControlSize.Large, style = ControlStyle.Primary) }
+        ) { TextButton(trp("More info"), onClick = screen::openAvailabilityDetails, size = ControlSize.Large, style = ControlStyle.Primary) }
         RealmsAvailability.Type.NEEDS_PARENTAL_CONSENT -> StateBlock(
             "A parent needs to allow Realms",
             "This account needs permission from a parent or guardian before it can use Realms.",
-        ) { TextButton("Learn more", onClick = screen::openAvailabilityDetails, size = ControlSize.Large, style = ControlStyle.Primary) }
+        ) { TextButton(trp("Learn more"), onClick = screen::openAvailabilityDetails, size = ControlSize.Large, style = ControlStyle.Primary) }
         RealmsAvailability.Type.AUTHENTICATION_ERROR -> StateBlock(
             "Realms couldn't verify your account",
             "Sign in again, then reopen Realms.",
@@ -165,28 +167,28 @@ private fun ColumnScope.Unavailable(screen: RealmsShellScreen, result: RealmsAva
             "Couldn't reach Realms",
             result.exception()?.realmsError?.errorMessage()?.string ?: "Check your connection and try again.",
             OFFLINE_ICON,
-        ) { TextButton("Try again", icon = LobbyIcons.REFRESH, onClick = screen::recheck, size = ControlSize.Large, style = ControlStyle.Primary) }
+        ) { TextButton(trp("Try again"), icon = LobbyIcons.REFRESH, onClick = screen::recheck, size = ControlSize.Large, style = ControlStyle.Primary) }
     }
 }
 
 @Composable
 private fun Toolbar(screen: RealmsShellScreen) {
     val tabs = listOf(
-        TabItem(RealmsTab.Realms, "Your realms"),
-        TabItem(RealmsTab.Invites, "Invites", badge = screen.inviteCount.takeIf { it > 0 }?.toString()),
+        TabItem(RealmsTab.Realms, trp("Your realms")),
+        TabItem(RealmsTab.Invites, trp("Invites"), badge = screen.inviteCount.takeIf { it > 0 }?.toString()),
     )
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         Box(Modifier.weight(1f)) { UnderlineTabs(tabs, screen.tab, screen::selectTab) }
-        IconButton(LobbyIcons.REFRESH, "Refresh", screen::refresh, size = ControlSize.Large)
+        IconButton(LobbyIcons.REFRESH, trp("Refresh"), screen::refresh, size = ControlSize.Large)
         if (screen.newsLink != null) {
             TextButton(
                 "News",
                 onClick = screen::openNews,
                 size = ControlSize.Large,
-                trailing = if (screen.unreadNews) ({ Badge("New", tone = BadgeTone.Accent) }) else null,
+                trailing = if (screen.unreadNews) ({ Badge(trp("New"), tone = BadgeTone.Accent) }) else null,
             )
         }
-        if (RealmsCompat.JOIN_WITH_CODE) TextButton("Join with code", onClick = screen::joinWithCode, size = ControlSize.Large)
+        if (RealmsCompat.JOIN_WITH_CODE) TextButton(trp("Join with code"), onClick = screen::joinWithCode, size = ControlSize.Large)
         BuyButton(screen)
     }
 }
@@ -215,7 +217,7 @@ private fun NoticeCard(screen: RealmsShellScreen, notice: RealmsNotice) {
     ) {
         Text(notice.message, Modifier.weight(1f), style = PolyTheme.current.typography.body, maxLines = 3, overflow = TextOverflow.Ellipsis)
         TextButton(notice.label, onClick = { screen.openNotice(notice) }, size = ControlSize.Large)
-        if (notice.dismissable) IconButton(SOCIAL_ASSETS + "x-close.svg", "Dismiss", { screen.dismissNotice(notice.id) })
+        if (notice.dismissable) IconButton(SOCIAL_ASSETS + "x-close.svg", trp("Dismiss"), { screen.dismissNotice(notice.id) })
     }
 }
 
@@ -227,8 +229,8 @@ private fun ColumnScope.RealmList(screen: RealmsShellScreen) {
             "Realms is taking a while",
             "Check your connection, then try again.",
             OFFLINE_ICON,
-        ) { TextButton("Try again", icon = LobbyIcons.REFRESH, onClick = screen::refresh, size = ControlSize.Large, style = ControlStyle.Primary) }
-        servers == null -> StateBlock("Loading realms", loading = true)
+        ) { TextButton(trp("Try again"), icon = LobbyIcons.REFRESH, onClick = screen::refresh, size = ControlSize.Large, style = ControlStyle.Primary) }
+        servers == null -> StateBlock(trp("Loading realms"), loading = true)
         servers.isEmpty() -> StateBlock(
             "You're not in any realms yet",
             emptyRealmsText(screen.trialAvailable),
@@ -367,8 +369,8 @@ private fun RealmActions(screen: RealmsShellScreen, server: RealmsServer, mine: 
     Row(Modifier.fillMaxWidth().padding(top = 4.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
         val primary = Modifier.weight(1f)
         when {
-            setup -> TextButton("Set up", onClick = { screen.setUp(server) }, modifier = primary, size = ControlSize.Large, style = ControlStyle.Primary, fillWidth = true)
-            server.expired && mine -> TextButton("Renew", onClick = { screen.renew(server) }, modifier = primary, size = ControlSize.Large, style = ControlStyle.Primary, fillWidth = true)
+            setup -> TextButton(trp("Set up"), onClick = { screen.setUp(server) }, modifier = primary, size = ControlSize.Large, style = ControlStyle.Primary, fillWidth = true)
+            server.expired && mine -> TextButton(trp("Renew"), onClick = { screen.renew(server) }, modifier = primary, size = ControlSize.Large, style = ControlStyle.Primary, fillWidth = true)
             else -> TextButton(
                 if (mine) "Play" else "Join",
                 onClick = { screen.play(server) },
@@ -381,24 +383,24 @@ private fun RealmActions(screen: RealmsShellScreen, server: RealmsServer, mine: 
         }
         when {
             mine && !setup -> {
-                if (!server.expired) IconButton(INVITE_ICON, "Invite players", { screen.invite(server) }, size = ControlSize.Large)
-                IconButton(CONFIGURE_ICON, "Configure", { screen.configure(server) }, size = ControlSize.Large)
+                if (!server.expired) IconButton(INVITE_ICON, trp("Invite players"), { screen.invite(server) }, size = ControlSize.Large)
+                IconButton(CONFIGURE_ICON, trp("Configure"), { screen.configure(server) }, size = ControlSize.Large)
             }
-            !mine -> TextButton("Leave", onClick = { screen.leaving = server }, size = ControlSize.Large, style = ControlStyle.Ghost)
+            !mine -> TextButton(trp("Leave"), onClick = { screen.leaving = server }, size = ControlSize.Large, style = ControlStyle.Ghost)
         }
     }
 }
 
 private fun emptyRealmsText(trial: Boolean): String = when {
     !RealmsCompat.JOIN_WITH_CODE -> if (trial) "Try a realm free, or ask a friend for an invite." else "Start your own realm, or ask a friend for an invite."
-    trial -> "Try a realm free, or join a friend's with an invite code."
-    else -> "Start your own realm, or join a friend's with an invite code."
+    trial -> trp("Try a realm free, or join a friend's with an invite code.")
+    else -> trp("Start your own realm, or join a friend's with an invite code.")
 }
 
 private fun cardLine(server: RealmsServer, entry: RealmEntry, mine: Boolean, setup: Boolean): String = when {
-    setup -> "Set it up to start playing."
+    setup -> trp("Set it up to start playing.")
     server.expired && mine -> if (server.expiredTrial) "Your trial has ended." else "Your subscription has ended. Renew it to keep playing."
-    server.expired -> "This realm has expired."
+    server.expired -> trp("This realm has expired.")
     else -> entry.motd.ifBlank { "No message set" }
 }
 
@@ -454,17 +456,17 @@ private fun ColumnScope.InviteList(screen: RealmsShellScreen) {
         Text(it, color = SocialDangerText, style = PolyTheme.current.typography.small)
     }
     when {
-        invites == null -> StateBlock("Loading invites", loading = true)
+        invites == null -> StateBlock(trp("Loading invites"), loading = true)
         screen.invitesFailed -> StateBlock(
             "Couldn't load invites",
             "Check your connection and try again.",
             OFFLINE_ICON,
-        ) { TextButton("Try again", icon = LobbyIcons.REFRESH, onClick = screen::loadInvites, size = ControlSize.Large, style = ControlStyle.Primary) }
+        ) { TextButton(trp("Try again"), icon = LobbyIcons.REFRESH, onClick = screen::loadInvites, size = ControlSize.Large, style = ControlStyle.Primary) }
         invites.isEmpty() -> StateBlock(
             "No invites right now",
             "When a friend invites you to their realm, it shows up here.",
             INVITES_ICON,
-            action = if (RealmsCompat.JOIN_WITH_CODE) ({ TextButton("Join with code", onClick = screen::joinWithCode, size = ControlSize.Large, style = ControlStyle.Primary) }) else null,
+            action = if (RealmsCompat.JOIN_WITH_CODE) ({ TextButton(trp("Join with code"), onClick = screen::joinWithCode, size = ControlSize.Large, style = ControlStyle.Primary) }) else null,
         )
         else -> ScrollContainer(modifier = Modifier.fillMaxWidth().weight(1f)) {
             Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(RowGap)) {
@@ -508,8 +510,8 @@ private fun InviteRow(screen: RealmsShellScreen, invite: PendingInvite) {
                 softWrap = false,
             )
         }
-        TextButton("Decline", onClick = { screen.answer(invite, false) }, size = ControlSize.Large, style = ControlStyle.Ghost, enabled = !busy)
-        TextButton("Accept", onClick = { screen.answer(invite, true) }, size = ControlSize.Large, style = ControlStyle.Primary, enabled = !busy)
+        TextButton(trp("Decline"), onClick = { screen.answer(invite, false) }, size = ControlSize.Large, style = ControlStyle.Ghost, enabled = !busy)
+        TextButton(trp("Accept"), onClick = { screen.answer(invite, true) }, size = ControlSize.Large, style = ControlStyle.Primary, enabled = !busy)
     }
 }
 

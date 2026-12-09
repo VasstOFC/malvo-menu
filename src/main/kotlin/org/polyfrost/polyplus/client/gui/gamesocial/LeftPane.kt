@@ -2,6 +2,8 @@
 
 package org.polyfrost.polyplus.client.gui.gamesocial
 
+import org.polyfrost.polyplus.client.i18n.trp
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -173,7 +175,7 @@ internal fun SelfHeader(
         Column(Modifier.weight(1f).padding(start = 2.dp)) {
             Text(name, style = PolyTheme.current.typography.body.copy(fontSize = 16.sp, fontWeight = FontWeight.Medium), maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
             if (reconnecting) {
-                Text("Reconnecting", color = PolyTheme.current.mutedText, style = PolyTheme.current.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+                Text(trp("Reconnecting"), color = PolyTheme.current.mutedText, style = PolyTheme.current.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
             } else {
                 CompactStatusPicker()
             }
@@ -284,9 +286,9 @@ private fun WorldChip(window: SocialWindowState, snapshot: SocialSnapshot, modif
     PinnedChip(
         title = "World",
         detail = when {
-            hosting != null -> "Hosting"
-            window.lanOpen -> "On LAN"
-            else -> "Private"
+            hosting != null -> trp("Hosting")
+            window.lanOpen -> trp("On LAN")
+            else -> trp("Private")
         },
         modifier = modifier,
         selected = window.view == WindowView.World,
@@ -327,14 +329,14 @@ private fun SearchResults(state: SocialPageState, list: SocialListState, snapsho
     val threads = list.matching(snapshot, SocialChatLink.active?.id, filtered)
     val friends = visibleFriends(state, snapshot, FriendFilter.All)
     if (threads.isEmpty() && friends.isEmpty()) {
-        EmptyState("No friends or chats match that", modifier)
+        EmptyState(trp("No friends or chats match that"), modifier)
         return
     }
     val activeId = SocialChatLink.active?.id
     ScrollFade(modifier, 2.dp) {
-        if (threads.isNotEmpty()) SectionHeader("Chats", Modifier.padding(start = Inset, top = 6.dp))
+        if (threads.isNotEmpty()) SectionHeader(trp("Chats"), Modifier.padding(start = Inset, top = 6.dp))
         threads.forEach { thread -> ThreadRow(thread, activeId == thread.id, { threadMenuItems(state, snapshot, thread) }) { state.source.open(thread) } }
-        if (friends.isNotEmpty()) SectionHeader("Friends", Modifier.padding(start = Inset, top = 6.dp))
+        if (friends.isNotEmpty()) SectionHeader(trp("Friends"), Modifier.padding(start = Inset, top = 6.dp))
         friends.forEach { RosterRow(state, it) }
     }
 }

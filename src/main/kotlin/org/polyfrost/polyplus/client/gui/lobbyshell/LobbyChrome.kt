@@ -2,6 +2,8 @@
 
 package org.polyfrost.polyplus.client.gui.lobbyshell
 
+import org.polyfrost.polyplus.client.i18n.trp
+
 import org.polyfrost.design.ui.ExperimentalDesignUiApi
 import org.polyfrost.compose.host.controller.focusWhenShown
 import org.polyfrost.design.ui.components.rememberHoverState
@@ -198,12 +200,12 @@ private const val AVATAR_HOLD_MS = 250L
 private class LobbyTab(val label: String, val page: LobbyPage)
 
 private val TABS = listOf(
-    LobbyTab("Play", LobbyPage.Home),
-    LobbyTab("Wardrobe", LobbyPage.Wardrobe),
-    LobbyTab("Marketplace", LobbyPage.Marketplace),
-    LobbyTab("Social", LobbyPage.Social),
-    LobbyTab("Stats", LobbyPage.Stats),
-    LobbyTab("News", LobbyPage.News),
+    LobbyTab(trp("Play"), LobbyPage.Home),
+    LobbyTab(trp("Wardrobe"), LobbyPage.Wardrobe),
+    LobbyTab(trp("Marketplace"), LobbyPage.Marketplace),
+    LobbyTab(trp("Social"), LobbyPage.Social),
+    LobbyTab(trp("Stats"), LobbyPage.Stats),
+    LobbyTab(trp("News"), LobbyPage.News),
 )
 
 private fun LobbyTab.activeOn(page: LobbyPage): Boolean = when (this.page) {
@@ -532,7 +534,7 @@ private fun NavbarRow(lobby: LobbyShell, screen: Screen, unread: Boolean) {
             }
             val dot = when {
                 tab.page == LobbyPage.Social -> socialDotLabel(unread)
-                tab.page == LobbyPage.News && NewsFeed.unread -> "Unread news"
+                tab.page == LobbyPage.News && NewsFeed.unread -> trp("Unread news")
                 else -> null
             }
             TabItem(tab.page, tab.label, badge = navTabBadge(dot != null), modifier = modifier, badgeDescription = dot)
@@ -680,7 +682,7 @@ private val STACK_BAR_MIN = 220.dp
 
 @Composable
 private fun NotificationsButton() {
-    NavPopupButton("bell", "Notifications") { LobbyUserTheme { NotificationsCenterPanel() } }
+    NavPopupButton("bell", trp("Notifications")) { LobbyUserTheme { NotificationsCenterPanel() } }
 }
 
 @Composable
@@ -691,7 +693,7 @@ private fun QuitButton() {
         PolyPlusLobbyConfig.quitClickTwice -> QuitTwiceButton(mc::stop)
         else -> {
             LaunchedEffect(Unit) { withContext(Dispatchers.IO) { PlaySessions.log(ClientPlatform.localPlayerUuid()) } }
-            NavPopupButton(QUIT_ICON, "Quit game") { close -> LobbyUserTheme { QuitConfirm(mc::stop, close) } }
+            NavPopupButton(QUIT_ICON, trp("Quit game")) { close -> LobbyUserTheme { QuitConfirm(mc::stop, close) } }
         }
     }
 }
@@ -736,16 +738,16 @@ private fun QuitConfirm(onQuit: () -> Unit, onCancel: () -> Unit) {
         ) {
             QuitPortrait(player)
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
-                DialogTitle("Quit the game?")
+                DialogTitle(trp("Quit the game?"))
                 Text(ClientPlatform.localPlayerName(), color = PolyTheme.current.mutedText, style = PolyTheme.current.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
             }
         }
         Column(Modifier.fillMaxWidth().padding(start = 18.dp, top = 12.dp, end = 18.dp, bottom = 18.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
             if (today != null || lastPlace != null) QuitRecap(today, lastPlace)
-            ToggleRow(label = "Don't ask again", checked = skipNextTime, onCheckedChange = { skipNextTime = it }, modifier = Modifier)
+            ToggleRow(label = trp("Don't ask again"), checked = skipNextTime, onCheckedChange = { skipNextTime = it }, modifier = Modifier)
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                TextButton(text = "Cancel", onClick = onCancel, modifier = Modifier.weight(1f), size = ControlSize.Large)
-                TextButton(text = "Quit", icon = QUIT_ICON, onClick = {
+                TextButton(text = trp("Cancel"), onClick = onCancel, modifier = Modifier.weight(1f), size = ControlSize.Large)
+                TextButton(text = trp("Quit"), icon = QUIT_ICON, onClick = {
                     if (skipNextTime) {
                         PolyPlusLobbyConfig.quitWithoutConfirmation = true
                         PolyPlusLobbyConfig.save()
@@ -800,7 +802,7 @@ private fun QuitStat(label: String, value: String, modifier: Modifier = Modifier
 
 @Composable
 private fun MoreButton(lobby: LobbyShell, screen: Screen) {
-    NavPopupButton(SOCIAL_ASSETS + "dots-vertical.svg", "More") { close -> LobbyUserTheme { MoreMenu(lobby, screen, close) } }
+    NavPopupButton(SOCIAL_ASSETS + "dots-vertical.svg", trp("More")) { close -> LobbyUserTheme { MoreMenu(lobby, screen, close) } }
 }
 
 @Composable
@@ -811,7 +813,7 @@ private fun MoreMenu(lobby: LobbyShell, screen: Screen, onClose: () -> Unit) {
         if (lobby.page == LobbyPage.Home) {
             add(MenuAction(I18n.get("polyplus.mainmenu.hideInterface"), { onClose(); lobby.hideUi() }, icon = "eye-off", shortcutHint = lobby.hideKeyName, size = MenuItemSize.Regular))
         }
-        add(MenuAction("Replay tour", { onClose(); lobby.replayTour() }, icon = SOCIAL_ASSETS + "play-circle.svg", size = MenuItemSize.Regular))
+        add(MenuAction(trp("Replay tour"), { onClose(); lobby.replayTour() }, icon = SOCIAL_ASSETS + "play-circle.svg", size = MenuItemSize.Regular))
         if (!PolyPlusMainMenuConfig.hideMainMenuModButtons) {
             ModIntegrationButtons.withoutModMenu().forEach { button ->
                 add(MenuAction(button.tooltip, { onClose(); button.onClick(screen) }, icon = button.icon, size = MenuItemSize.Regular))
@@ -1055,7 +1057,7 @@ private fun SceneTag(label: LobbyScene.Label, lobby: LobbyShell, modifier: Modif
                 Text(label.name, style = PolyTheme.current.typography.body.copy(fontWeight = FontWeight.Medium), maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
                 label.whereabouts?.let { Text(it, Modifier.widthIn(max = TAG_WHEREABOUTS_WIDTH.dp), color = PolyTheme.current.mutedText, style = PolyTheme.current.typography.caption, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false) }
             }
-            if (label.isLocal) Text("You", color = PolyTheme.current.mutedText, style = PolyTheme.current.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+            if (label.isLocal) Text(trp("You"), color = PolyTheme.current.mutedText, style = PolyTheme.current.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
             label.invite?.let { SceneTagInvite(it) }
         }
     }

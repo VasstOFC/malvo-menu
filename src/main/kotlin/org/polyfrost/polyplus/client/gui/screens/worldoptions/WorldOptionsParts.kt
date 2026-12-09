@@ -2,6 +2,8 @@
 
 package org.polyfrost.polyplus.client.gui.screens.worldoptions
 
+import org.polyfrost.polyplus.client.i18n.trp
+
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -127,7 +129,7 @@ internal fun RulesPage(session: WorldOptionsSession, modifier: Modifier = Modifi
         PanelPageColumn(Modifier.weight(1f)) {
             if (groups.isEmpty()) {
                 val theme = PolyTheme.current
-                Text("No game rules match your search.", color = theme.textColorSecondary, style = theme.typography.body)
+                Text(trp("No game rules match your search."), color = theme.textColorSecondary, style = theme.typography.body)
             }
             groups.forEach { group -> key(group.title) { RuleCard(session, group) } }
         }

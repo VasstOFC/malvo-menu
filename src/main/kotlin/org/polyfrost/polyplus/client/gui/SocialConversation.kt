@@ -2,6 +2,8 @@
 
 package org.polyfrost.polyplus.client.gui
 
+import org.polyfrost.polyplus.client.i18n.trp
+
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -135,9 +137,9 @@ internal fun WorldInviteBanner(invite: SessionInvite) {
         SocialAvatar(invite.sender, 32.dp)
         Column(Modifier.weight(1f)) {
             Text("${PlayerNamesRepository.displayName(invite.sender)} invited you to their world", style = PolyTheme.current.typography.label.copy(fontWeight = FontWeight.Normal))
-            Text("Session invite", color = SocialTextSecondary, style = PolyTheme.current.typography.caption)
+            Text(trp("Session invite"), color = SocialTextSecondary, style = PolyTheme.current.typography.caption)
         }
-        TextButton(text = "Decline", onClick = { SessionsRepository.decline(invite) }, modifier = Modifier.height(34.dp))
+        TextButton(text = trp("Decline"), onClick = { SessionsRepository.decline(invite) }, modifier = Modifier.height(34.dp))
         TextButton(
             text = "Join",
             icon = SOCIAL_ASSETS + "log-in-04.svg",
@@ -160,7 +162,7 @@ internal fun MessageTimeline(
 ) {
     if (messages.isEmpty()) {
         Box(modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
-            Text("No messages yet. Say hello!", color = SocialTextSecondary, style = PolyTheme.current.typography.label.copy(fontWeight = FontWeight.Normal))
+            Text(trp("No messages yet. Say hello!"), color = SocialTextSecondary, style = PolyTheme.current.typography.label.copy(fontWeight = FontWeight.Normal))
         }
         return
     }
@@ -279,7 +281,7 @@ private fun MessageRow(message: GroupMessage, outgoing: Boolean, incomingInvites
             if (showSender) {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     Text(PlayerNamesRepository.displayName(message.sender), style = PolyTheme.current.typography.body.copy(fontWeight = FontWeight.Medium), maxLines = 1, softWrap = false)
-                    Text(if (pending) "Sending..." else timeFor(message.sentAt), color = SocialTextSecondary, style = PolyTheme.current.typography.small)
+                    Text(if (pending) trp("Sending...") else timeFor(message.sentAt), color = SocialTextSecondary, style = PolyTheme.current.typography.small)
                 }
             }
             SocialEmojiText(message.content, fontSize = 16.sp, color = SocialTextPrimary)
@@ -327,7 +329,7 @@ private fun MessageBubble(
                         softWrap = false,
                     )
                 }
-                Text(if (pending) "Sending..." else timeFor(message.sentAt), color = SocialTextSecondary, style = PolyTheme.current.typography.body.copy(fontSize = 10.sp))
+                Text(if (pending) trp("Sending...") else timeFor(message.sentAt), color = SocialTextSecondary, style = PolyTheme.current.typography.body.copy(fontSize = 10.sp))
             }
             val shape = ppShapeOf(topStart = 14.dp, topEnd = 14.dp, bottomStart = if (outgoing) 14.dp else 3.dp, bottomEnd = if (outgoing) 3.dp else 14.dp)
             Box(
@@ -376,14 +378,14 @@ private fun InviteMessageCard(
                     "accepted" -> "Accepted"
                     "declined" -> "Declined"
                     "expired" -> "Expired"
-                    else -> "Session invite"
+                    else -> trp("Session invite")
                 },
                 color = SocialTextSecondary,
                 style = PolyTheme.current.typography.caption,
             )
         }
         if (!outgoing && live != null) {
-            TextButton(text = "Decline", onClick = { SessionsRepository.decline(live) }, modifier = Modifier.height(34.dp))
+            TextButton(text = trp("Decline"), onClick = { SessionsRepository.decline(live) }, modifier = Modifier.height(34.dp))
             TextButton(
                 text = if (live.status == "accepted") "Re-join" else "Join",
                 icon = SOCIAL_ASSETS + "log-in-04.svg",
@@ -533,8 +535,8 @@ private fun dateSeparatorFor(sentAt: String): String = runCatching {
 private fun dayLabelFor(sentAt: String): String = runCatching {
     val sent = Instant.parse(sentAt).atZone(ZoneId.systemDefault())
     when (ChronoUnit.DAYS.between(sent.toLocalDate(), LocalDate.now(sent.zone))) {
-        0L -> "Today"
-        1L -> "Yesterday"
+        0L -> trp("Today")
+        1L -> trp("Yesterday")
         else -> DateTimeFormatter.ofPattern("MMM d, yyyy").format(sent)
     }
 }.getOrDefault(sentAt.take(10))

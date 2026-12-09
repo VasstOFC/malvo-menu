@@ -2,6 +2,8 @@
 
 package org.polyfrost.polyplus.client.gui.lobbyshell
 
+import org.polyfrost.polyplus.client.i18n.trp
+
 import org.polyfrost.design.ui.ExperimentalDesignUiApi
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
@@ -132,7 +134,7 @@ internal fun PanelHeader(title: String, onClose: () -> Unit, onBack: (() -> Unit
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(4.dp),
     ) {
-        if (onBack != null) IconButton(SOCIAL_ASSETS + "chevron-left.svg", "Back", onBack, tooltip = null)
+        if (onBack != null) IconButton(SOCIAL_ASSETS + "chevron-left.svg", trp("Back"), onBack, tooltip = null)
         Text(
             title,
             Modifier.weight(1f),
@@ -142,7 +144,7 @@ internal fun PanelHeader(title: String, onClose: () -> Unit, onBack: (() -> Unit
             overflow = TextOverflow.Ellipsis,
             softWrap = false,
         )
-        IconButton(SOCIAL_ASSETS + "x-close.svg", "Close", onClose, tooltip = null)
+        IconButton(SOCIAL_ASSETS + "x-close.svg", trp("Close"), onClose, tooltip = null)
     }
 }
 

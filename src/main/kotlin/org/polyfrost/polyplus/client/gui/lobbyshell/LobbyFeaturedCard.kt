@@ -2,6 +2,8 @@
 
 package org.polyfrost.polyplus.client.gui.lobbyshell
 
+import org.polyfrost.polyplus.client.i18n.trp
+
 import org.polyfrost.oneconfig.api.platform.v1.Platform
 import org.polyfrost.design.ui.ExperimentalDesignUiApi
 import androidx.compose.foundation.Image
@@ -65,7 +67,7 @@ private const val CARD_DETAIL_ALPHA = 0.82f
 
 @Composable
 internal fun LobbyCornerCard(lobby: LobbyShell, modifier: Modifier) {
-    var offered by remember { mutableStateOf(!PolyPlusConfig.vanillaOfferDismissed) }
+    var offered by remember { mutableStateOf(false) }
     if (offered) {
         VanillaOfferCard(modifier) {
             MainMenuReplacement.dismissVanillaOffer()
@@ -81,13 +83,13 @@ private fun VanillaOfferCard(modifier: Modifier, onDismiss: () -> Unit) {
     Box(modifier.width(LobbyLayout.UnitWidth).panel()) {
         Column(Modifier.fillMaxWidth().padding(CardGutter), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Row(Modifier.fillMaxWidth().height(28.dp), verticalAlignment = Alignment.CenterVertically) {
-                Text("Prefer vanilla Minecraft?", Modifier.weight(1f), style = PolyTheme.current.typography.body.copy(fontSize = 16.sp, fontWeight = FontWeight.Medium), maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
-                IconButton(icon = SOCIAL_ASSETS + "x-close.svg", contentDescription = "Dismiss", onClick = onDismiss, modifier = Modifier.size(28.dp), tooltipPlacement = TooltipPlacement.BelowStart)
+                Text(trp("Prefer vanilla Minecraft?"), Modifier.weight(1f), style = PolyTheme.current.typography.body.copy(fontSize = 16.sp, fontWeight = FontWeight.Medium), maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+                IconButton(icon = SOCIAL_ASSETS + "x-close.svg", contentDescription = trp("Dismiss"), onClick = onDismiss, modifier = Modifier.size(28.dp), tooltipPlacement = TooltipPlacement.BelowStart)
             }
-            Text("Switch to the OneClient v1 main menu with Minecraft's own pause screen and startup. To return, press the OneClient logo in the top right of that menu.", color = PolyTheme.current.mutedText, style = PolyTheme.current.typography.small)
+            Text(trp("Switch to the OneClient v1 main menu with Minecraft's own pause screen and startup. To return, press the OneClient logo in the top right of that menu."), color = PolyTheme.current.mutedText, style = PolyTheme.current.typography.small)
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                TextButton(text = "Keep OneClient", onClick = onDismiss, modifier = Modifier.weight(1f).height(CardActionHeight), style = ControlStyle.Tinted, shape = PolyTheme.shape(12.dp), size = ControlSize.Large, fillWidth = true, labelStyle = OfferActionLabel, glass = false)
-                TextButton(text = "Use vanilla Minecraft", onClick = MainMenuReplacement::useVanillaOffer, modifier = Modifier.weight(1f).height(CardActionHeight), style = ControlStyle.Tinted, shape = PolyTheme.shape(12.dp), size = ControlSize.Large, fillWidth = true, labelStyle = OfferActionLabel, glass = false)
+                TextButton(text = trp("Keep OneClient"), onClick = onDismiss, modifier = Modifier.weight(1f).height(CardActionHeight), style = ControlStyle.Tinted, shape = PolyTheme.shape(12.dp), size = ControlSize.Large, fillWidth = true, labelStyle = OfferActionLabel, glass = false)
+                TextButton(text = trp("Use vanilla Minecraft"), onClick = MainMenuReplacement::useVanillaOffer, modifier = Modifier.weight(1f).height(CardActionHeight), style = ControlStyle.Tinted, shape = PolyTheme.shape(12.dp), size = ControlSize.Large, fillWidth = true, labelStyle = OfferActionLabel, glass = false)
             }
         }
     }
@@ -112,9 +114,9 @@ private fun FeaturedLobbyCard(lobby: LobbyShell, modifier: Modifier) {
     ) {
         Column(Modifier.fillMaxWidth().padding(CardGutter), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Row(Modifier.fillMaxWidth().height(28.dp), verticalAlignment = Alignment.CenterVertically) {
-                Text("SPONSORED", Modifier.weight(1f), color = PolyTheme.current.mutedText, style = PolyTheme.current.typography.caption.copy(fontWeight = FontWeight.Medium, letterSpacing = 0.2.sp), maxLines = 1, softWrap = false)
+                Text(trp("SPONSORED"), Modifier.weight(1f), color = PolyTheme.current.mutedText, style = PolyTheme.current.typography.caption.copy(fontWeight = FontWeight.Medium, letterSpacing = 0.2.sp), maxLines = 1, softWrap = false)
                 if (dismissible) {
-                    IconButton(icon = SOCIAL_ASSETS + "x-close.svg", contentDescription = "Dismiss", onClick = { MainMenuFeaturedServer.dismiss(server) }, modifier = Modifier.size(28.dp), tooltipPlacement = TooltipPlacement.BelowStart)
+                    IconButton(icon = SOCIAL_ASSETS + "x-close.svg", contentDescription = trp("Dismiss"), onClick = { MainMenuFeaturedServer.dismiss(server) }, modifier = Modifier.size(28.dp), tooltipPlacement = TooltipPlacement.BelowStart)
                 }
             }
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -150,7 +152,7 @@ private fun CardStatus(data: ServerData, revision: Int) {
     @Suppress("UNUSED_EXPRESSION") revision
     ServerRevisions.of(data)
     when {
-        LobbyServers.failed(data) -> CardStatusLine(SocialDangerColor, "Offline", SocialDangerText)
+        LobbyServers.failed(data) -> CardStatusLine(SocialDangerColor, trp("Offline"), SocialDangerText)
         data.state() == ServerData.State.INCOMPATIBLE -> CardStatusLine(SocialDangerColor, "Incompatible, ${Platform.i18n().getUnformattedText(data.version)}")
         data.state() == ServerData.State.SUCCESSFUL -> CardStatusLine(
             SocialSuccessColor,
@@ -158,7 +160,7 @@ private fun CardStatus(data: ServerData, revision: Int) {
             SocialTextPrimary,
             trailing = "${data.ping} ms",
         )
-        else -> CardStatusLine(PolyTheme.current.mutedText, "Checking status...")
+        else -> CardStatusLine(PolyTheme.current.mutedText, trp("Checking status..."))
     }
 }
 

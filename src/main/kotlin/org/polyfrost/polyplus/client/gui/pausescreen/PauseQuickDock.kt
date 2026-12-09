@@ -2,6 +2,8 @@
 
 package org.polyfrost.polyplus.client.gui.pausescreen
 
+import org.polyfrost.polyplus.client.i18n.trp
+
 import org.polyfrost.compose.host.controller.focusWhenShown
 import org.polyfrost.design.ui.a11y.Motion
 import org.polyfrost.design.ui.a11y.notFocusable
@@ -236,7 +238,7 @@ private fun DockResume(screen: OneClientPauseScreen, where: String, narrow: Bool
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(1.dp, Alignment.CenterVertically),
     ) {
-        Text("Resume", color = ink, style = PolyTheme.current.typography.title.copy(fontWeight = FontWeight.Medium), maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+        Text(trp("Resume"), color = ink, style = PolyTheme.current.typography.title.copy(fontWeight = FontWeight.Medium), maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
         Text(where, color = ink.copy(alpha = 0.8f), style = PolyTheme.current.typography.caption, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
     }
 }

@@ -2,6 +2,8 @@
 
 package org.polyfrost.polyplus.client.gui.lobbyshell
 
+import org.polyfrost.polyplus.client.i18n.trp
+
 import org.polyfrost.design.ui.components.ControlSize
 import org.polyfrost.polyplus.client.gui.KitDangerColor
 import org.polyfrost.design.ui.components.ScrollContainer
@@ -268,7 +270,7 @@ private fun FolderNameDialog(
             },
         )
         DialogButtons {
-            TextButton(text = "Cancel", onClick = onDismiss, size = ControlSize.Large)
+            TextButton(text = trp("Cancel"), onClick = onDismiss, size = ControlSize.Large)
             TextButton(text = confirmLabel, onClick = ::confirm, size = ControlSize.Large, style = ControlStyle.Primary, enabled = name.isNotBlank())
         }
     }
@@ -297,12 +299,12 @@ private fun FriendsPanel(friends: List<OnlineFriend>, availability: SocialAvaila
         return
     }
     Column(modifier.panel().padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        PanelTitle("Friends")
+        PanelTitle(trp("Friends"))
         val body = Modifier.fillMaxWidth().weight(1f)
         when (availability) {
             SocialAvailability.Declined -> {
-                EmptyState("Online services are off", body, "Turn them on to see which friends are online.") {
-                    TextButton(text = "Turn on", onClick = { consenting = true }, size = ControlSize.Large, style = ControlStyle.Primary)
+                EmptyState(trp("Online services are off"), body, trp("Turn them on to see which friends are online.")) {
+                    TextButton(text = trp("Turn on"), onClick = { consenting = true }, size = ControlSize.Large, style = ControlStyle.Primary)
                 }
                 return@Column
             }
@@ -326,13 +328,13 @@ private fun FriendsPanel(friends: List<OnlineFriend>, availability: SocialAvaila
                 return@Column
             }
             SocialAvailability.Connecting -> if (friends.isEmpty()) {
-                EmptyState("Connecting", body)
+                EmptyState(trp("Connecting"), body)
                 return@Column
             }
             SocialAvailability.Ready -> Unit
         }
         if (friends.isEmpty()) {
-            EmptyState("No friends online", Modifier.fillMaxWidth().weight(1f), "Friends show up here when they are online.")
+            EmptyState(trp("No friends online"), Modifier.fillMaxWidth().weight(1f), trp("Friends show up here when they are online."))
             return@Column
         }
         ScrollFade(Modifier.fillMaxWidth().weight(1f), 8.dp) {
@@ -386,7 +388,7 @@ private fun ServerBrowser(lobby: LobbyShell, onBack: () -> Unit, onDirect: () ->
             onBack,
             filters = { UnderlineTabs(ServerFilter.entries.map { TabItem(it, it.label) }, filter) { filter = it } },
         ) {
-            TextButton(text = "Add server", icon = LobbyIcons.PLUS, onClick = lobby::addServer, size = ControlSize.Large, style = ControlStyle.Primary)
+            TextButton(text = trp("Add server"), icon = LobbyIcons.PLUS, onClick = lobby::addServer, size = ControlSize.Large, style = ControlStyle.Primary)
             ServerActions(lobby, filter == ServerFilter.All, listView, onDirect, remember(lobby) { lobby.serverListModButtons() }) {
                 listView = it
                 PolyPlusLobbyConfig.serverListView = it
@@ -398,9 +400,9 @@ private fun ServerBrowser(lobby: LobbyShell, onBack: () -> Unit, onDirect: () ->
             val body = Modifier.fillMaxWidth().weight(1f).panel(16.dp)
             when {
                 query.isNotBlank() -> NoMatchState("servers", filter.takeIf { it != ServerFilter.All }?.label?.lowercase(Locale.ROOT), query, body)
-                filter == ServerFilter.Recent -> EmptyState("No recent servers", body, "Servers you join show up here.")
-                else -> EmptyState("No saved servers", body, "Add a server, or use direct connect.") {
-                    TextButton(text = "Add server", icon = LobbyIcons.PLUS, onClick = lobby::addServer, size = ControlSize.Large, style = ControlStyle.Primary)
+                filter == ServerFilter.Recent -> EmptyState(trp("No recent servers"), body, trp("Servers you join show up here."))
+                else -> EmptyState(trp("No saved servers"), body, trp("Add a server, or use direct connect.")) {
+                    TextButton(text = trp("Add server"), icon = LobbyIcons.PLUS, onClick = lobby::addServer, size = ControlSize.Large, style = ControlStyle.Primary)
                 }
             }
         } else if (slots != null && ServerFolders.sort() == ServerFolders.Sort.CUSTOM) {
@@ -442,7 +444,7 @@ private fun SortMenu(servers: LobbyServers) {
 }
 
 private fun sortLabel(sort: ServerFolders.Sort): String = when (sort) {
-    ServerFolders.Sort.CUSTOM -> "Custom"
+    ServerFolders.Sort.CUSTOM -> trp("Custom")
     ServerFolders.Sort.A_Z -> "A–Z"
     ServerFolders.Sort.Z_A -> "Z–A"
 }
@@ -465,7 +467,7 @@ private fun ServerActions(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(ACTION_GAP),
         ) {
-            TextButton(text = "Direct connect", onClick = onDirect, size = ControlSize.Large, style = ControlStyle.Secondary)
+            TextButton(text = trp("Direct connect"), onClick = onDirect, size = ControlSize.Large, style = ControlStyle.Secondary)
             if (modButtons.isNotEmpty()) {
                 val scroll = rememberScrollState()
                 ScrollContainer(
@@ -704,7 +706,7 @@ internal fun serverActions(
     val canMove = canReorder && entry.kind == ServerKind.SAVED && ServerFolders.sort() == ServerFolders.Sort.CUSTOM
     val siblings = if (canMove) servers.folderSiblings(entry) else emptyList()
     val position = siblings.indexOfFirst { it.data === entry.data }
-    val save = ServerAction(MenuAction("Save to list", { servers.saveUnsaved(entry) }, icon = LobbyIcons.PLUS))
+    val save = ServerAction(MenuAction(trp("Save to list"), { servers.saveUnsaved(entry) }, icon = LobbyIcons.PLUS))
     val pinned = servers.isPinned(entry.data)
     val pin = ServerAction(
         MenuAction(
@@ -716,18 +718,18 @@ internal fun serverActions(
     )
     return when (entry.kind) {
         ServerKind.SAVED -> listOfNotNull(
-            ServerAction(MenuAction(if (vertical) "Move up" else "Move left", { servers.moveInFolder(entry, -1) }, enabled = position > 0), if (vertical) 0f else -90f).takeIf { canMove },
-            ServerAction(MenuAction(if (vertical) "Move down" else "Move right", { servers.moveInFolder(entry, 1) }, enabled = position in 0 until siblings.lastIndex), if (vertical) 180f else 90f).takeIf { canMove },
+            ServerAction(MenuAction(if (vertical) trp("Move up") else trp("Move left"), { servers.moveInFolder(entry, -1) }, enabled = position > 0), if (vertical) 0f else -90f).takeIf { canMove },
+            ServerAction(MenuAction(if (vertical) trp("Move down") else trp("Move right"), { servers.moveInFolder(entry, 1) }, enabled = position in 0 until siblings.lastIndex), if (vertical) 180f else 90f).takeIf { canMove },
             pin,
-            ServerAction(MenuAction("Move to folder…", { servers.folderPrompt = MoveFolderPrompt(entry) }, icon = FOLDER_ICON)).takeIf { folders },
-            ServerAction(MenuAction("Remove from folder", { servers.setFolder(entry, "") }, icon = LobbyIcons.CLOSE)).takeIf { folders && ServerFolders.folderOf(entry.data.ip) != null },
-            ServerAction(MenuAction("Edit", { lobby.editServer(entry) }, icon = SOCIAL_ASSETS + "edit-02.svg")),
-            onDelete?.let { delete -> ServerAction(MenuAction("Delete", { delete(entry) }, icon = LobbyIcons.TRASH, danger = true, dangerColor = KitDangerColor)) },
+            ServerAction(MenuAction(trp("Move to folder…"), { servers.folderPrompt = MoveFolderPrompt(entry) }, icon = FOLDER_ICON)).takeIf { folders },
+            ServerAction(MenuAction(trp("Remove from folder"), { servers.setFolder(entry, "") }, icon = LobbyIcons.CLOSE)).takeIf { folders && ServerFolders.folderOf(entry.data.ip) != null },
+            ServerAction(MenuAction(trp("Edit"), { lobby.editServer(entry) }, icon = SOCIAL_ASSETS + "edit-02.svg")),
+            onDelete?.let { delete -> ServerAction(MenuAction(trp("Delete"), { delete(entry) }, icon = LobbyIcons.TRASH, danger = true, dangerColor = KitDangerColor)) },
         )
         ServerKind.UNSAVED -> listOf(save, pin)
         ServerKind.FEATURED, ServerKind.SPONSORED -> {
             val campaign = entry.featured?.featured?.takeIf { it.dismissibleInServerList }
-            listOfNotNull(save, pin, campaign?.let { ServerAction(MenuAction("Dismiss", { FeaturedServers.dismissMultiplayer(it.campaignId) }, icon = LobbyIcons.CLOSE)) })
+            listOfNotNull(save, pin, campaign?.let { ServerAction(MenuAction(trp("Dismiss"), { FeaturedServers.dismissMultiplayer(it.campaignId) }, icon = LobbyIcons.CLOSE)) })
         }
         ServerKind.LAN -> emptyList()
     }
@@ -737,10 +739,10 @@ internal fun folderMenuItems(servers: LobbyServers, slot: FolderSlot): List<Menu
     val custom = ServerFolders.sort() == ServerFolders.Sort.CUSTOM
     val index = slot.order.indexOf(slot.folder)
     return listOfNotNull(
-        MenuAction("Move up", { servers.moveFolder(slot.folder, -1, slot.order) }, enabled = index > 0).takeIf { custom },
-        MenuAction("Move down", { servers.moveFolder(slot.folder, 1, slot.order) }, enabled = index in 0 until slot.order.lastIndex).takeIf { custom },
-        MenuAction("Rename", { servers.folderPrompt = RenameFolderPrompt(slot.folder) }, icon = SOCIAL_ASSETS + "edit-02.svg"),
-        MenuAction("Delete folder", { servers.folderPrompt = DeleteFolderPrompt(slot.folder) }, icon = LobbyIcons.TRASH, danger = true, dangerColor = KitDangerColor),
+        MenuAction(trp("Move up"), { servers.moveFolder(slot.folder, -1, slot.order) }, enabled = index > 0).takeIf { custom },
+        MenuAction(trp("Move down"), { servers.moveFolder(slot.folder, 1, slot.order) }, enabled = index in 0 until slot.order.lastIndex).takeIf { custom },
+        MenuAction(trp("Rename"), { servers.folderPrompt = RenameFolderPrompt(slot.folder) }, icon = SOCIAL_ASSETS + "edit-02.svg"),
+        MenuAction(trp("Delete folder"), { servers.folderPrompt = DeleteFolderPrompt(slot.folder) }, icon = LobbyIcons.TRASH, danger = true, dangerColor = KitDangerColor),
     )
 }
 
@@ -752,7 +754,7 @@ internal fun serverMenuItems(
     onDelete: ((ServerEntry) -> Unit)? = null,
     folders: Boolean = false,
 ): List<MenuAction> =
-    listOf(MenuAction("Join", { lobby.join(entry.data) }, icon = SOCIAL_ASSETS + "log-in-04.svg")) +
+    listOf(MenuAction(trp("Join"), { lobby.join(entry.data) }, icon = SOCIAL_ASSETS + "log-in-04.svg")) +
         serverActions(lobby, entry, canReorder, onDelete, vertical, folders).map { it.item }
 
 @Composable
@@ -778,10 +780,10 @@ private fun ServerText(entry: ServerEntry, revision: Int, pinned: Boolean) {
 internal fun serverMeta(data: ServerData): String {
     val answered = data.state() == ServerData.State.SUCCESSFUL || data.state() == ServerData.State.INCOMPATIBLE
     return when {
-        data.isLan -> "Local network"
-        LobbyServers.failed(data) -> "Offline"
+        data.isLan -> trp("Local network")
+        LobbyServers.failed(data) -> trp("Offline")
         answered -> listOfNotNull(data.players?.let { "%,d online".format(it.online()) }, "${data.ping} ms").joinToString(SEPARATOR)
-        else -> "Checking status..."
+        else -> trp("Checking status...")
     }
 }
 
@@ -890,7 +892,7 @@ private fun DirectConnectDialog(lobby: LobbyShell, onDismiss: () -> Unit) {
     DriveServerProbe(probe, target, valid)
     ModalDialog(onDismiss = onDismiss, width = 440.dp, dismissOnScrim = true) {
         LaunchedEffect(Unit) { focus.requestFocus() }
-        DialogTitle("Direct connect")
+        DialogTitle(trp("Direct connect"))
         TextField(
             value = address,
             onValueChange = {
@@ -907,11 +909,11 @@ private fun DirectConnectDialog(lobby: LobbyShell, onDismiss: () -> Unit) {
             focusRequester = focus,
             onSubmit = ::connect,
         )
-        if (invalid) Text("Invalid address", color = SocialDangerText, style = PolyTheme.current.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+        if (invalid) Text(trp("Invalid address"), color = SocialDangerText, style = PolyTheme.current.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
         ServerPreviewCard(target.ifEmpty { "Server address" }, valid, probe, Modifier.fillMaxWidth().height(DirectPreviewHeight))
         DialogButtons {
-            TextButton(text = "Cancel", onClick = onDismiss, size = ControlSize.Large)
-            TextButton(text = "Connect", onClick = ::connect, size = ControlSize.Large, style = ControlStyle.Primary, enabled = address.isNotBlank())
+            TextButton(text = trp("Cancel"), onClick = onDismiss, size = ControlSize.Large)
+            TextButton(text = trp("Connect"), onClick = ::connect, size = ControlSize.Large, style = ControlStyle.Primary, enabled = address.isNotBlank())
         }
     }
 }

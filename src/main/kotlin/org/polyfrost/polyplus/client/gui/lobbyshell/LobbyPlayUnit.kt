@@ -2,6 +2,8 @@
 
 package org.polyfrost.polyplus.client.gui.lobbyshell
 
+import org.polyfrost.polyplus.client.i18n.trp
+
 import org.polyfrost.design.ui.components.rememberHoverState
 import org.polyfrost.oneconfig.api.platform.v1.Platform
 import org.polyfrost.design.ui.ExperimentalDesignUiApi
@@ -365,7 +367,7 @@ private fun ServerStatus(data: ServerData, revision: Int) {
     @Suppress("UNUSED_EXPRESSION") revision
     ServerRevisions.of(data)
     when {
-        LobbyServers.failed(data) -> StatusLine(SocialDangerColor, "Offline", SocialDangerText)
+        LobbyServers.failed(data) -> StatusLine(SocialDangerColor, trp("Offline"), SocialDangerText)
         data.state() == ServerData.State.INCOMPATIBLE -> StatusLine(SocialDangerColor, "Incompatible, ${Platform.i18n().getUnformattedText(data.version)}")
         data.state() == ServerData.State.SUCCESSFUL -> StatusLine(
             SocialSuccessColor,
@@ -373,7 +375,7 @@ private fun ServerStatus(data: ServerData, revision: Int) {
             SocialTextPrimary,
             trailing = "${data.ping} ms",
         )
-        else -> StatusLine(PolyTheme.current.mutedText, "Checking status...")
+        else -> StatusLine(PolyTheme.current.mutedText, trp("Checking status..."))
     }
 }
 
@@ -410,15 +412,15 @@ private fun EmptyHero(lobby: LobbyShell, source: PlaySource) {
     val singleplayer = source == PlaySource.Singleplayer
     val title = when {
         source == PlaySource.Replays -> if (!ReplayLibrary.loaded) "Loading replays..." else if (ReplayLibrary.failed && ReplayLibrary.entries.isEmpty()) "Couldn't load replays" else "No replays yet"
-        !singleplayer -> "No servers yet"
-        !lobby.worlds.loaded -> "Loading worlds..."
-        lobby.worlds.saved.isEmpty() -> "No worlds yet"
-        else -> "No playable worlds"
+        !singleplayer -> trp("No servers yet")
+        !lobby.worlds.loaded -> trp("Loading worlds...")
+        lobby.worlds.saved.isEmpty() -> trp("No worlds yet")
+        else -> trp("No playable worlds")
     }
     val detail = when (source) {
-        PlaySource.Replays -> "Start recording from the pause menu"
-        PlaySource.Singleplayer -> "Create one to start playing"
-        PlaySource.Multiplayer -> "Add one to start playing"
+        PlaySource.Replays -> trp("Start recording from the pause menu")
+        PlaySource.Singleplayer -> trp("Create one to start playing")
+        PlaySource.Multiplayer -> trp("Add one to start playing")
     }
     val icon = when (source) {
         PlaySource.Replays -> "video-recorder"
@@ -427,8 +429,8 @@ private fun EmptyHero(lobby: LobbyShell, source: PlaySource) {
     }
     val flows = remember { SingleplayerFlows() }
     val action: (@Composable () -> Unit)? = when {
-        source == PlaySource.Multiplayer -> { { TextButton(text = "Add server", icon = LobbyIcons.PLUS, onClick = lobby::addServer, style = ControlStyle.Secondary) } }
-        singleplayer && lobby.worlds.loaded -> { { TextButton(text = "Create world", icon = LobbyIcons.PLUS, onClick = flows::create, style = ControlStyle.Secondary) } }
+        source == PlaySource.Multiplayer -> { { TextButton(text = trp("Add server"), icon = LobbyIcons.PLUS, onClick = lobby::addServer, style = ControlStyle.Secondary) } }
+        singleplayer && lobby.worlds.loaded -> { { TextButton(text = trp("Create world"), icon = LobbyIcons.PLUS, onClick = flows::create, style = ControlStyle.Secondary) } }
         else -> null
     }
     HeroLayout({ EmptyIcon(icon) }) {
@@ -456,9 +458,9 @@ private fun PlayRow(lobby: LobbyShell, source: PlaySource) {
     val world = lobby.activeWorld()?.takeIf { it.playable }
     val ready = if (singleplayer) world != null else lobby.activeServer() != null
     val label = when {
-        ready -> "Play"
-        singleplayer -> "Choose a world"
-        else -> "Choose a server"
+        ready -> trp("Play")
+        singleplayer -> trp("Choose a world")
+        else -> trp("Choose a server")
     }
     val together = ready && canPlayTogether()
     val hosted = leaderHostedWorld()
@@ -499,8 +501,8 @@ private fun WatchRow(lobby: LobbyShell) {
 private fun hostable(world: LobbyWorld, session: String?): Boolean = world.playable && session == null && hostWorldAllowed()
 
 private fun worldMenuItems(lobby: LobbyShell, world: LobbyWorld): List<MenuAction> = listOfNotNull(
-    MenuAction("Play", { lobby.enter(world) }, icon = SOCIAL_ASSETS + "minecraft-block.svg", enabled = world.playable),
-    MenuAction("Host world", { lobby.host(world.id) }, icon = SOCIAL_ASSETS + "log-in-04.svg").takeIf { hostable(world, P2PSessionManager.currentSessionId) },
+    MenuAction(trp("Play"), { lobby.enter(world) }, icon = SOCIAL_ASSETS + "minecraft-block.svg", enabled = world.playable),
+    MenuAction(trp("Host world"), { lobby.host(world.id) }, icon = SOCIAL_ASSETS + "log-in-04.svg").takeIf { hostable(world, P2PSessionManager.currentSessionId) },
 )
 
 @Composable
@@ -536,7 +538,7 @@ private fun HostingStrip(lobby: LobbyShell) {
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         Box(Modifier.size(8.dp).clip(PolyTheme.current.circleShape).background(SocialSuccessColor))
-        Text("Hosting", style = PolyTheme.current.typography.body.copy(fontWeight = FontWeight.Medium), maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+        Text(trp("Hosting"), style = PolyTheme.current.typography.body.copy(fontWeight = FontWeight.Medium), maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
         Text(lobby.hostedWorldName.orEmpty(), Modifier.weight(1f), color = PolyTheme.current.mutedText, style = PolyTheme.current.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
         val stopIcon = SOCIAL_ASSETS + "x-close.svg"
         TextButton(
@@ -572,7 +574,7 @@ private fun Footer(lobby: LobbyShell, source: PlaySource, quick: Boolean) {
         if (!listed) {
             Text(count, Modifier.weight(1f), color = PolyTheme.current.mutedText, style = PolyTheme.current.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
         } else {
-            Text("Recent", Modifier.padding(end = 4.dp), color = PolyTheme.current.mutedText, style = PolyTheme.current.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+            Text(trp("Recent"), Modifier.padding(end = 4.dp), color = PolyTheme.current.mutedText, style = PolyTheme.current.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
             worlds.forEach { world ->
                 RecentTile(world.name, lobby.isSelected(world), { lobby.select(world) }, { worldMenuItems(lobby, world) }) { WorldIcon(world, TileSize) }
             }
@@ -587,10 +589,10 @@ private fun Footer(lobby: LobbyShell, source: PlaySource, quick: Boolean) {
         }
         when {
             lobby.page == page -> if (listed) Text(count, color = PolyTheme.current.mutedText, style = PolyTheme.current.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
-            listed -> AllButton("All", "$saved") { lobby.show(page) }
-            source == PlaySource.Singleplayer -> AllButton("All worlds", null) { lobby.show(page) }
-            source == PlaySource.Replays -> AllButton("All replays", null) { lobby.show(page) }
-            else -> AllButton("All servers", null) { lobby.show(page) }
+            listed -> AllButton(trp("All"), "$saved") { lobby.show(page) }
+            source == PlaySource.Singleplayer -> AllButton(trp("All worlds"), null) { lobby.show(page) }
+            source == PlaySource.Replays -> AllButton(trp("All replays"), null) { lobby.show(page) }
+            else -> AllButton(trp("All servers"), null) { lobby.show(page) }
         }
     }
 }

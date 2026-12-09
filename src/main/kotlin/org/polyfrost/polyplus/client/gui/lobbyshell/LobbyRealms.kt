@@ -2,6 +2,8 @@
 
 package org.polyfrost.polyplus.client.gui.lobbyshell
 
+import org.polyfrost.polyplus.client.i18n.trp
+
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -78,11 +80,11 @@ internal class RealmEntry(
 
     val status: String
         get() = when {
-            state == RealmState.Expired -> "Expired"
-            state == RealmState.Unset -> "Not set up"
+            state == RealmState.Expired -> trp("Expired")
+            state == RealmState.Unset -> trp("Not set up")
             expiring -> if (daysLeft == 1) "1 day left" else "$daysLeft days left"
-            state == RealmState.Closed -> "Closed"
-            else -> "Open"
+            state == RealmState.Closed -> trp("Closed")
+            else -> trp("Open")
         }
 
     val tone: BadgeTone
@@ -336,21 +338,21 @@ internal fun realmMenuItems(lobby: LobbyShell, realm: RealmEntry, includeJoin: B
     val servers = lobby.servers
     val pinned = servers.isRealmPinned(realm.id)
     return listOfNotNull(
-        MenuAction(if (realm.joinable) "Join" else "Open in Realms", { lobby.playRealm(realm) }, icon = SOCIAL_ASSETS + "log-in-04.svg").takeIf { includeJoin },
+        MenuAction(if (realm.joinable) trp("Join") else trp("Open in Realms"), { lobby.playRealm(realm) }, icon = SOCIAL_ASSETS + "log-in-04.svg").takeIf { includeJoin },
         MenuAction(
             if (pinned) "Unpin from home" else "Pin to home",
             { servers.setRealmPinned(realm, !pinned) },
             icon = if (pinned) PINNED_ICON else PIN_ICON,
             enabled = pinned || servers.canPin(),
         ),
-        MenuAction("Manage realms", lobby::openRealms, icon = REALM_ICON),
+        MenuAction(trp("Manage realms"), lobby::openRealms, icon = REALM_ICON),
     )
 }
 
 internal fun realmsGroupMenuItems(lobby: LobbyShell): List<MenuAction> = listOf(
-    MenuAction("Manage realms", lobby::openRealms, icon = REALM_ICON, badge = LobbyRealms.invites.takeIf { it > 0 }?.toString()),
-    MenuAction("Create a realm", lobby::openRealms, icon = LobbyIcons.PLUS),
-    MenuAction("Refresh", { LobbyRealms.refresh(force = true) }, icon = LobbyIcons.REFRESH),
+    MenuAction(trp("Manage realms"), lobby::openRealms, icon = REALM_ICON, badge = LobbyRealms.invites.takeIf { it > 0 }?.toString()),
+    MenuAction(trp("Create a realm"), lobby::openRealms, icon = LobbyIcons.PLUS),
+    MenuAction(trp("Refresh"), { LobbyRealms.refresh(force = true) }, icon = LobbyIcons.REFRESH),
 )
 
 @Composable
@@ -360,14 +362,14 @@ internal fun RealmsGroupBody(lobby: LobbyShell, modifier: Modifier = Modifier) {
     val busy = problem == null && (LobbyRealms.loading || !LobbyRealms.loaded)
     val title = when {
         problem != null -> problem
-        busy -> "Loading realms..."
-        else -> "You're not in any realms yet"
+        busy -> trp("Loading realms...")
+        else -> trp("You're not in any realms yet")
     }
     val text = when {
-        problem != null && LobbyRealms.refusedSignIn -> "Try signing in again, or open Realms to check."
-        problem != null -> "Check your connection and try again."
+        problem != null && LobbyRealms.refusedSignIn -> trp("Try signing in again, or open Realms to check.")
+        problem != null -> trp("Check your connection and try again.")
         busy -> ""
-        else -> "Create one, or ask a friend to invite you."
+        else -> trp("Create one, or ask a friend to invite you.")
     }
     Row(
         modifier.fillMaxWidth().cardFrame(selected = false, hovered = false).padding(horizontal = 14.dp, vertical = 12.dp),
@@ -382,12 +384,12 @@ internal fun RealmsGroupBody(lobby: LobbyShell, modifier: Modifier = Modifier) {
         }
         when {
             problem != null -> {
-                TextButton(text = "Try again", onClick = { LobbyRealms.refresh(force = true) }, size = ControlSize.Large, style = ControlStyle.Secondary)
-                TextButton(text = "Open Realms", onClick = lobby::openRealms, size = ControlSize.Large, style = ControlStyle.Secondary)
+                TextButton(text = trp("Try again"), onClick = { LobbyRealms.refresh(force = true) }, size = ControlSize.Large, style = ControlStyle.Secondary)
+                TextButton(text = trp("Open Realms"), onClick = lobby::openRealms, size = ControlSize.Large, style = ControlStyle.Secondary)
             }
             !busy -> {
-                TextButton(text = "Manage realms", onClick = lobby::openRealms, size = ControlSize.Large, style = ControlStyle.Secondary)
-                TextButton(text = "Create a realm", icon = LobbyIcons.PLUS, onClick = lobby::openRealms, size = ControlSize.Large, style = ControlStyle.Primary)
+                TextButton(text = trp("Manage realms"), onClick = lobby::openRealms, size = ControlSize.Large, style = ControlStyle.Secondary)
+                TextButton(text = trp("Create a realm"), icon = LobbyIcons.PLUS, onClick = lobby::openRealms, size = ControlSize.Large, style = ControlStyle.Primary)
             }
         }
     }

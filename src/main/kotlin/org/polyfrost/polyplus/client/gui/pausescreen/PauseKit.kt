@@ -2,6 +2,8 @@
 
 package org.polyfrost.polyplus.client.gui.pausescreen
 
+import org.polyfrost.polyplus.client.i18n.trp
+
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -473,7 +475,7 @@ private fun ModMenuLogo(logo: ImageBitmap, tint: Color) {
 
 private fun uncapturedHint(count: Int): String? = when (count) {
     0 -> null
-    1 -> "1 mod control only works here"
+    1 -> trp("1 mod control only works here")
     else -> "$count mod controls only work here"
 }
 

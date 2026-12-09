@@ -1,5 +1,7 @@
 package org.polyfrost.polyplus.client.party
 
+import org.polyfrost.polyplus.client.i18n.trp
+
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
@@ -391,7 +393,7 @@ object PlayTogether {
             PlayEndReason.Cancelled -> "${current.leaderName} cancelled Play together"
             PlayEndReason.LeaderLeft -> "${current.leaderName} left the party"
             PlayEndReason.Replaced -> null
-            else -> "Play together ended"
+            else -> trp("Play together ended")
         })
     }
 

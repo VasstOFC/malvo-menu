@@ -2,6 +2,8 @@
 
 package org.polyfrost.polyplus.client.gui.widgets
 
+import org.polyfrost.polyplus.client.i18n.trp
+
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.AnimationVector1D
 import androidx.compose.animation.core.Spring
@@ -287,14 +289,14 @@ private fun Modifier.lift(list: ReorderList, id: String, radius: Dp): Modifier {
 private fun widgetMenu(surface: WidgetSurface, id: String, shown: List<String>, scope: WidgetScope): List<MenuEntry> = buildList {
     val index = shown.indexOf(id)
     shown.withItemMoved(index, index - 1)?.let { ids ->
-        add(MenuAction("Move up", { ShellWidgetRegistry.reorderVisible(surface, ids) }, icon = asset("chevron-up")))
+        add(MenuAction(trp("Move up"), { ShellWidgetRegistry.reorderVisible(surface, ids) }, icon = asset("chevron-up")))
     }
     shown.withItemMoved(index, index + 1)?.let { ids ->
-        add(MenuAction("Move down", { ShellWidgetRegistry.reorderVisible(surface, ids) }))
+        add(MenuAction(trp("Move down"), { ShellWidgetRegistry.reorderVisible(surface, ids) }))
     }
-    add(MenuAction("Remove", { ShellWidgetRegistry.remove(surface, id) }, icon = asset("trash-01"), danger = true, dangerColor = KitDangerColor))
+    add(MenuAction(trp("Remove"), { ShellWidgetRegistry.remove(surface, id) }, icon = asset("trash-01"), danger = true, dangerColor = KitDangerColor))
     add(MenuSeparator)
-    add(MenuAction("Edit widgets…", { scope.openCustomize() }, icon = asset("edit-02")))
+    add(MenuAction(trp("Edit widgets…"), { scope.openCustomize() }, icon = asset("edit-02")))
 }
 
 @Composable

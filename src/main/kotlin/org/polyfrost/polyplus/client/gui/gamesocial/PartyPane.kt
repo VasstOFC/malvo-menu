@@ -2,6 +2,8 @@
 
 package org.polyfrost.polyplus.client.gui.gamesocial
 
+import org.polyfrost.polyplus.client.i18n.trp
+
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -116,13 +118,13 @@ private fun RoomHeader(window: SocialWindowState, party: Party, narrow: Boolean)
         if (back) BackButton(window::closeParty)
         SocialGroupAvatar(party.members.map { it.player }, 34.dp, ringColor = Color.Transparent, grid = true)
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            PanelTitle("Party")
+            PanelTitle(trp("Party"))
             Text("${party.members.size} of ${PartyRepository.MAX_MEMBERS} · ${party.members.count { it.online }} online", color = PolyTheme.current.mutedText, style = PolyTheme.current.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
         }
         BringPartyButton(party)
-        if (!narrow) TextButton(text = "Leave", onClick = { PartyRepository.leave() }, modifier = Modifier, size = ControlSize.Large)
+        if (!narrow) TextButton(text = trp("Leave"), onClick = { PartyRepository.leave() }, modifier = Modifier, size = ControlSize.Large)
         PartyButtons(party, window::showVoice)
-        if (!back) IconButton(icon = LobbyIcons.CLOSE, contentDescription = "Close party", onClick = window::closeParty, modifier = Modifier.size(34.dp), tint = PolyTheme.current.textColor, tooltipPlacement = TooltipPlacement.BelowStart)
+        if (!back) IconButton(icon = LobbyIcons.CLOSE, contentDescription = trp("Close party"), onClick = window::closeParty, modifier = Modifier.size(34.dp), tint = PolyTheme.current.textColor, tooltipPlacement = TooltipPlacement.BelowStart)
     }
 }
 
@@ -152,11 +154,11 @@ private fun RoomVoice(window: SocialWindowState, party: Party) {
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        Text("Voice", style = PolyTheme.current.typography.body.copy(fontWeight = FontWeight.Medium), maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+        Text(trp("Voice"), style = PolyTheme.current.typography.body.copy(fontWeight = FontWeight.Medium), maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
         VoiceModeChips(party)
         Spacer(Modifier.weight(1f))
         if (!voice.inVoice || window.singlePane) VoiceButtons(party, leave = false)
-        IconButton(icon = PartyIcons.SETTINGS, contentDescription = "Voice and devices", onClick = window::showVoice, modifier = Modifier.size(34.dp), tint = PolyTheme.current.textColor, tooltipPlacement = TooltipPlacement.BelowStart)
+        IconButton(icon = PartyIcons.SETTINGS, contentDescription = trp("Voice and devices"), onClick = window::showVoice, modifier = Modifier.size(34.dp), tint = PolyTheme.current.textColor, tooltipPlacement = TooltipPlacement.BelowStart)
         if (voice.inVoice && window.singlePane) LeaveVoiceButton()
     }
 }

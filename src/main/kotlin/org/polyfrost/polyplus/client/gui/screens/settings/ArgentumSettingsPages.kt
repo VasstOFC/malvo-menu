@@ -2,6 +2,8 @@
 
 package org.polyfrost.polyplus.client.gui.screens.settings
 
+import org.polyfrost.polyplus.client.i18n.trp
+
 //? if = 1.8.9 {
 /*import net.minecraft.client.options.GameOptions
 import androidx.compose.foundation.layout.Arrangement
@@ -129,14 +131,14 @@ private fun ArgentumPage(entry: SettingsEntry, parent: () -> Screen?) {
 private fun ArgentumHeader(entry: SettingsEntry, dirty: Boolean, changed: () -> Unit) {
     val subtitle = if (dirty) "You have changes that are not applied yet." else "Changes apply when you press Apply or leave ${SettingsCategory.Video.label}."
     SettingsPageHeader(entry.tabLabel ?: entry.label, subtitle, owner = entry.owner) {
-        if (ArgentumBridge.restartPending) Badge(SettingsPlatform.restartNotice().ifBlank { "Restart needed" }, tone = BadgeTone.Warning)
+        if (ArgentumBridge.restartPending) Badge(SettingsPlatform.restartNotice().ifBlank { trp("Restart needed") }, tone = BadgeTone.Warning)
         if (dirty) {
-            TextButton("Undo", {
+            TextButton(trp("Undo"), {
                 ArgentumBridge.guard(Unit) { it.undo() }
                 changed()
             }, style = ControlStyle.Ghost, size = ControlSize.Regular)
         }
-        TextButton("Apply", {
+        TextButton(trp("Apply"), {
             ArgentumBridge.guard(Unit) { it.apply() }
             changed()
         }, style = ControlStyle.Primary, size = ControlSize.Regular, enabled = dirty)

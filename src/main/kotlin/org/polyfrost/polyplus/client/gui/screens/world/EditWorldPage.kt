@@ -2,6 +2,8 @@
 
 package org.polyfrost.polyplus.client.gui.screens.world
 
+import org.polyfrost.polyplus.client.i18n.trp
+
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -59,7 +61,7 @@ fun EditWorldContent(draft: EditWorldDraft, name: String, onName: (String) -> Un
         PanelPageColumn(Modifier.weight(1f)) {
             EditHeader(draft, name, onName, icon, valid, save)
             SectionSpace()
-            WorldBlock("Files") {
+            WorldBlock(trp("Files")) {
                 ActionGroup(
                     listOfNotNull(
                         WorldAction("link-external-01", "Open world folder", "Opens \"${draft.folder}\" in your file browser.", onClick = draft::openFolder),
@@ -86,12 +88,12 @@ fun EditWorldContent(draft: EditWorldDraft, name: String, onName: (String) -> Un
             )
             if (maintenance.isNotEmpty()) {
                 SectionSpace()
-                WorldBlock("Maintenance") {
+                WorldBlock(trp("Maintenance")) {
                     ActionGroup(maintenance)
                 }
             }
             SectionSpace()
-            WorldBlock("Danger zone") {
+            WorldBlock(trp("Danger zone")) {
                 ActionGroup(
                     listOf(
                         WorldAction("trash-01", "Delete world", if (draft.canBackup) "Removes the world from this computer. Backups are kept." else "Removes the world from this computer.", danger = true) {
@@ -109,9 +111,9 @@ fun EditWorldContent(draft: EditWorldDraft, name: String, onName: (String) -> Un
             }
         }
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            TextButton("Cancel", draft::cancel, style = ControlStyle.Ghost, size = ControlSize.Large)
+            TextButton(trp("Cancel"), draft::cancel, style = ControlStyle.Ghost, size = ControlSize.Large)
             Spacer(Modifier.weight(1f))
-            TextButton("Save", save, style = ControlStyle.Primary, size = ControlSize.Large, enabled = valid)
+            TextButton(trp("Save"), save, style = ControlStyle.Primary, size = ControlSize.Large, enabled = valid)
         }
     }
 }
@@ -144,7 +146,7 @@ private fun EditHeader(
             )
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 draft.mode?.let { Badge(it, tone = if (draft.hardcore) BadgeTone.Danger else BadgeTone.Accent) }
-                if (draft.commands) Badge("Commands on")
+                if (draft.commands) Badge(trp("Commands on"))
                 val played = relativeDayText(draft.lastPlayed)?.let { "Last played $it" } ?: "Not played yet"
                 val meta = listOfNotNull(played, draft.version).joinToString("  ·  ")
                 Text(meta, Modifier.weight(1f, fill = false), color = theme.textColorSecondary, style = theme.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)

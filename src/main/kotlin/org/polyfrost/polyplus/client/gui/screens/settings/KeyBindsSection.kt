@@ -2,6 +2,8 @@
 
 package org.polyfrost.polyplus.client.gui.screens.settings
 
+import org.polyfrost.polyplus.client.i18n.trp
+
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
@@ -230,7 +232,7 @@ internal fun KeyBindsSection(state: KeyBindsState, refresh: Int) {
                 Modifier.align(Alignment.CenterVertically),
                 label = {
                     when (it) {
-                        KeyBindView.All -> "All"
+                        KeyBindView.All -> trp("All")
                         KeyBindView.Conflicts -> "Clashing ($conflictCount)"
                         KeyBindView.Unbound -> "Not bound ($unboundCount)"
                     }
@@ -256,9 +258,9 @@ internal fun KeyBindsSection(state: KeyBindsState, refresh: Int) {
         }
         selectedKey?.let { keyId ->
             Row(Modifier.fillMaxWidth().padding(start = 4.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text("Showing key binds on", color = theme.textColorSecondary, style = theme.typography.small, maxLines = 1)
+                Text(trp("Showing key binds on"), color = theme.textColorSecondary, style = theme.typography.small, maxLines = 1)
                 KeyCap(keymapLabel(keyId).ifEmpty { "Space" })
-                TextButton("Show all", { state.selectedKey = null }, style = ControlStyle.Ghost)
+                TextButton(trp("Show all"), { state.selectedKey = null }, style = ControlStyle.Ghost)
             }
         }
         if (shown.isEmpty()) {
@@ -270,7 +272,7 @@ internal fun KeyBindsSection(state: KeyBindsState, refresh: Int) {
                     text = "Click a key bind's button, then press this key to use it.",
                 )
             } else {
-                EmptyState("No key binds match", Modifier.fillMaxWidth().height(160.dp), text = "Try a different search or filter.")
+                EmptyState(trp("No key binds match"), Modifier.fillMaxWidth().height(160.dp), text = trp("Try a different search or filter."))
             }
         } else if (flat) {
             Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -366,8 +368,8 @@ private fun KeyBindCard(row: KeyBindRow, capturing: Boolean) {
             )
         }
         val hint = when {
-            capturing && row.chord -> "Press a key, mouse button or combination like Ctrl + K, then let go. Click this again to cancel. Escape unbinds."
-            capturing -> "Press a key or mouse button. Click this again to cancel. Escape unbinds."
+            capturing && row.chord -> trp("Press a key, mouse button or combination like Ctrl + K, then let go. Click this again to cancel. Escape unbinds.")
+            capturing -> trp("Press a key or mouse button. Click this again to cancel. Escape unbinds.")
             conflict -> row.conflictText
             else -> null
         }
@@ -418,7 +420,7 @@ private fun KeyChip(row: KeyBindRow, capturing: Boolean, conflict: Boolean) {
     }
     val label = when {
         capturing -> KeyBindCapture.preview ?: "Press a key"
-        row.unbound -> "Not bound"
+        row.unbound -> trp("Not bound")
         else -> row.key
     }
     Row(

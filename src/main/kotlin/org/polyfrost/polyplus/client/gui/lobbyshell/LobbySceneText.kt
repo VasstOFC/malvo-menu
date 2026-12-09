@@ -1,5 +1,7 @@
 package org.polyfrost.polyplus.client.gui.lobbyshell
 
+import org.polyfrost.polyplus.client.i18n.trp
+
 import org.polyfrost.polyplus.client.lobby.LobbyRealm
 import org.polyfrost.polyplus.client.lobby.LobbySceneEntry
 import org.polyfrost.polyplus.client.lobby.LobbySceneScore
@@ -59,14 +61,14 @@ internal fun sceneFacts(entry: LobbySceneEntry): List<Pair<String, String>> {
     val time = sceneTime(entry) ?: MISSING_FACT
     if (entry.bundled) return listOf("From" to "Polyfrost", "Place" to place, "Time" to time)
     val source = when (entry.origin) {
-        LobbySceneEntry.ORIGIN_SERVER -> "Server"
-        LobbySceneEntry.ORIGIN_WORLD -> "World"
-        else -> "From"
+        LobbySceneEntry.ORIGIN_SERVER -> trp("Server")
+        LobbySceneEntry.ORIGIN_WORLD -> trp("World")
+        else -> trp("From")
     }
     val realm = when (entry.realm) {
-        LobbyRealm.NETHER -> "Nether"
-        LobbyRealm.END -> "The End"
-        LobbyRealm.OVERWORLD -> "Overworld"
+        LobbyRealm.NETHER -> trp("Nether")
+        LobbyRealm.END -> trp("The End")
+        LobbyRealm.OVERWORLD -> trp("Overworld")
     }
     return listOf(
         source to LobbySceneStore.worldName(entry).ifBlank { MISSING_FACT },
@@ -85,17 +87,17 @@ internal fun scenePlace(entry: LobbySceneEntry): String =
     if (entry.setting == LobbySceneScore.Profile.CAVE && entry.realm != LobbyRealm.NETHER) caveName(entry.biome) else biomeName(entry.biome)
 
 internal fun sceneTime(entry: LobbySceneEntry): String? = when {
-    entry.setting == LobbySceneScore.Profile.INDOOR -> "Indoors"
+    entry.setting == LobbySceneScore.Profile.INDOOR -> trp("Indoors")
     entry.setting == LobbySceneScore.Profile.CAVE || entry.realm != LobbyRealm.OVERWORLD -> null
     else -> when (sceneMood(entry)) {
-        SceneMood.SUNSET -> "Sunset"
-        SceneMood.NIGHT -> "Night"
-        else -> "Day"
+        SceneMood.SUNSET -> trp("Sunset")
+        SceneMood.NIGHT -> trp("Night")
+        else -> trp("Day")
     }
 }
 
 internal fun sceneProblem(entry: LobbySceneEntry): String? = when {
-    LobbySceneStore.outdated(entry) -> "Made in another game version"
+    LobbySceneStore.outdated(entry) -> trp("Made in another game version")
     else -> LobbySceneStore.problem(entry)
 }
 
@@ -107,8 +109,8 @@ internal fun sceneAge(capturedAt: Long, now: Long = System.currentTimeMillis()):
     val day = localDate(capturedAt)
     val days = ChronoUnit.DAYS.between(day, localDate(now))
     return when {
-        days <= 0L -> "Today"
-        days == 1L -> "Yesterday"
+        days <= 0L -> trp("Today")
+        days == 1L -> trp("Yesterday")
         days < WEEK_DAYS -> "$days days ago"
         else -> DATE_FORMAT.format(day)
     }
@@ -127,7 +129,7 @@ private fun caveName(biome: String): String = when (biome) {
     "minecraft:lush_caves" -> "Lush cave"
     "minecraft:dripstone_caves" -> "Dripstone cave"
     "minecraft:deep_dark" -> "Deep dark"
-    else -> "Cave"
+    else -> trp("Cave")
 }
 
 private fun localDate(millis: Long): LocalDate = Instant.ofEpochMilli(millis).atZone(ZoneId.systemDefault()).toLocalDate()

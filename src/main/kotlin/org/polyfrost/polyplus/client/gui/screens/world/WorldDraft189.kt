@@ -1,5 +1,7 @@
 package org.polyfrost.polyplus.client.gui.screens.world
 
+import org.polyfrost.polyplus.client.i18n.trp
+
 //? if = 1.8.9 {
 /*import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -349,7 +351,7 @@ internal class FlatWorldDraft189(private val screen: CustomizeFlatWorldScreen) :
             else -> null
         }
         val name = when {
-            block == Blocks.AIR -> "Air"
+            block == Blocks.AIR -> trp("Air")
             own != null -> own.getName(ItemStack(own, 1, block.getMetadataFromState(state)))
             else -> block.getName()
         }

@@ -2,6 +2,8 @@
 
 package org.polyfrost.polyplus.client.gui.lobbysocial
 
+import org.polyfrost.polyplus.client.i18n.trp
+
 import androidx.compose.ui.text.style.TextOverflow
 import org.polyfrost.design.ui.ExperimentalDesignUiApi
 import androidx.compose.foundation.background
@@ -73,7 +75,7 @@ private fun ThreadsColumn(state: SocialPageState, snapshot: SocialSnapshot, modi
     val filter = list.filter(snapshot)
     Column(modifier.panel().padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            PanelTitle("Messages", Modifier.weight(1f))
+            PanelTitle(trp("Messages"), Modifier.weight(1f))
             if (filter == ThreadFilter.Special) ReplyFilterButton(list.replies, snapshot.scanningReplies, list::cycleReplies)
             ToggleIconButton(
                 SOCIAL_ASSETS + "message-chat-circle.svg",
@@ -187,13 +189,13 @@ private fun InboxList(state: SocialPageState, snapshot: SocialSnapshot, modifier
     val items = inboxItems(snapshot, state.source)
     Column(modifier.panel().padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            PanelTitle("Invites and requests")
+            PanelTitle(trp("Invites and requests"))
             if (snapshot.waiting > 0) Text("${snapshot.countLabel(snapshot.waiting, SocialList.Incoming)} new", color = PolyTheme.current.mutedText, style = PolyTheme.current.typography.body, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
         }
         val paging = listPaging(state.source, snapshot, true, SocialList.Incoming, SocialList.Outgoing)
         if (items.isEmpty()) {
             FillWhenEmpty(paging)
-            EmptyState("Nothing waiting", Modifier.weight(1f).fillMaxWidth(), text = "Invites and friend requests show up here.")
+            EmptyState(trp("Nothing waiting"), Modifier.weight(1f).fillMaxWidth(), text = trp("Invites and friend requests show up here."))
             return@Column
         }
         ScrollFade(Modifier.weight(1f).fillMaxWidth(), 0.dp, paging = paging) {

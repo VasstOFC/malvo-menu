@@ -2,6 +2,8 @@
 
 package org.polyfrost.polyplus.client.gui
 
+import org.polyfrost.polyplus.client.i18n.trp
+
 import org.polyfrost.design.ui.a11y.Motion
 import androidx.compose.animation.core.AnimationSpec
 import androidx.compose.animation.core.LinearEasing
@@ -499,8 +501,8 @@ internal fun OnboardingFlow(
     }
     val nextEnabled = !waitingForOptimization && !blurUnanswered
     val nextBlocked = when {
-        waitingForOptimization -> "Checking your frame rate. Wait a few seconds or pick manually."
-        blurUnanswered -> "Choose a mode to continue."
+        waitingForOptimization -> trp("Checking your frame rate. Wait a few seconds or pick manually.")
+        blurUnanswered -> trp("Choose a mode to continue.")
         else -> null
     }
     val onBack: (() -> Unit)? = if (page > 0) ({ page-- }) else null
@@ -526,7 +528,7 @@ internal fun OnboardingFlow(
             OnboardingStep.ModOrder -> ModOrderPage(alphabeticalMods) { alphabeticalMods = it }
             OnboardingStep.Sprint -> SprintPage(toggleSprint) { toggleSprint = it }
             is OnboardingStep.Mods -> {
-                Header("Continuing with", "Mods")
+                Header(trp("Continuing with"), trp("Mods"))
                 ModCardRow(step.cards.size) {
                     step.cards.forEach { card ->
                         when (card) {
@@ -635,8 +637,8 @@ internal fun OnboardingFlow(
                 nextBlocked = nextBlocked,
                 nextLabel = when {
                     onAccessibility -> StartupAccessibility.continueLabel()
-                    onTerms -> "Agree"
-                    current is OnboardingStep.Guide -> "Got it"
+                    onTerms -> trp("Agree")
+                    current is OnboardingStep.Guide -> trp("Got it")
                     else -> null
                 },
                 secondaryLabel = if (onTerms) "Decline" else null,
@@ -739,18 +741,18 @@ private fun LookAndFeelPage(
     uiStyle: Int,
     onUiStyle: (Int) -> Unit,
 ) {
-    Header("Let’s configure the", "Look & Feel")
+    Header(trp("Let’s configure the"), trp("Look & Feel"))
     val colorsHeight = LABEL_HEIGHT + 32f
     val styleHeight = LABEL_HEIGHT + 155f
     val total = colorsHeight + SECTION_GAP + styleHeight
     var y = CONTENT_TOP + ((CONTENT_BOTTOM - CONTENT_TOP) - total) / 2f
-    SectionHeader("UI Colors", Modifier.offset(232.dp, y.dp).width(198.dp), eyebrow = false)
+    SectionHeader(trp("UI Colors"), Modifier.offset(232.dp, y.dp).width(198.dp), eyebrow = false)
     Row(Modifier.offset(232.dp, (y + LABEL_HEIGHT).dp), horizontalArrangement = Arrangement.spacedBy(18.dp)) {
-        ChoiceButton("Dark", MAIN_MENU_ASSETS + "moon-star.svg", !lightTheme, 198f, option = true) { onLightTheme(false) }
-        ChoiceButton("Light", ONBOARDING_ASSETS + "sun.svg", lightTheme, 198f, option = true) { onLightTheme(true) }
+        ChoiceButton(trp("Dark"), MAIN_MENU_ASSETS + "moon-star.svg", !lightTheme, 198f, option = true) { onLightTheme(false) }
+        ChoiceButton(trp("Light"), ONBOARDING_ASSETS + "sun.svg", lightTheme, 198f, option = true) { onLightTheme(true) }
     }
     y += colorsHeight + SECTION_GAP
-    SectionHeader("UI Style", Modifier.offset(232.dp, y.dp).width(198.dp), eyebrow = false)
+    SectionHeader(trp("UI Style"), Modifier.offset(232.dp, y.dp).width(198.dp), eyebrow = false)
     Row(Modifier.offset(232.dp, (y + LABEL_HEIGHT).dp), horizontalArrangement = Arrangement.spacedBy(STYLE_CARD_GAP.dp)) {
         UiStyleOptions.forEach { option ->
             StyleCard(option, OnboardingFeatures.uiStyleTheme(option.style, lightTheme), uiStyle == option.style) { onUiStyle(option.style) }
@@ -894,7 +896,7 @@ private fun CardDropdown(label: String, options: List<String>, selected: Int, on
 
 @Composable
 private fun SprintPage(toggleSprint: Boolean, onToggleSprint: (Boolean) -> Unit) {
-    Header("Continuing with", "Toggle Sprint")
+    Header(trp("Continuing with"), trp("Toggle Sprint"))
     Column(
         Modifier.fillMaxSize().padding(top = CONTENT_TOP.dp, bottom = (PANEL_HEIGHT - CONTENT_BOTTOM).dp),
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -909,15 +911,15 @@ private fun SprintPage(toggleSprint: Boolean, onToggleSprint: (Boolean) -> Unit)
         )
         Spacer(Modifier.height(24.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(18.dp)) {
-            ChoiceButton("Enabled", ONBOARDING_ASSETS + "zap.svg", toggleSprint, 198f, option = true) { onToggleSprint(true) }
-            ChoiceButton("Disabled", ONBOARDING_ASSETS + "flash-off.svg", !toggleSprint, 198f, option = true) { onToggleSprint(false) }
+            ChoiceButton(trp("Enabled"), ONBOARDING_ASSETS + "zap.svg", toggleSprint, 198f, option = true) { onToggleSprint(true) }
+            ChoiceButton(trp("Disabled"), ONBOARDING_ASSETS + "flash-off.svg", !toggleSprint, 198f, option = true) { onToggleSprint(false) }
         }
     }
 }
 
 @Composable
 private fun WatermarkPage(watermark: Boolean, onWatermark: (Boolean) -> Unit) {
-    Header("Continuing with", "Watermark")
+    Header(trp("Continuing with"), trp("Watermark"))
     Column(
         Modifier.fillMaxSize().padding(top = CONTENT_TOP.dp, bottom = (PANEL_HEIGHT - CONTENT_BOTTOM).dp),
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -952,15 +954,15 @@ private fun WatermarkPage(watermark: Boolean, onWatermark: (Boolean) -> Unit) {
         }
         Spacer(Modifier.height(24.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(18.dp)) {
-            ChoiceButton("Show", MAIN_MENU_ASSETS + "logo.svg", watermark, 198f, option = true) { onWatermark(true) }
-            ChoiceButton("Hide", MAIN_MENU_ASSETS + "x-close.svg", !watermark, 198f, option = true) { onWatermark(false) }
+            ChoiceButton(trp("Show"), MAIN_MENU_ASSETS + "logo.svg", watermark, 198f, option = true) { onWatermark(true) }
+            ChoiceButton(trp("Hide"), MAIN_MENU_ASSETS + "x-close.svg", !watermark, 198f, option = true) { onWatermark(false) }
         }
     }
 }
 
 @Composable
 private fun HudFirstPage(hudFirst: Boolean, onHudFirst: (Boolean) -> Unit) {
-    Header("Continuing with", "OneConfig Keybind")
+    Header(trp("Continuing with"), trp("OneConfig Keybind"))
     Column(
         Modifier.fillMaxSize().padding(top = CONTENT_TOP.dp, bottom = (PANEL_HEIGHT - CONTENT_BOTTOM).dp),
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -1084,7 +1086,7 @@ private enum class ScreenPart(val title: String, val description: String) {
 
 @Composable
 private fun ScreensPage(choices: Map<ScreenPart, Boolean>, onChoices: (Map<ScreenPart, Boolean>) -> Unit) {
-    Header("Continuing with", "Screens")
+    Header(trp("Continuing with"), trp("Screens"))
     Column(Modifier.offset(CARD_MARGIN.dp, SCREENS_TOP.dp).width(SCREENS_WIDTH.dp)) {
         Row(Modifier.height(32.dp), verticalAlignment = Alignment.CenterVertically) {
             Spacer(Modifier.weight(1f))
@@ -1164,7 +1166,7 @@ private fun ScreenRow(part: ScreenPart, ours: Boolean, onOurs: (Boolean) -> Unit
 
 @Composable
 private fun ModOrderPage(alphabetical: Boolean, onAlphabetical: (Boolean) -> Unit) {
-    Header("Continuing with", "Mod Sorting")
+    Header(trp("Continuing with"), trp("Mod Sorting"))
     Column(
         Modifier.fillMaxSize().padding(top = CONTENT_TOP.dp, bottom = (PANEL_HEIGHT - CONTENT_BOTTOM).dp),
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -1384,7 +1386,7 @@ private fun BlockHighlightPage(
     onEdit: (String) -> Unit,
     onBase: (Int) -> Unit,
 ) {
-    Header("Continuing with", "Block Highlight")
+    Header(trp("Continuing with"), trp("Block Highlight"))
     val draft = remember(json) { BlockHighlightDraft(json) }
     val names = BlockHighlightPresets.NAMES
     val edited = presets[names[base]]?.let { !draft.matches(it) } ?: true
@@ -1566,7 +1568,7 @@ internal fun OnboardingSlider(
 
 @Composable
 private fun OptimizingPage(showPickManually: Boolean, onPickManually: () -> Unit) {
-    Header("One choice left:", "Motion Blur")
+    Header(trp("One choice left:"), trp("Motion Blur"))
     Column(
         Modifier.fillMaxSize(),
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -1575,7 +1577,7 @@ private fun OptimizingPage(showPickManually: Boolean, onPickManually: () -> Unit
         val angle by Motion.animateInfiniteFloat(0f, 360f, infiniteRepeatable(tween(900, easing = LinearEasing)), "spin")
         Icon(name = MAIN_MENU_ASSETS + "loading-02.svg", contentDescription = null, tint = PolyTheme.accent, modifier = Modifier.size(40.dp).rotate(angle))
         Spacer(Modifier.height(18.dp))
-        Text("Checking your frame rate… (about 6 seconds)", modifier = Modifier.width(PANEL_WIDTH.dp), style = PolyTheme.current.typography.body.copy(fontSize = 16.sp, fontWeight = FontWeight.Medium), textAlign = TextAlign.Center)
+        Text(trp("Checking your frame rate… (about 6 seconds)"), modifier = Modifier.width(PANEL_WIDTH.dp), style = PolyTheme.current.typography.body.copy(fontSize = 16.sp, fontWeight = FontWeight.Medium), textAlign = TextAlign.Center)
         Spacer(Modifier.height(6.dp))
         Text(
             "Measuring your frame rate to pick the best motion blur settings.",
@@ -1605,7 +1607,7 @@ private fun MotionBlurPage(
     onMotionBlur: (Int) -> Unit,
     showRecommendation: Boolean,
 ) {
-    Header("One choice left:", "Motion Blur")
+    Header(trp("One choice left:"), trp("Motion Blur"))
 
     val recommended = if (showRecommendation && AdaptiveBlurDefaults.sampled) {
         AdaptiveBlurDefaults.recommendedMode
@@ -1648,7 +1650,7 @@ private fun MotionBlurPage(
     val blurOff = blurMode != OnboardingFeatures.MOTION_BLUR_PERFORMANCE &&
         blurMode != OnboardingFeatures.MOTION_BLUR_QUALITY
     val disabledAlpha = PolyTheme.current.disabledAlpha
-    SectionHeader("Blur Strength", Modifier.offset(232.dp, BLUR_STRENGTH_LABEL_Y.dp).width(198.dp), eyebrow = false)
+    SectionHeader(trp("Blur Strength"), Modifier.offset(232.dp, BLUR_STRENGTH_LABEL_Y.dp).width(198.dp), eyebrow = false)
     BlurStrengthSlider(motionBlur, blurOff, onMotionBlur)
     MotionBlurPreview(
         if (blurOff) 0 else motionBlur,
@@ -1747,7 +1749,7 @@ private val MinecraftFontFamily = FontFamily(Font("assets/oneconfig/fonts/minecr
 @Composable
 private fun DonePage() {
     Icon(name = ONBOARDING_ASSETS + "check-verified.svg", contentDescription = null, tint = SocialTextPrimary, modifier = Modifier.offset(374.75.dp, 157.dp).size(130.5.dp))
-    Text("All Done!", modifier = Modifier.offset(0.dp, 311.dp).width(PANEL_WIDTH.dp), style = PolyTheme.current.typography.body.copy(fontSize = 32.sp), textAlign = TextAlign.Center)
+    Text(trp("All Done!"), modifier = Modifier.offset(0.dp, 311.dp).width(PANEL_WIDTH.dp), style = PolyTheme.current.typography.body.copy(fontSize = 32.sp), textAlign = TextAlign.Center)
     Text(
         DONE_TEXT,
         modifier = Modifier.offset(225.dp, 382.dp).width(430.dp),
@@ -1758,7 +1760,7 @@ private fun DonePage() {
 
 @Composable
 private fun GuidePage(guide: ModGuide) {
-    Header("Where to change this later", guide.feature)
+    Header(trp("Where to change this later"), guide.feature)
     Text(guide.route, modifier = Modifier.offset(GUIDE_MARGIN.dp, GUIDE_TEXT_Y.dp).width(GUIDE_WIDTH.dp), style = PolyTheme.current.typography.heading.copy(fontWeight = FontWeight.Light))
     Text(guide.options, modifier = Modifier.offset(GUIDE_MARGIN.dp, (GUIDE_TEXT_Y + 24f).dp).width(GUIDE_WIDTH.dp), color = SocialTextSecondary, style = PolyTheme.current.typography.label.copy(fontWeight = FontWeight.Light))
     GuideShot(guide.path)
@@ -1798,7 +1800,7 @@ private fun LockupHeader() {
     val width = LocalPanelWidth.current
     val ink = SocialTextPrimary.toArgb()
     SideEffect { StartupOverlay.cardInk = ink }
-    Text("Welcome to", modifier = Modifier.offset(0.dp, 28.dp).width(width.dp), style = PolyTheme.current.typography.heading.copy(fontWeight = FontWeight.Normal), textAlign = TextAlign.Center)
+    Text(trp("Welcome to"), modifier = Modifier.offset(0.dp, 28.dp).width(width.dp), style = PolyTheme.current.typography.heading.copy(fontWeight = FontWeight.Normal), textAlign = TextAlign.Center)
     Row(
         Modifier.offset(0.dp, 56.dp).width(width.dp),
         horizontalArrangement = Arrangement.spacedBy(10.dp, Alignment.CenterHorizontally),
@@ -1806,7 +1808,7 @@ private fun LockupHeader() {
     ) {
         Box(Modifier.onGloballyPositioned { StartupOverlay.cardMark = StartupOverlay.place(it) }) { LobbyIcon("logo", size = 36.dp) }
         Box(Modifier.onGloballyPositioned { StartupOverlay.cardWord = StartupOverlay.place(it) }) {
-            Text("ONECLIENT", style = PolyTheme.current.typography.body.copy(fontSize = 28.sp, fontWeight = FontWeight.Bold, letterSpacing = 3.2.sp, fontFamily = Outfit), maxLines = 1, softWrap = false)
+            Text(trp("ONECLIENT"), style = PolyTheme.current.typography.body.copy(fontSize = 28.sp, fontWeight = FontWeight.Bold, letterSpacing = 3.2.sp, fontFamily = Outfit), maxLines = 1, softWrap = false)
         }
     }
 }
@@ -2028,10 +2030,10 @@ private fun BottomNavigation(
     val nextX = panelWidth - 26f - 100f
     if (page == 0) {
         if (allowSkip) {
-            ChoiceButton("Skip", MAIN_MENU_ASSETS + "x-close.svg", false, 100f, Modifier.offset(26.dp, buttonY.dp), focused = skipFocused, onClick = onSkip)
+            ChoiceButton(trp("Skip"), MAIN_MENU_ASSETS + "x-close.svg", false, 100f, Modifier.offset(26.dp, buttonY.dp), focused = skipFocused, onClick = onSkip)
         }
     } else {
-        ChoiceButton("Back", "assets/polyplus/ico/left-arrow.svg", false, 100f, Modifier.offset(26.dp, buttonY.dp), onClick = onBack)
+        ChoiceButton(trp("Back"), "assets/polyplus/ico/left-arrow.svg", false, 100f, Modifier.offset(26.dp, buttonY.dp), onClick = onBack)
         if (allowSkip) {
             Box(
                 Modifier
@@ -2393,7 +2395,7 @@ private fun TermsPage(
 
     val panelWidth = LocalPanelWidth.current
     if (top > TERMS_CONTENT_TOP) {
-        if (StartupOverlay.enabled()) LockupHeader() else Header("Welcome to", "OneClient")
+        if (StartupOverlay.enabled()) LockupHeader() else Header(trp("Welcome to"), trp("OneClient"))
     }
     Box(
         Modifier
@@ -2409,7 +2411,7 @@ private fun TermsPage(
                 horizontalArrangement = Arrangement.spacedBy(5.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Text("Agree to the", style = PolyTheme.current.typography.heading.copy(fontWeight = FontWeight.Normal), textAlign = TextAlign.Center)
+                Text(trp("Agree to the"), style = PolyTheme.current.typography.heading.copy(fontWeight = FontWeight.Normal), textAlign = TextAlign.Center)
                 TermsLink("Terms of Service") {
                     ClientPlatform.openUri(document?.resolvedTermsUrl ?: LegalDocuments.TERMS_URL)
                 }
@@ -2507,15 +2509,15 @@ internal object OnboardingKeys {
 }
 
 private fun modCardTitle(card: ModCard): String = when (card) {
-    ModCard.GRASS -> "Better Grass"
-    ModCard.FIRE_OVERLAY -> "Fire Overlay"
-    ModCard.SHIELD_HEIGHT -> "Shield Height"
-    ModCard.MOUNT -> "Mount Opacity"
-    ModCard.CAPES -> "Wavey Capes"
-    ModCard.SKIN_LAYERS -> "3D Skin Layers"
-    ModCard.DYNAMIC_LIGHTS -> "Dynamic Lights"
-    ModCard.GAMMA -> "Fullbright"
-    ModCard.BLOCK_HIGHLIGHT -> "Block Highlight"
+    ModCard.GRASS -> trp("Better Grass")
+    ModCard.FIRE_OVERLAY -> trp("Fire Overlay")
+    ModCard.SHIELD_HEIGHT -> trp("Shield Height")
+    ModCard.MOUNT -> trp("Mount Opacity")
+    ModCard.CAPES -> trp("Wavey Capes")
+    ModCard.SKIN_LAYERS -> trp("3D Skin Layers")
+    ModCard.DYNAMIC_LIGHTS -> trp("Dynamic Lights")
+    ModCard.GAMMA -> trp("Fullbright")
+    ModCard.BLOCK_HIGHLIGHT -> trp("Block Highlight")
 }
 
 private fun pageSpeech(step: OnboardingStep, page: Int, waiting: Boolean): String {
@@ -2523,7 +2525,7 @@ private fun pageSpeech(step: OnboardingStep, page: Int, waiting: Boolean): Strin
         OnboardingStep.Accessibility -> ""
         OnboardingStep.Terms ->
             "Welcome to OneClient. Agree to the Terms of Service and Privacy Policy to use online features. $TERMS_NOTE"
-        OnboardingStep.LookAndFeel -> "Look and Feel. Choose the UI colors and UI style."
+        OnboardingStep.LookAndFeel -> trp("Look and Feel. Choose the UI colors and UI style.")
         OnboardingStep.Screens ->
             "Screens. " + ScreenPart.shown.joinToString(", ") { it.title } + "."
         OnboardingStep.ModOrder -> "Mod Sorting. $MOD_ORDER_TEXT"
@@ -2531,7 +2533,7 @@ private fun pageSpeech(step: OnboardingStep, page: Int, waiting: Boolean): Strin
         is OnboardingStep.Mods -> "Mods: " + step.cards.joinToString(" and ") { modCardTitle(it) } + "."
         OnboardingStep.Watermark -> "Watermark. $WATERMARK_TEXT"
         OnboardingStep.HudFirst -> "OneConfig Keybind. $HUD_FIRST_TEXT Choose Mods Menu or HUD Editor."
-        OnboardingStep.BlockHighlight -> "Block Highlight. Pick a preset to start from, then adjust the outline and fill."
+        OnboardingStep.BlockHighlight -> trp("Block Highlight. Pick a preset to start from, then adjust the outline and fill.")
         OnboardingStep.MotionBlur ->
             if (waiting) {
                 "Motion Blur. Checking your frame rate, about 6 seconds."

@@ -2,6 +2,8 @@
 
 package org.polyfrost.polyplus.client.gui.widgets
 
+import org.polyfrost.polyplus.client.i18n.trp
+
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
@@ -192,7 +194,7 @@ private fun profileItem(seconds: Int, label: String, view: SparkView, refresh: (
 private fun sparkItems(view: SparkView, refresh: () -> Unit): List<MenuAction> {
     val items = mutableListOf<MenuAction>()
     if (view.profiling) {
-        items += MenuAction("Stop and upload now", {
+        items += MenuAction(trp("Stop and upload now"), {
             if (!SparkCompat.stopProfile()) SocialErrors.emit("spark couldn't stop the profiler.")
             refresh()
         }, icon = asset("check-circle"), enabled = view.profile != SparkProfile.Uploading)
@@ -201,26 +203,26 @@ private fun sparkItems(view: SparkView, refresh: () -> Unit): List<MenuAction> {
         items += profileItem(SparkCompat.LONG_PROFILE_SECONDS, "Profile 2 minutes", view, refresh)
     }
     val health = SparkCompat.healthRunning
-    items += MenuAction(if (health) "Making health report" else "Health report", {
+    items += MenuAction(if (health) trp("Making health report") else trp("Health report"), {
         if (SparkCompat.healthReport()) {
             SocialNotices.emit("Making a health report")
         } else {
             SocialErrors.emit("spark couldn't make a health report.")
         }
     }, icon = asset("globe-01"), enabled = view.available && !health)
-    items += MenuAction("Copy stats", {
+    items += MenuAction(trp("Copy stats"), {
         SparkCompat.copy(snapshot(view))
         SocialNotices.emit("Stats copied")
     }, icon = asset("copy-01"))
     SparkCompat.lastProfileUrl?.let { url ->
-        items += MenuAction("Copy last profile link", {
+        items += MenuAction(trp("Copy last profile link"), {
             SparkCompat.copy(url)
             SocialNotices.emit("Profile link copied")
         }, icon = asset("copy-01"))
-        items += MenuAction("Open last profile", { ClientPlatform.openUri(url) }, icon = asset("link-external-01"))
+        items += MenuAction(trp("Open last profile"), { ClientPlatform.openUri(url) }, icon = asset("link-external-01"))
     }
     SparkCompat.lastHealthUrl?.let { url ->
-        items += MenuAction("Open last health report", { ClientPlatform.openUri(url) }, icon = asset("link-external-01"))
+        items += MenuAction(trp("Open last health report"), { ClientPlatform.openUri(url) }, icon = asset("link-external-01"))
     }
     return items
 }

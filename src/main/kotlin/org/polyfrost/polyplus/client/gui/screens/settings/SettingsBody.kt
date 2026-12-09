@@ -2,6 +2,8 @@
 
 package org.polyfrost.polyplus.client.gui.screens.settings
 
+import org.polyfrost.polyplus.client.i18n.trp
+
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -287,8 +289,8 @@ private fun SettingsRail(entries: List<SettingsEntry>, selected: String, activat
 
 internal val SettingsGroup.title: String
     get() = when (this) {
-        SettingsGroup.Game -> "Game"
-        SettingsGroup.OneClient -> "OneClient"
+        SettingsGroup.Game -> trp("Game")
+        SettingsGroup.OneClient -> trp("OneClient")
     }
 
 @Composable
@@ -331,7 +333,7 @@ private fun ExternalVideo(onOpen: () -> Unit) {
         Modifier.fillMaxSize(),
         icon = SettingsCategory.Video.icon,
         text = "Video settings open in $name's own screen.",
-        action = { TextButton("Open video settings", onOpen, style = ControlStyle.Primary, size = ControlSize.Large) },
+        action = { TextButton(trp("Open video settings"), onOpen, style = ControlStyle.Primary, size = ControlSize.Large) },
     )
 }
 

@@ -2,6 +2,8 @@
 
 package org.polyfrost.polyplus.client.gui.lobbyshell
 
+import org.polyfrost.polyplus.client.i18n.trp
+
 import org.polyfrost.design.ui.ExperimentalDesignUiApi
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
@@ -173,9 +175,9 @@ internal fun TourLayer(tour: LobbyTour, anchors: Map<TourAnchor, Rect>, onEnd: (
                 }
                 Text(tour.text(), Modifier, theme.mutedText, theme.typography.small)
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    TextButton(text = "Skip tour", onClick = onEnd, size = ControlSize.Large)
+                    TextButton(text = trp("Skip tour"), onClick = onEnd, size = ControlSize.Large)
                     Spacer(Modifier.weight(1f))
-                    TextButton(text = if (tour.last) "Done" else "Next", onClick = { if (!tour.next()) onEnd() }, modifier = Modifier.focusRequester(nextFocus), size = ControlSize.Large, style = ControlStyle.Primary)
+                    TextButton(text = if (tour.last) trp("Done") else trp("Next"), onClick = { if (!tour.next()) onEnd() }, modifier = Modifier.focusRequester(nextFocus), size = ControlSize.Large, style = ControlStyle.Primary)
                 }
             }
         }

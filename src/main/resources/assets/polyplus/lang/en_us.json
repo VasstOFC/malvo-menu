@@ -36,5 +36,6 @@
   "polyplus.controller.pushToTalk": "Push to Talk",
   "polyplus.controller.toggleMute": "Toggle Mute",
   "polyplus.controller.toggleDeafen": "Toggle Deafen",
-  "polyplus.controller.joinLeaveVoice": "Join or Leave Voice"
+  "polyplus.controller.joinLeaveVoice": "Join or Leave Voice",
+  "polyplus.lang.code": "en"
 }

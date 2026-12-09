@@ -2,6 +2,8 @@
 
 package org.polyfrost.polyplus.client.gui.lobbysocial
 
+import org.polyfrost.polyplus.client.i18n.trp
+
 import androidx.compose.ui.text.style.TextOverflow
 import org.polyfrost.polyplus.client.gui.KitDangerColor
 import org.polyfrost.design.ui.ExperimentalDesignUiApi
@@ -126,10 +128,10 @@ internal fun groupMenuItems(
     val self = ChatIdentity.selfId()
     val convertible = group.special && specialTarget
     return listOfNotNull(
-        MenuAction("Invite Friends", { state.dialog = SocialDialog.InviteToGroup(group.id) }, icon = SOCIAL_ASSETS + "user-plus-01.svg"),
-        MenuAction("Invite Group to Session", { SocialHosting.inviteGroup(group, self) }, icon = SOCIAL_ASSETS + "log-in-04.svg"),
-        MenuAction("Convert to Normal Chat", { GroupsRepository.claimSpecialChatGroup(group.id) }, icon = SOCIAL_ASSETS + "check.svg").takeIf { convertible },
-        MenuAction("Leave Group", {
+        MenuAction(trp("Invite Friends"), { state.dialog = SocialDialog.InviteToGroup(group.id) }, icon = SOCIAL_ASSETS + "user-plus-01.svg"),
+        MenuAction(trp("Invite Group to Session"), { SocialHosting.inviteGroup(group, self) }, icon = SOCIAL_ASSETS + "log-in-04.svg"),
+        MenuAction(trp("Convert to Normal Chat"), { GroupsRepository.claimSpecialChatGroup(group.id) }, icon = SOCIAL_ASSETS + "check.svg").takeIf { convertible },
+        MenuAction(trp("Leave Group"), {
             Confirm.ask(
                 "Leave ${group.name?.takeIf { it.isNotBlank() } ?: "this group"}?",
                 "You will stop getting its messages until someone adds you back.",
@@ -145,9 +147,9 @@ internal fun groupMenuItems(
 }
 
 internal fun threadMenuItems(state: SocialPageState, snapshot: SocialSnapshot, thread: SocialThread): List<MenuAction> {
-    val open = MenuAction("Open chat", { state.source.open(thread) }, icon = SOCIAL_ASSETS + "message-chat-circle.svg")
+    val open = MenuAction(trp("Open chat"), { state.source.open(thread) }, icon = SOCIAL_ASSETS + "message-chat-circle.svg")
     if (thread.party) return listOf(open)
-    val hide = MenuAction("Hide conversation", { state.source.hide(thread) })
+    val hide = MenuAction(trp("Hide conversation"), { state.source.hide(thread) })
     val group = GroupsRepository.groups.value.firstOrNull { it.id == thread.id }
     if (thread.group) return listOf(open, hide) + group?.let { groupMenuItems(state, it) }.orEmpty()
     val person = thread.people.firstOrNull() ?: return listOf(open, hide)

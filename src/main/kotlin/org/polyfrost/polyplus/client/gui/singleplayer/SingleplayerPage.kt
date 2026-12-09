@@ -2,6 +2,8 @@
 
 package org.polyfrost.polyplus.client.gui.singleplayer
 
+import org.polyfrost.polyplus.client.i18n.trp
+
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import org.polyfrost.design.ui.ExperimentalDesignUiApi
 import org.polyfrost.design.ui.components.ControlSize
@@ -83,19 +85,19 @@ private fun WorldsHeader(state: SingleplayerState, onBack: () -> Unit) {
             null
         },
     ) {
-        TextButton(text = "Create world", icon = LobbyIcons.PLUS, onClick = state.flows::create, style = ControlStyle.Secondary, size = ControlSize.Large)
+        TextButton(text = trp("Create world"), icon = LobbyIcons.PLUS, onClick = state.flows::create, style = ControlStyle.Secondary, size = ControlSize.Large)
     }
 }
 
 @Composable
 private fun WorldsBody(state: SingleplayerState, onHost: (String) -> Unit, modifier: Modifier) {
     when {
-        state.phase == WorldListPhase.Failed -> EmptyState("Unable to load worlds", modifier.panel(), state.failure.orEmpty()) {
-            TextButton(text = "Try again", icon = LobbyIcons.REFRESH, onClick = state::reload, style = ControlStyle.Primary, size = ControlSize.Large)
+        state.phase == WorldListPhase.Failed -> EmptyState(trp("Unable to load worlds"), modifier.panel(), state.failure.orEmpty()) {
+            TextButton(text = trp("Try again"), icon = LobbyIcons.REFRESH, onClick = state::reload, style = ControlStyle.Primary, size = ControlSize.Large)
         }
-        state.phase == WorldListPhase.Loading -> EmptyState("Loading worlds", modifier.panel())
-        state.worlds.isEmpty() -> EmptyState("No worlds yet", modifier.panel(), "Create a world to start playing.") {
-            TextButton(text = "Create world", icon = LobbyIcons.PLUS, onClick = state.flows::create, style = ControlStyle.Primary, size = ControlSize.Large)
+        state.phase == WorldListPhase.Loading -> EmptyState(trp("Loading worlds"), modifier.panel())
+        state.worlds.isEmpty() -> EmptyState(trp("No worlds yet"), modifier.panel(), trp("Create a world to start playing.")) {
+            TextButton(text = trp("Create world"), icon = LobbyIcons.PLUS, onClick = state.flows::create, style = ControlStyle.Primary, size = ControlSize.Large)
         }
         else -> {
             val visible = state.visible()
@@ -103,7 +105,7 @@ private fun WorldsBody(state: SingleplayerState, onHost: (String) -> Unit, modif
             when {
                 visible.isNotEmpty() || hero != null -> WorldGrid(state, hero, visible, onHost, modifier)
                 state.narrowed -> NoMatchState("worlds", state.filter.takeIf { it != WorldFilter.All }?.label?.lowercase(Locale.ROOT), state.query, modifier.panel())
-                else -> EmptyState("No worlds yet", modifier.panel(), "Create a world to start playing.")
+                else -> EmptyState(trp("No worlds yet"), modifier.panel(), trp("Create a world to start playing."))
             }
         }
     }

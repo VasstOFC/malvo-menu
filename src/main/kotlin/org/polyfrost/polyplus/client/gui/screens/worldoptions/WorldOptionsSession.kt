@@ -1,5 +1,7 @@
 package org.polyfrost.polyplus.client.gui.screens.worldoptions
 
+import org.polyfrost.polyplus.client.i18n.trp
+
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateMapOf
@@ -186,7 +188,7 @@ internal class WorldOptionsSession(private val start: WorldOptionsSnapshot, priv
         rule.bool -> null
         rule.min > Int.MIN_VALUE && rule.max < Int.MAX_VALUE -> "A whole number from ${rule.min} to ${rule.max}."
         rule.min > Int.MIN_VALUE -> "A whole number, ${rule.min} or higher."
-        else -> "A whole number."
+        else -> trp("A whole number.")
     }
 
     fun sections(): List<OptionsSection> = listOfNotNull(
@@ -199,9 +201,9 @@ internal class WorldOptionsSession(private val start: WorldOptionsSnapshot, priv
     private fun rulesRow(): OptionsItem {
         val hint = when {
             !start.owner -> "Game rules can only be edited here in your own world. On other servers, use the /gamerule command."
-            start.hardcore -> "Game rules can't be changed in hardcore worlds."
-            !commandsOn -> "Turn on Allow commands to edit game rules."
-            start.rules.isEmpty() -> "This world has no game rules to show."
+            start.hardcore -> trp("Game rules can't be changed in hardcore worlds.")
+            !commandsOn -> trp("Turn on Allow commands to edit game rules.")
+            start.rules.isEmpty() -> trp("This world has no game rules to show.")
             else -> "${start.rules.size} rules, grouped by topic."
         }
         return OptionsItem.Action("world.gameRules", "Game rules", "Edit", hint, rulesEnabled) { page = OptionsPage.Rules }
@@ -210,34 +212,34 @@ internal class WorldOptionsSession(private val start: WorldOptionsSnapshot, priv
     private fun general(): List<OptionsItem> {
         val modeLocked = start.hardcore || !(if (start.owner) commands else start.canChange)
         val modeHint = when {
-            start.hardcore -> "Game modes can't be changed in hardcore worlds."
-            modeLocked -> "Turn on Allow commands to change game modes."
+            start.hardcore -> trp("Game modes can't be changed in hardcore worlds.")
+            modeLocked -> trp("Turn on Allow commands to change game modes.")
             else -> null
         }
         val difficultyEnabled = start.canChange && !start.difficultyLocked
         val difficultyHint = when {
-            !start.canChange -> "Only operators can change the difficulty."
-            start.hardcore -> "Hardcore worlds are always on hard."
-            start.difficultyLocked -> "The difficulty is locked in this world."
+            !start.canChange -> trp("Only operators can change the difficulty.")
+            start.hardcore -> trp("Hardcore worlds are always on hard.")
+            start.difficultyLocked -> trp("The difficulty is locked in this world.")
             else -> null
         }
         val commandsEnabled = !start.demo && (!start.hardcore || start.commandsOwner)
         val commandsHint = when {
-            start.demo -> "Demo worlds don't allow commands."
-            !commandsEnabled -> "Commands can't be turned on in hardcore worlds."
-            else -> "Lets you and other players use commands in this world."
+            start.demo -> trp("Demo worlds don't allow commands.")
+            !commandsEnabled -> trp("Commands can't be turned on in hardcore worlds.")
+            else -> trp("Lets you and other players use commands in this world.")
         }
         return listOfNotNull(
             start.defaultMode?.let {
-                SettingRow("world.defaultMode", "Default game mode", modeHint ?: "The game mode new players start in.", choice(modeNames(), defaultMode) { defaultMode = it }, !modeLocked, wide = true)
+                SettingRow("world.defaultMode", trp("Default game mode"), modeHint ?: trp("The game mode new players start in."), choice(modeNames(), defaultMode) { defaultMode = it }, !modeLocked, wide = true)
             },
             start.personalMode?.let {
-                SettingRow("world.personalMode", "Your game mode", modeHint ?: "The game mode only you play in.", choice(modeNames(), personalMode) { personalMode = it }, !modeLocked, wide = true)
+                SettingRow("world.personalMode", trp("Your game mode"), modeHint ?: trp("The game mode only you play in."), choice(modeNames(), personalMode) { personalMode = it }, !modeLocked, wide = true)
             },
             start.allowCommands?.let {
-                SettingRow("world.commands", "Allow commands", commandsHint, SettingKind.Toggle(commands) { on -> updateCommands(on) }, commandsEnabled, wide = true)
+                SettingRow("world.commands", trp("Allow commands"), commandsHint, SettingKind.Toggle(commands) { on -> updateCommands(on) }, commandsEnabled, wide = true)
             },
-            SettingRow("world.difficulty", "Difficulty", difficultyHint, choice(difficultyNames(), difficulty) { difficulty = it }, difficultyEnabled, wide = true),
+            SettingRow("world.difficulty", trp("Difficulty"), difficultyHint, choice(difficultyNames(), difficulty) { difficulty = it }, difficultyEnabled, wide = true),
             SettingRow(
                 "world.lockDifficulty",
                 "Lock difficulty",
@@ -252,34 +254,34 @@ internal class WorldOptionsSession(private val start: WorldOptionsSnapshot, priv
     private fun multiplayerItems(state: MultiplayerState): List<OptionsItem> {
         val stopBlocked = state.published && !state.canStop
         val lanHint = when {
-            stopBlocked -> "This version of Minecraft can't stop hosting. Leave the world to close it."
-            else -> "Lets players on your network join this world."
+            stopBlocked -> trp("This version of Minecraft can't stop hosting. Leave the world to close it.")
+            else -> trp("Lets players on your network join this world.")
         }
         val portEnabled = portRelevant
         val portHint = when {
-            !state.portEditable -> "This version of Minecraft picks the port itself."
-            state.published && !state.canStop -> "The port can't change while the world is open in this version."
-            !lan -> "Turn on Open to LAN to choose a port."
+            !state.portEditable -> trp("This version of Minecraft picks the port itself.")
+            state.published && !state.canStop -> trp("The port can't change while the world is open in this version.")
+            !lan -> trp("Turn on Open to LAN to choose a port.")
             else -> portProblem ?: "A number from ${MultiplayerPlatform.PORT_MIN} to ${MultiplayerPlatform.PORT_MAX}. Leave it empty to pick a free port."
         }
         val guestHint = when {
-            state.guestCommands == null -> "This version of Minecraft can't read or change guest commands."
-            !lan -> "Turn on Open to LAN first."
-            !commandsOn -> "Turn on Allow commands first."
-            else -> "Lets other players use commands in this world."
+            state.guestCommands == null -> trp("This version of Minecraft can't read or change guest commands.")
+            !lan -> trp("Turn on Open to LAN first.")
+            !commandsOn -> trp("Turn on Allow commands first.")
+            else -> trp("Lets other players use commands in this world.")
         }
         val forceHint = when {
-            state.forceMode == null -> "This version of Minecraft can't force the game mode for guests."
-            start.hardcore -> "Hardcore worlds always force the game mode."
-            !lan -> "Turn on Open to LAN first."
-            effectiveGuest -> "Not available while guests can use commands."
-            else -> "Guests always play in the default game mode."
+            state.forceMode == null -> trp("This version of Minecraft can't force the game mode for guests.")
+            start.hardcore -> trp("Hardcore worlds always force the game mode.")
+            !lan -> trp("Turn on Open to LAN first.")
+            effectiveGuest -> trp("Not available while guests can use commands.")
+            else -> trp("Guests always play in the default game mode.")
         }
         val hostHint = if (state.published) "This world is already open to other players." else "Invite friends or open the world to your network."
         val rows = listOf(
-            SettingRow("world.lan", "Open to LAN", lanHint, SettingKind.Toggle(lan) { lan = it }, !stopBlocked, wide = true),
-            SettingRow("world.guestCommands", "Guest command access", guestHint, SettingKind.Toggle(effectiveGuest) { guest = it }, guestEnabled, wide = true),
-            SettingRow("world.forceMode", "Force game mode", forceHint, SettingKind.Toggle(shownForce) { force = it }, forceEnabled, wide = true),
+            SettingRow("world.lan", trp("Open to LAN"), lanHint, SettingKind.Toggle(lan) { lan = it }, !stopBlocked, wide = true),
+            SettingRow("world.guestCommands", trp("Guest command access"), guestHint, SettingKind.Toggle(effectiveGuest) { guest = it }, guestEnabled, wide = true),
+            SettingRow("world.forceMode", trp("Force game mode"), forceHint, SettingKind.Toggle(shownForce) { force = it }, forceEnabled, wide = true),
         ).map { OptionsItem.Setting(it) }
         return listOf(
             OptionsItem.Action("world.host", "Host world", "Host", hostHint, !state.published, onHost),
@@ -309,7 +311,7 @@ internal class WorldOptionsSession(private val start: WorldOptionsSnapshot, priv
                 when {
                     port == null || port < MultiplayerPlatform.PORT_MIN || port > MultiplayerPlatform.PORT_MAX ->
                         "Use a port from ${MultiplayerPlatform.PORT_MIN} to ${MultiplayerPlatform.PORT_MAX}."
-                    port != state.port && !MultiplayerPlatform.portAvailable(port) -> "That port is already in use."
+                    port != state.port && !MultiplayerPlatform.portAvailable(port) -> trp("That port is already in use.")
                     else -> null
                 }
             }

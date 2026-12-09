@@ -2,6 +2,8 @@
 
 package org.polyfrost.polyplus.client.gui.screens.settings
 
+import org.polyfrost.polyplus.client.i18n.trp
+
 //? if > 1.8.9 {
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -162,12 +164,12 @@ private fun SodiumHeader(ref: SodiumPageRef, title: String, dirty: Boolean, chan
     SettingsPageHeader(title, subtitle, owner = ref.owner) {
         if (SodiumBridge.restartPending) Badge(SettingsPlatform.restartNotice(), tone = BadgeTone.Warning)
         if (dirty) {
-            TextButton("Undo", {
+            TextButton(trp("Undo"), {
                 SodiumBridge.guard(Unit) { it.undo() }
                 changed()
             }, style = ControlStyle.Ghost, size = ControlSize.Regular)
         }
-        TextButton("Apply", {
+        TextButton(trp("Apply"), {
             SodiumBridge.guard(Unit) { it.apply() }
             changed()
         }, style = ControlStyle.Primary, size = ControlSize.Regular, enabled = dirty)

@@ -2,6 +2,8 @@
 
 package org.polyfrost.polyplus.client.gui.lobbyshell
 
+import org.polyfrost.polyplus.client.i18n.trp
+
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -143,8 +145,8 @@ internal object StartupAccessibility {
         Control.Accessibility -> Platform.i18n().getUnformattedText(I18n.get("options.accessibility"))
         Control.Language -> Platform.i18n().getUnformattedText(I18n.get("options.language"))
         Control.ReducedMotion -> "Reduced motion: " + Platform.i18n().getUnformattedText(I18n.get(if (reducedMotion) "options.on" else "options.off"))
-        Control.Standard -> "Use Minecraft's standard startup"
-        Control.Skip -> "Skip"
+        Control.Standard -> trp("Use Minecraft's standard startup")
+        Control.Skip -> trp("Skip")
         Control.Continue -> continueText()
     }
 

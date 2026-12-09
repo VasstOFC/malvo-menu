@@ -1,5 +1,7 @@
 package org.polyfrost.polyplus.client.status
 
+import org.polyfrost.polyplus.client.i18n.trp
+
 import org.polyfrost.polyplus.libs.ktor.client.request.get
 import org.polyfrost.polyplus.libs.ktor.client.statement.bodyAsText
 import org.polyfrost.polyplus.libs.ktor.http.isSuccess
@@ -62,9 +64,9 @@ data class ServiceStatus(
         val names = affected.joinToString(", ")
         return when {
             maintenance && names.isNotEmpty() -> "OneClient maintenance on $names"
-            maintenance -> "OneClient services are under maintenance"
+            maintenance -> trp("OneClient services are under maintenance")
             names.isNotEmpty() -> "OneClient services with problems: $names"
-            else -> "Some OneClient services have problems"
+            else -> trp("Some OneClient services have problems")
         }
     }
 }

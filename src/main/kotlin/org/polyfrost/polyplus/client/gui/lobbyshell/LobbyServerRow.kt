@@ -2,6 +2,8 @@
 
 package org.polyfrost.polyplus.client.gui.lobbyshell
 
+import org.polyfrost.polyplus.client.i18n.trp
+
 import org.polyfrost.polyplus.client.gui.SocialDangerText
 import org.polyfrost.design.ui.components.ControlSize
 import org.polyfrost.design.ui.theme.PolyTheme
@@ -168,14 +170,14 @@ internal fun ServerRow(lobby: LobbyShell, entry: ServerEntry, canReorder: Boolea
             Text(serverPlayers(data), color = if (failed) SocialDangerText else PolyTheme.current.mutedText, style = PolyTheme.current.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
         }
         Text(serverPing(data), Modifier.width(PingWidth), color = PolyTheme.current.mutedText, style = PolyTheme.current.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
-        TextButton(text = "Join", onClick = { lobby.join(data) }, size = ControlSize.Large, style = ControlStyle.Primary)
+        TextButton(text = trp("Join"), onClick = { lobby.join(data) }, size = ControlSize.Large, style = ControlStyle.Primary)
         ServerMoreMenu(lobby, entry, canReorder, onDelete)
     }
 }
 
 @Composable
 internal fun ServerMoreMenu(lobby: LobbyShell, entry: ServerEntry, canReorder: Boolean, onDelete: (ServerEntry) -> Unit, vertical: Boolean = true) {
-    NavPopupButton(LobbyIcons.MORE, "More", gap = MORE_MENU_GAP) { close ->
+    NavPopupButton(LobbyIcons.MORE, trp("More"), gap = MORE_MENU_GAP) { close ->
         LobbyUserTheme { MenuList(serverMenuItems(lobby, entry, canReorder, vertical = vertical, onDelete = onDelete, folders = true), close) }
     }
 }
@@ -225,7 +227,7 @@ internal fun FolderHeader(servers: LobbyServers, slot: FolderSlot, modifier: Mod
             Text(slot.folder, Modifier.weight(1f, fill = false), style = PolyTheme.current.typography.body.copy(fontWeight = FontWeight.Medium), maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
             Text(slot.count.toString(), color = PolyTheme.current.mutedText, style = PolyTheme.current.typography.small, maxLines = 1, softWrap = false)
         }
-        NavPopupButton(LobbyIcons.MORE, "Folder options", gap = MORE_MENU_GAP) { close ->
+        NavPopupButton(LobbyIcons.MORE, trp("Folder options"), gap = MORE_MENU_GAP) { close ->
             LobbyUserTheme { MenuList(folderMenuItems(servers, slot), close) }
         }
     }
@@ -281,7 +283,7 @@ internal fun RealmsHeader(lobby: LobbyShell, count: Int, modifier: Modifier = Mo
             LobbyIcon(CHEVRON, PolyTheme.current.mutedText, 16.dp, Modifier.rotate(if (collapsed) 0f else 90f))
             ThemedIcon(REALM_ICON, SocialTextPrimary, 18.dp)
             Row(Modifier.weight(1f), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                Text("Realms", style = PolyTheme.current.typography.body.copy(fontWeight = FontWeight.Medium), maxLines = 1, softWrap = false)
+                Text(trp("Realms"), style = PolyTheme.current.typography.body.copy(fontWeight = FontWeight.Medium), maxLines = 1, softWrap = false)
                 Text(count.toString(), color = PolyTheme.current.mutedText, style = PolyTheme.current.typography.small, maxLines = 1, softWrap = false)
                 if (invites > 0) {
                     val label = if (invites == 1) "1 invite" else "$invites invites"
@@ -290,10 +292,10 @@ internal fun RealmsHeader(lobby: LobbyShell, count: Int, modifier: Modifier = Mo
                 when {
                     !inlineStatus -> Unit
                     problem != null -> Text(problem, Modifier.weight(1f, fill = false), color = SocialDangerText, style = PolyTheme.current.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
-                    LobbyRealms.loading -> Text("Refreshing...", Modifier.weight(1f, fill = false), color = PolyTheme.current.mutedText, style = PolyTheme.current.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+                    LobbyRealms.loading -> Text(trp("Refreshing..."), Modifier.weight(1f, fill = false), color = PolyTheme.current.mutedText, style = PolyTheme.current.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
                 }
             }
-            NavPopupButton(LobbyIcons.MORE, "Realms options", gap = MORE_MENU_GAP) { close ->
+            NavPopupButton(LobbyIcons.MORE, trp("Realms options"), gap = MORE_MENU_GAP) { close ->
                 LobbyUserTheme { MenuList(realmsGroupMenuItems(lobby), close) }
             }
         }
@@ -344,14 +346,14 @@ internal fun RealmRow(lobby: LobbyShell, realm: RealmEntry, modifier: Modifier =
             )
         }
         Text(realm.detail, Modifier.width(PlayersWidth + PingWidth), color = PolyTheme.current.mutedText, style = PolyTheme.current.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
-        TextButton(text = if (realm.joinable) "Join" else "Open", onClick = { lobby.playRealm(realm) }, size = ControlSize.Large, style = ControlStyle.Primary)
+        TextButton(text = if (realm.joinable) trp("Join") else trp("Open"), onClick = { lobby.playRealm(realm) }, size = ControlSize.Large, style = ControlStyle.Primary)
         RealmMoreMenu(lobby, realm)
     }
 }
 
 @Composable
 internal fun RealmMoreMenu(lobby: LobbyShell, realm: RealmEntry) {
-    NavPopupButton(LobbyIcons.MORE, "More", gap = MORE_MENU_GAP) { close ->
+    NavPopupButton(LobbyIcons.MORE, trp("More"), gap = MORE_MENU_GAP) { close ->
         LobbyUserTheme { MenuList(realmMenuItems(lobby, realm), close) }
     }
 }
@@ -398,8 +400,8 @@ private fun PlayerSampleBody(title: String?, sample: PlayerSample?) {
         if (sample == null) return@Column
         if (title != null) Text("%,d online".format(sample.online), color = theme.mutedText, style = style, maxLines = 1, softWrap = false)
         when {
-            sample.names.isEmpty() && sample.online == 0 -> Text("No one online", color = theme.mutedText, style = style, maxLines = 1, softWrap = false)
-            sample.names.isEmpty() -> Text("No player list shared", color = theme.mutedText, style = style, maxLines = 1, softWrap = false)
+            sample.names.isEmpty() && sample.online == 0 -> Text(trp("No one online"), color = theme.mutedText, style = style, maxLines = 1, softWrap = false)
+            sample.names.isEmpty() -> Text(trp("No player list shared"), color = theme.mutedText, style = style, maxLines = 1, softWrap = false)
             else -> {
                 sample.names.forEach { Text(it, color = theme.textColor, style = style, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false) }
                 if (sample.more > 0) Text("and %,d more".format(sample.more), color = theme.mutedText, style = style, maxLines = 1, softWrap = false)
@@ -414,10 +416,10 @@ private fun answered(data: ServerData): Boolean =
     data.state() == ServerData.State.SUCCESSFUL || data.state() == ServerData.State.INCOMPATIBLE
 
 private fun serverPlayers(data: ServerData): String = when {
-    data.isLan -> "Local network"
-    LobbyServers.failed(data) -> "Offline"
+    data.isLan -> trp("Local network")
+    LobbyServers.failed(data) -> trp("Offline")
     answered(data) -> data.players?.let { "%,d online".format(it.online()) }.orEmpty()
-    else -> "Checking..."
+    else -> trp("Checking...")
 }
 
 private fun serverPing(data: ServerData): String = when {

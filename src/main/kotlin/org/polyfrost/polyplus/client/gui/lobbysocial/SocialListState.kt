@@ -1,5 +1,7 @@
 package org.polyfrost.polyplus.client.gui.lobbysocial
 
+import org.polyfrost.polyplus.client.i18n.trp
+
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -84,11 +86,11 @@ internal class SocialListState(private val hideParty: Boolean = false) {
     fun emptyTitle(snapshot: SocialSnapshot): String {
         val filter = filter(snapshot)
         return when {
-            narrowed -> "No conversations match your filters"
-            filter == ThreadFilter.All -> "No conversations yet"
-            filter == ThreadFilter.Direct -> "No direct messages yet"
-            filter == ThreadFilter.Groups -> "No group chats yet"
-            else -> "No Special Chat messages yet"
+            narrowed -> trp("No conversations match your filters")
+            filter == ThreadFilter.All -> trp("No conversations yet")
+            filter == ThreadFilter.Direct -> trp("No direct messages yet")
+            filter == ThreadFilter.Groups -> trp("No group chats yet")
+            else -> trp("No Special Chat messages yet")
         }
     }
 }

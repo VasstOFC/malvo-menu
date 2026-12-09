@@ -2,6 +2,8 @@
 
 package org.polyfrost.polyplus.client.gui.lobbysocial
 
+import org.polyfrost.polyplus.client.i18n.trp
+
 import androidx.compose.ui.text.style.TextOverflow
 import org.polyfrost.design.ui.ExperimentalDesignUiApi
 import androidx.compose.foundation.layout.Arrangement
@@ -71,7 +73,7 @@ internal fun cooldownReason(conversationId: Int): String? {
 internal fun ChatLines(lines: List<ChatLine>, modifier: Modifier) {
     Box(modifier.clipToBounds(), contentAlignment = Alignment.BottomStart) {
         if (lines.isEmpty()) {
-            Text("No messages yet", color = PolyTheme.current.mutedText, style = PolyTheme.current.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+            Text(trp("No messages yet"), color = PolyTheme.current.mutedText, style = PolyTheme.current.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
             return@Box
         }
         Column(

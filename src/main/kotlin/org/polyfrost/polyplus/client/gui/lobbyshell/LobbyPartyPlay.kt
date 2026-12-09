@@ -2,6 +2,8 @@
 
 package org.polyfrost.polyplus.client.gui.lobbyshell
 
+import org.polyfrost.polyplus.client.i18n.trp
+
 import org.polyfrost.design.ui.components.ControlSize
 import org.polyfrost.design.ui.theme.PolyTheme
 import org.polyfrost.oneconfig.api.ui.v1.components.PlayerHead
@@ -200,19 +202,19 @@ private fun bannerTitle(current: PlayTogether.Active, seconds: Long, where: Stri
 
 private fun bannerDetail(current: PlayTogether.Active): String? = when {
     current.stage == PlayTogether.Stage.DONE -> null
-    current.leading -> "Your party joins when the countdown ends"
-    current.stage == PlayTogether.Stage.CHECKING -> "Checking the server..."
-    current.check != null -> "Checking the server..."
+    current.leading -> trp("Your party joins when the countdown ends")
+    current.stage == PlayTogether.Stage.CHECKING -> trp("Checking the server...")
+    current.check != null -> trp("Checking the server...")
     else -> null
 }
 
 @Composable
 private fun BannerActions(current: PlayTogether.Active) {
     when {
-        current.stage == PlayTogether.Stage.DONE -> TextButton(text = "Close", onClick = PlayTogether::dismiss, size = ControlSize.Large)
-        current.leading -> TextButton(text = "Cancel", onClick = PlayTogether::cancel, size = ControlSize.Large)
+        current.stage == PlayTogether.Stage.DONE -> TextButton(text = trp("Close"), onClick = PlayTogether::dismiss, size = ControlSize.Large)
+        current.leading -> TextButton(text = trp("Cancel"), onClick = PlayTogether::cancel, size = ControlSize.Large)
         current.stage == PlayTogether.Stage.CONNECTING -> Unit
-        else -> TextButton(text = "Not now", onClick = PlayTogether::cancel, size = ControlSize.Large)
+        else -> TextButton(text = trp("Not now"), onClick = PlayTogether::cancel, size = ControlSize.Large)
     }
 }
 
@@ -241,14 +243,14 @@ private fun LeaderStatus(play: PlayTogether.Active) {
 }
 
 private fun statusText(response: PlayResponse?, reason: PlayReason?): String = when (response) {
-    null -> "Waiting"
-    PlayResponse.Joining -> "Joining"
-    PlayResponse.Cancelled -> "Not now"
-    PlayResponse.Busy -> "In a game"
+    null -> trp("Waiting")
+    PlayResponse.Joining -> trp("Joining")
+    PlayResponse.Cancelled -> trp("Not now")
+    PlayResponse.Busy -> trp("In a game")
     PlayResponse.Incompatible -> "Can't join: ${PlayTogether.reasonText(reason)}"
-    PlayResponse.Joined -> "Joined"
-    PlayResponse.Failed -> "Failed"
-    PlayResponse.Unknown -> "Waiting"
+    PlayResponse.Joined -> trp("Joined")
+    PlayResponse.Failed -> trp("Failed")
+    PlayResponse.Unknown -> trp("Waiting")
 }
 
 @Composable

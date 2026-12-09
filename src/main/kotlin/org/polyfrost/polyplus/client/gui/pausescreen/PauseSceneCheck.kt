@@ -2,6 +2,8 @@
 
 package org.polyfrost.polyplus.client.gui.pausescreen
 
+import org.polyfrost.polyplus.client.i18n.trp
+
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -150,7 +152,7 @@ internal fun SceneWidget() {
             ) {
                 ScoreRing(if (working(scene.spot)) null else total, tone, BLOCK_RING, BLOCK_RING_TEXT, progress(scene.spot))
                 Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                    Text("Scene check", style = PolyTheme.current.typography.label.copy(fontWeight = FontWeight.Medium), maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+                    Text(trp("Scene check"), style = PolyTheme.current.typography.label.copy(fontWeight = FontWeight.Medium), maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
                     Text(
                         verdict.text,
                         color = if (verdict.tone == Tone.NEUTRAL) PolyTheme.current.mutedText else tone,
@@ -219,19 +221,19 @@ private fun verdict(spot: LobbySpotState, shown: LobbySpotState.Done?): Verdict 
     if (spot is LobbySpotState.Blocked) return Verdict(spot.reason, Tone.FAIL)
     if (shown == null) {
         return when (spot) {
-            is LobbySpotState.Waiting -> Verdict("Waiting for the current capture to finish", Tone.NEUTRAL)
-            is LobbySpotState.Surveying -> Verdict("Looking around this spot", Tone.NEUTRAL)
-            is LobbySpotState.Saving -> Verdict("Saving this scene", Tone.NEUTRAL)
-            else -> Verdict("See how this spot scores as a lobby backdrop", Tone.NEUTRAL)
+            is LobbySpotState.Waiting -> Verdict(trp("Waiting for the current capture to finish"), Tone.NEUTRAL)
+            is LobbySpotState.Surveying -> Verdict(trp("Looking around this spot"), Tone.NEUTRAL)
+            is LobbySpotState.Saving -> Verdict(trp("Saving this scene"), Tone.NEUTRAL)
+            else -> Verdict(trp("See how this spot scores as a lobby backdrop"), Tone.NEUTRAL)
         }
     }
     val report = shown.report
     val total = report.breakdown?.total ?: 0
     return when {
-        shown.saved -> Verdict(if (extraScene(report)) "Saved as an extra scene" else "Saved to your lobby scenes", Tone.PASS)
+        shown.saved -> Verdict(if (extraScene(report)) trp("Saved as an extra scene") else trp("Saved to your lobby scenes"), Tone.PASS)
         report.passed && shown.action == LobbySpotAction.CAPTURE -> Verdict(shown.message, Tone.FAIL)
-        report.passed && total >= GREAT_SCORE -> Verdict("Great spot", Tone.PASS)
-        report.passed -> Verdict("Good spot", Tone.PASS)
+        report.passed && total >= GREAT_SCORE -> Verdict(trp("Great spot"), Tone.PASS)
+        report.passed -> Verdict(trp("Good spot"), Tone.PASS)
         else -> Verdict("Not good enough yet: ${mainReason(shown)}", Tone.FAIL)
     }
 }
@@ -244,7 +246,7 @@ private fun Header(shown: LobbySpotState.Done?, verdict: Verdict) {
         ScoreRing(total, tone)
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                Text("Scene check", Modifier.weight(1f, fill = false), style = PolyTheme.current.typography.label, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+                Text(trp("Scene check"), Modifier.weight(1f, fill = false), style = PolyTheme.current.typography.label, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
                 shown?.let { ProfileTag(it.report.profile.label) }
             }
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.dp)) {
@@ -316,7 +318,7 @@ private fun Categories(breakdown: LobbySceneScore.Breakdown) {
     }
     if (weak.isNotEmpty()) {
         Column(verticalArrangement = Arrangement.spacedBy(5.dp)) {
-            Text("Ways to score higher", color = PolyTheme.current.mutedText, style = PolyTheme.current.typography.caption.copy(fontWeight = FontWeight.Medium), maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+            Text(trp("Ways to score higher"), color = PolyTheme.current.mutedText, style = PolyTheme.current.typography.caption.copy(fontWeight = FontWeight.Medium), maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
             weak.map { Tip(tipFor(it), gain(it, breakdown)) }.forEach { TipRow(it) }
         }
     }
@@ -354,7 +356,7 @@ private fun Requirements(done: LobbySpotState.Done) {
             failing.isNotEmpty() -> failing.forEach { FailRow(it) }
             !unchecked -> Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 PauseGlyph(asset("check-circle"), SocialSuccessText, 13.dp)
-                Text("All requirements met", style = PolyTheme.current.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+                Text(trp("All requirements met"), style = PolyTheme.current.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
             }
         }
         notes.forEach { Footnote(it) }

@@ -2,6 +2,8 @@
 
 package org.polyfrost.polyplus.client.gui.screens.world
 
+import org.polyfrost.polyplus.client.i18n.trp
+
 import org.polyfrost.design.ui.ExperimentalDesignUiApi
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -56,7 +58,7 @@ fun FlatWorldContent(draft: FlatWorldDraft) {
         PanelPageColumn(Modifier.weight(1f)) {
             LayersBlock(draft)
             SectionSpace()
-            WorldBlock("Presets", "Picking one replaces your layers and biome.") {
+            WorldBlock(trp("Presets"), trp("Picking one replaces your layers and biome.")) {
                 ChoiceGrid(draft.presets, PRESET_COLUMNS) { preset ->
                     ChoiceCard(
                         preset.name,
@@ -72,10 +74,10 @@ fun FlatWorldContent(draft: FlatWorldDraft) {
             CodeBlock(draft)
         }
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            TextButton("Cancel", draft::cancel, style = ControlStyle.Ghost, size = ControlSize.Large)
-            TextButton("Use vanilla screen", draft::useVanilla, style = ControlStyle.Ghost, size = ControlSize.Large)
+            TextButton(trp("Cancel"), draft::cancel, style = ControlStyle.Ghost, size = ControlSize.Large)
+            TextButton(trp("Use vanilla screen"), draft::useVanilla, style = ControlStyle.Ghost, size = ControlSize.Large)
             Spacer(Modifier.weight(1f))
-            TextButton("Done", draft::done, style = ControlStyle.Primary, size = ControlSize.Large)
+            TextButton(trp("Done"), draft::done, style = ControlStyle.Primary, size = ControlSize.Large)
         }
     }
 }
@@ -83,17 +85,17 @@ fun FlatWorldContent(draft: FlatWorldDraft) {
 @Composable
 private fun LayersBlock(draft: FlatWorldDraft) {
     val layers = draft.layers
-    WorldBlock("Layers", "Listed from top to bottom. Biome: ${draft.biome}.") {
+    WorldBlock(trp("Layers"), "Listed from top to bottom. Biome: ${draft.biome}.") {
         if (layers.isEmpty()) {
-            PanelHint("No layers left. Pick a preset to start again.")
+            PanelHint(trp("No layers left. Pick a preset to start again."))
         } else {
             Column(Modifier.fillMaxWidth().card(WorldKit.CardRadius).padding(4.dp)) {
                 layers.forEachIndexed { index, layer ->
                     if (index > 0) Divider(Modifier.fillMaxWidth().padding(horizontal = 12.dp))
                     val place = when {
                         layers.size == 1 -> null
-                        index == 0 -> "Top layer"
-                        index == layers.size - 1 -> "Bottom layer"
+                        index == 0 -> trp("Top layer")
+                        index == layers.size - 1 -> trp("Bottom layer")
                         else -> null
                     }
                     LayerRow(layer, place) { draft.removeLayer(index) }
@@ -134,7 +136,7 @@ private fun CodeBlock(draft: FlatWorldDraft) {
     val code = text.trim()
     val usable = code.length > 1 && code != draft.code
     val apply = { if (usable) draft.usePreset(code) }
-    WorldBlock("Preset code", "Copy this to share your layers, or paste a code to use it.") {
+    WorldBlock(trp("Preset code"), trp("Copy this to share your layers, or paste a code to use it.")) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             TextField(
                 value = text,
@@ -143,7 +145,7 @@ private fun CodeBlock(draft: FlatWorldDraft) {
                 maxLength = MAX_CODE,
                 onSubmit = apply,
             )
-            TextButton("Use code", apply, enabled = usable)
+            TextButton(trp("Use code"), apply, enabled = usable)
         }
     }
 }

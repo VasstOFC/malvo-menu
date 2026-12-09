@@ -2,6 +2,8 @@
 
 package org.polyfrost.polyplus.client.gui
 
+import org.polyfrost.polyplus.client.i18n.trp
+
 import org.polyfrost.design.ui.a11y.Motion
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
@@ -466,19 +468,19 @@ private fun CenterColumn(modifier: Modifier, actions: MenuActions) {
         MainLogo()
         Spacer(Modifier.height(16.dp))
         Box(contentAlignment = Alignment.Center) {
-            Text("ONECLIENT", modifier = Modifier.offset(y = 3.dp), color = PolyTheme.current.onMediaShadow.copy(alpha = WORDMARK_SHADOW_ALPHA), style = PolyTheme.current.typography.body.copy(fontSize = 42.sp, fontWeight = FontWeight.Bold, letterSpacing = 2.5.sp, fontFamily = Outfit), textAlign = TextAlign.Center)
-            Text("ONECLIENT", color = PolyTheme.current.onMedia, style = PolyTheme.current.typography.body.copy(fontSize = 42.sp, fontWeight = FontWeight.Bold, letterSpacing = 2.5.sp, fontFamily = Outfit), textAlign = TextAlign.Center)
+            Text(trp("ONECLIENT"), modifier = Modifier.offset(y = 3.dp), color = PolyTheme.current.onMediaShadow.copy(alpha = WORDMARK_SHADOW_ALPHA), style = PolyTheme.current.typography.body.copy(fontSize = 42.sp, fontWeight = FontWeight.Bold, letterSpacing = 2.5.sp, fontFamily = Outfit), textAlign = TextAlign.Center)
+            Text(trp("ONECLIENT"), color = PolyTheme.current.onMedia, style = PolyTheme.current.typography.body.copy(fontSize = 42.sp, fontWeight = FontWeight.Bold, letterSpacing = 2.5.sp, fontFamily = Outfit), textAlign = TextAlign.Center)
         }
         Spacer(Modifier.height(48.dp))
         Column(modifier = Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(14.dp)) {
-            PillButton("Singleplayer", ASSETS + "user-01.svg", Modifier.fillMaxWidth(), actions.singleplayer)
-            PillButton("Multiplayer", ASSETS + "users-01.svg", Modifier.fillMaxWidth(), actions.multiplayer)
+            PillButton(trp("Singleplayer"), ASSETS + "user-01.svg", Modifier.fillMaxWidth(), actions.singleplayer)
+            PillButton(trp("Multiplayer"), ASSETS + "users-01.svg", Modifier.fillMaxWidth(), actions.multiplayer)
             actions.realms?.let { realms ->
-                PillButton("Realms", ASSETS + "globe-01.svg", Modifier.fillMaxWidth(), realms)
+                PillButton(trp("Realms"), ASSETS + "globe-01.svg", Modifier.fillMaxWidth(), realms)
             }
             Row(horizontalArrangement = Arrangement.spacedBy(15.dp)) {
-                PillButton("Settings", ASSETS + "settings-02.svg", Modifier.weight(1f), actions.settings)
-                PillButton("Mods", "settings", Modifier.weight(1f), actions.mods)
+                PillButton(trp("Settings"), ASSETS + "settings-02.svg", Modifier.weight(1f), actions.settings)
+                PillButton(trp("Mods"), "settings", Modifier.weight(1f), actions.mods)
             }
         }
     }
@@ -655,7 +657,7 @@ private fun FeaturedServerCard(modifier: Modifier, pingTick: Int, actions: MenuA
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-            Text("SPONSORED", color = SocialTextSecondary, style = PolyTheme.current.typography.caption.copy(fontWeight = FontWeight.Medium, letterSpacing = 0.8.sp), maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+            Text(trp("SPONSORED"), color = SocialTextSecondary, style = PolyTheme.current.typography.caption.copy(fontWeight = FontWeight.Medium, letterSpacing = 0.8.sp), maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
             Spacer(Modifier.weight(1f))
             if (MainMenuFeaturedServer.isDismissible(server)) {
                 DismissButton { MainMenuFeaturedServer.dismiss(server) }

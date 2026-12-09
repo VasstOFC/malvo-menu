@@ -2,6 +2,8 @@
 
 package org.polyfrost.polyplus.client.gui.gamesocial
 
+import org.polyfrost.polyplus.client.i18n.trp
+
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -77,7 +79,7 @@ internal fun OverviewPane(host: SocialHost, state: SocialPageState, snapshot: So
 
 @Composable
 private fun QuietOverview(state: SocialPageState, snapshot: SocialSnapshot, modifier: Modifier) {
-    EmptyState(if (snapshot.friends.isEmpty()) "Add a friend to see them here" else "None of your friends are online", modifier) {
+    EmptyState(if (snapshot.friends.isEmpty()) trp("Add a friend to see them here") else trp("None of your friends are online"), modifier) {
         AddFriendButton(state)
     }
 }
@@ -145,14 +147,14 @@ private fun FriendCell(state: SocialPageState, person: SocialPerson, modifier: M
             Text(person.name, color = SelectionDefaults.itemContentColor(false), style = PolyTheme.current.typography.body.copy(fontWeight = FontWeight.Medium), maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
             Text(person.status, color = SelectionDefaults.itemSecondaryColor(false, rest = PolyTheme.current.mutedText), style = PolyTheme.current.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
         }
-        IconButton(icon = SOCIAL_ASSETS + "message-chat-circle.svg", contentDescription = "Message", onClick = { state.source.message(person) }, modifier = Modifier.size(34.dp), tint = PolyTheme.current.textColor, tooltipPlacement = TooltipPlacement.BelowStart)
+        IconButton(icon = SOCIAL_ASSETS + "message-chat-circle.svg", contentDescription = trp("Message"), onClick = { state.source.message(person) }, modifier = Modifier.size(34.dp), tint = PolyTheme.current.textColor, tooltipPlacement = TooltipPlacement.BelowStart)
     }
 }
 
 @Composable
 private fun HostingSection(name: String) {
     Column(verticalArrangement = Arrangement.spacedBy(SectionGap)) {
-        SectionHeader("Hosting")
+        SectionHeader(trp("Hosting"))
         Row(
             Modifier.fillMaxWidth().padding(horizontal = 8.dp),
             verticalAlignment = Alignment.CenterVertically,
@@ -160,7 +162,7 @@ private fun HostingSection(name: String) {
         ) {
             ThemedIcon(SOCIAL_ASSETS + "globe-01.svg", SocialTextPrimary, 18.dp)
             Text(name, modifier = Modifier.weight(1f), style = PolyTheme.current.typography.body.copy(fontWeight = FontWeight.Medium), maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
-            TextButton(text = "Stop hosting", onClick = SocialHosting::stop, modifier = Modifier, size = ControlSize.Large)
+            TextButton(text = trp("Stop hosting"), onClick = SocialHosting::stop, modifier = Modifier, size = ControlSize.Large)
         }
     }
 }

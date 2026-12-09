@@ -2,6 +2,8 @@
 
 package org.polyfrost.polyplus.client.gui.lobbyshell
 
+import org.polyfrost.polyplus.client.i18n.trp
+
 import org.polyfrost.design.ui.ExperimentalDesignUiApi
 import org.polyfrost.polyplus.client.gui.SocialDangerColor
 import androidx.compose.foundation.layout.height
@@ -76,7 +78,7 @@ internal fun PanelTitle(text: String, modifier: Modifier = Modifier) {
 
 @Composable
 internal fun BackButton(onBack: () -> Unit) {
-    IconButton(icon = LobbyIcons.BACK, contentDescription = "Back", onClick = onBack, size = ControlSize.Regular, tooltipPlacement = TooltipPlacement.BelowStart)
+    IconButton(icon = LobbyIcons.BACK, contentDescription = trp("Back"), onClick = onBack, size = ControlSize.Regular, tooltipPlacement = TooltipPlacement.BelowStart)
 }
 
 @Composable

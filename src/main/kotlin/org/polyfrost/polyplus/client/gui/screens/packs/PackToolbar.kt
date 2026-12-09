@@ -2,6 +2,8 @@
 
 package org.polyfrost.polyplus.client.gui.screens.packs
 
+import org.polyfrost.polyplus.client.i18n.trp
+
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -47,9 +49,9 @@ internal fun PackToolbar(session: PackSession, query: String, onQuery: (String) 
             SearchField(query, onQuery, Modifier.weight(1f), placeholder = "Search packs, * matches anything", size = ControlSize.Regular)
             Spacer(Modifier.widthIn(min = 2.dp))
             Select(session.sort, PackSort.entries, { session.sort = it }, Modifier.widthIn(min = 150.dp, max = 170.dp), label = { it.label }, size = ControlSize.Regular)
-            IconButton("folder", "Open pack folder", session::openFolder)
+            IconButton("folder", trp("Open pack folder"), session::openFolder)
             online.firstOrNull()?.let { action ->
-                TextButton("Get packs", action.icon, { session.runOnline(action) }, contentDescription = action.label)
+                TextButton(trp("Get packs"), action.icon, { session.runOnline(action) }, contentDescription = action.label)
             }
             PackOverflow(session, online.drop(1))
         }
@@ -60,7 +62,7 @@ internal fun PackToolbar(session: PackSession, query: String, onQuery: (String) 
                 Chip(label, session.filter == filter, { session.filter = filter }, size = ControlSize.Compact)
             }
             Spacer(Modifier.weight(1f))
-            if (session.busy) Text("Working...", color = theme.mutedText, style = theme.typography.small, maxLines = 1, softWrap = false)
+            if (session.busy) Text(trp("Working..."), color = theme.mutedText, style = theme.typography.small, maxLines = 1, softWrap = false)
         }
     }
 }
@@ -69,20 +71,20 @@ internal fun PackToolbar(session: PackSession, query: String, onQuery: (String) 
 private fun PackOverflow(session: PackSession, extra: List<PackOnlineAction>) {
     var open by remember { mutableStateOf(false) }
     val entries = if (!open) emptyList() else buildList<MenuEntry> {
-        add(MenuAction("Refresh packs", session::refresh, icon = "refresh"))
-        if (session.resources) add(MenuAction("Profiles", {}, icon = "profiles", children = profileEntries(session)))
+        add(MenuAction(trp("Refresh packs"), session::refresh, icon = "refresh"))
+        if (session.resources) add(MenuAction(trp("Profiles"), {}, icon = "profiles", children = profileEntries(session)))
         extra.forEach { action -> add(MenuAction(action.label, { session.runOnline(action) }, icon = action.icon)) }
-        if (session.canOpenPackedPacks()) add(MenuAction("Pack options in Packed Packs", session::openPackedPacks, icon = "settings"))
+        if (session.canOpenPackedPacks()) add(MenuAction(trp("Pack options in Packed Packs"), session::openPackedPacks, icon = "settings"))
         if (session.foldersEnabled) {
             add(MenuSeparator)
-            add(MenuAction("New folder", { session.dialog = PackDialog.NewFolder(session.folder, emptyList()) }, icon = "plus", enabled = PackFolders.canAddFolder(session.folder), disabledReason = PackFolders.TOO_DEEP))
-            add(MenuAction("Show every pack in one list", { session.flat = !session.flat }, checked = session.flat))
+            add(MenuAction(trp("New folder"), { session.dialog = PackDialog.NewFolder(session.folder, emptyList()) }, icon = "plus", enabled = PackFolders.canAddFolder(session.folder), disabledReason = PackFolders.TOO_DEEP))
+            add(MenuAction(trp("Show every pack in one list"), { session.flat = !session.flat }, checked = session.flat))
         }
         add(MenuSeparator)
-        add(MenuAction("Clear selection", session::clearPicks, enabled = session.picked.isNotEmpty()))
+        add(MenuAction(trp("Clear selection"), session::clearPicks, enabled = session.picked.isNotEmpty()))
     }
     Box {
-        IconButton("dots-vertical", "More actions", { open = !open }, active = open, tooltip = if (open) null else "More actions")
+        IconButton("dots-vertical", trp("More actions"), { open = !open }, active = open, tooltip = if (open) null else trp("More actions"))
         DropdownMenu(open, { open = false }, entries, placement = Placement.BelowEnd)
     }
 }
@@ -99,7 +101,7 @@ private fun profileEntries(session: PackSession): List<MenuEntry> {
             external.forEach { profile -> add(MenuAction(profile.name, { session.applyProfile(profile) }, detail = packCount(profile.packs.size))) }
         }
         add(MenuSeparator)
-        add(MenuAction("Save current packs as a profile", { session.dialog = PackDialog.SaveProfile }, icon = "plus"))
+        add(MenuAction(trp("Save current packs as a profile"), { session.dialog = PackDialog.SaveProfile }, icon = "plus"))
         if (own.isNotEmpty()) {
             add(
                 MenuAction(

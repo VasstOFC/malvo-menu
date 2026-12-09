@@ -2,6 +2,8 @@
 
 package org.polyfrost.polyplus.client.gui.lobbyshell
 
+import org.polyfrost.polyplus.client.i18n.trp
+
 import org.polyfrost.design.ui.theme.PolyTheme
 import org.polyfrost.design.ui.components.rememberHoverState
 import org.polyfrost.design.ui.ExperimentalDesignUiApi
@@ -57,13 +59,13 @@ private val LOGO_SIZE = 18.dp
 
 internal val Entry.label: String
     get() = when (this) {
-        Entry.Friends -> "Friends & invites"
-        Entry.Wardrobe -> "Emotes & outfits"
-        Entry.Screenshots -> "Screenshots"
-        Entry.Host -> "Invite to a world"
-        Entry.FriendsWorlds -> "Friends' worlds"
-        Entry.Accounts -> "Saved accounts"
-        Entry.Settings -> "Settings"
+        Entry.Friends -> trp("Friends & invites")
+        Entry.Wardrobe -> trp("Emotes & outfits")
+        Entry.Screenshots -> trp("Screenshots")
+        Entry.Host -> trp("Invite to a world")
+        Entry.FriendsWorlds -> trp("Friends' worlds")
+        Entry.Accounts -> trp("Saved accounts")
+        Entry.Settings -> trp("Settings")
     }
 
 internal val Entry.icon: String

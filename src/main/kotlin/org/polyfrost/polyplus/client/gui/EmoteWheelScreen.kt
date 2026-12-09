@@ -2,6 +2,8 @@
 
 package org.polyfrost.polyplus.client.gui
 
+import org.polyfrost.polyplus.client.i18n.trp
+
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -401,7 +403,7 @@ private fun PartnerWheelContent(session: WheelSession, pages: PartnerPages) {
 }
 
 private fun distanceText(distance: Double): String = when (val blocks = distance.roundToInt()) {
-    0 -> "Right next to you"
-    1 -> "1 block away"
+    0 -> trp("Right next to you")
+    1 -> trp("1 block away")
     else -> "$blocks blocks away"
 }

@@ -2,6 +2,8 @@
 
 package org.polyfrost.polyplus.client.gui.lobbyshell
 
+import org.polyfrost.polyplus.client.i18n.trp
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.runtime.Composable
@@ -102,7 +104,7 @@ internal fun shortAge(capturedAt: Long, now: Long = System.currentTimeMillis()):
     val today = Instant.ofEpochMilli(now).atZone(zone).toLocalDate()
     val days = ChronoUnit.DAYS.between(day, today)
     return when {
-        days <= 0L -> "Today"
+        days <= 0L -> trp("Today")
         days < SHORT_AGE_DAYS -> "${days}d ago"
         day.year == today.year -> SHORT_DATE.format(day)
         else -> OLD_DATE.format(day)

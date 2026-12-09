@@ -2,6 +2,8 @@
 
 package org.polyfrost.polyplus.client.gui
 
+import org.polyfrost.polyplus.client.i18n.trp
+
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -105,9 +107,9 @@ internal class HostFlowState(val hostingCurrent: Boolean, preselected: Boolean, 
 
     val title: String
         get() = when (step) {
-            HostFlowStep.SelectWorld -> "Select world to host"
-            HostFlowStep.Configure -> "Configure world settings"
-            HostFlowStep.InviteFriends -> "Invite friends to world"
+            HostFlowStep.SelectWorld -> trp("Select world to host")
+            HostFlowStep.Configure -> trp("Configure world settings")
+            HostFlowStep.InviteFriends -> trp("Invite friends to world")
         }
 
     fun reset() {
@@ -343,7 +345,7 @@ private fun WorldConfigurationModal(
         )
 
         if (!published) {
-            FormRow("Host to") {
+            FormRow(trp("Host to")) {
                 Select(
                     selected = state.hostMode,
                     options = listOf(HostMode.FRIENDS, HostMode.LAN),
@@ -356,7 +358,7 @@ private fun WorldConfigurationModal(
                     openStyle = SelectOpenStyle.Accent,
                 )
             }
-            FormRow("Game Mode") {
+            FormRow(trp("Game Mode")) {
                 Select(
                     selected = state.gameMode,
                     options = listOf(GameType.SURVIVAL, GameType.CREATIVE, GameType.ADVENTURE, GameType.SPECTATOR),
@@ -369,15 +371,15 @@ private fun WorldConfigurationModal(
                     openStyle = SelectOpenStyle.Accent,
                 )
             }
-            FormRow("Cheats") {
+            FormRow(trp("Cheats")) {
                 Box(Modifier.width(220.dp)) {
-                    ToggleRow(label = "Allow Cheats", checked = state.allowCheats, onCheckedChange = { state.allowCheats = it }, modifier = Modifier)
+                    ToggleRow(label = trp("Allow Cheats"), checked = state.allowCheats, onCheckedChange = { state.allowCheats = it }, modifier = Modifier)
                 }
             }
         }
         if (lan) {
             //? if > 1.8.9 {
-            FormRow("Port") {
+            FormRow(trp("Port")) {
                 TextField(
                     value = state.port,
                     onValueChange = { value -> state.port = value.filter { it.isDigit() } },
@@ -389,18 +391,18 @@ private fun WorldConfigurationModal(
                 )
             }
             if (!portValid) {
-                Text("Port must be between 1 and 65535.", color = SocialDangerText, style = PolyTheme.current.typography.small)
+                Text(trp("Port must be between 1 and 65535."), color = SocialDangerText, style = PolyTheme.current.typography.small)
             }
             //?}
         } else {
-            FormRow("Private Relay") {
+            FormRow(trp("Private Relay")) {
                 Box(Modifier.width(220.dp)) {
-                    ToggleRow(label = "Private Relay", checked = state.privateRelay, onCheckedChange = { state.privateRelay = it }, modifier = Modifier)
+                    ToggleRow(label = trp("Private Relay"), checked = state.privateRelay, onCheckedChange = { state.privateRelay = it }, modifier = Modifier)
                 }
             }
-            FormRow("Resource Pack") {
+            FormRow(trp("Resource Pack")) {
                 Box(Modifier.width(220.dp)) {
-                    ToggleRow(label = "Share", checked = state.autoShareResourcePack, onCheckedChange = { state.autoShareResourcePack = it }, modifier = Modifier)
+                    ToggleRow(label = trp("Share"), checked = state.autoShareResourcePack, onCheckedChange = { state.autoShareResourcePack = it }, modifier = Modifier)
                 }
             }
         }
@@ -456,8 +458,8 @@ private fun WorldConfigurationModal(
 }
 
 private fun socialHostModeLabel(mode: HostMode): String = when (mode) {
-    HostMode.FRIENDS -> "Friends (Poly+)"
-    HostMode.LAN -> "LAN"
+    HostMode.FRIENDS -> trp("Friends (Poly+)")
+    HostMode.LAN -> trp("LAN")
 }
 
 @Composable
@@ -499,15 +501,15 @@ private fun InviteFriendsModal(
         ScrollContainer(friendScroll, Modifier.weight(1f).fillMaxWidth(), scrollbar = false) {
             Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 if (online.isNotEmpty()) {
-                    SectionHeader("Online", rule = true)
+                    SectionHeader(trp("Online"), rule = true)
                     online.forEach { friend -> FriendInviteRow(friend, friend.player in state.invitees) { toggled -> state.invitees = if (toggled) state.invitees + friend.player else state.invitees - friend.player } }
                 }
                 if (inviteableGroups.isNotEmpty() && query.isBlank()) {
-                    SectionHeader("Groups", rule = true)
+                    SectionHeader(trp("Groups"), rule = true)
                     inviteableGroups.forEach { group -> GroupInviteRow(group, selfId, state.invitees) { members -> state.invitees = state.invitees + members } }
                 }
                 if (offline.isNotEmpty()) {
-                    SectionHeader("Offline", rule = true)
+                    SectionHeader(trp("Offline"), rule = true)
                     offline.forEach { friend -> FriendInviteRow(friend, friend.player in state.invitees) { toggled -> state.invitees = if (toggled) state.invitees + friend.player else state.invitees - friend.player } }
                 }
                 if (filtered.isEmpty() && inviteableGroups.isEmpty()) {
@@ -517,7 +519,7 @@ private fun InviteFriendsModal(
         }
 
         when (val status = eosStatus) {
-            EosStatus.Connecting -> Text("Connecting to Poly+ multiplayer services...", color = SocialTextSecondary, style = PolyTheme.current.typography.small)
+            EosStatus.Connecting -> Text(trp("Connecting to Poly+ multiplayer services..."), color = SocialTextSecondary, style = PolyTheme.current.typography.small)
             is EosStatus.Failed -> Text(status.reason + " You can still host on LAN.", color = PolyTheme.current.warning, style = PolyTheme.current.typography.small)
             EosStatus.Ready -> {}
         }
@@ -600,7 +602,7 @@ private fun GroupInviteRow(group: GroupSummary, selfId: String, invitees: Set<St
     ) {
         SocialGroupAvatar(members, 32.dp, ringColor = SocialPopupBackground)
         Column(Modifier.weight(1f)) {
-            Text(group.name ?: "Group", style = PolyTheme.current.typography.body)
+            Text(group.name ?: trp("Group"), style = PolyTheme.current.typography.body)
             Text("${members.size} members", color = SocialTextSecondary, style = PolyTheme.current.typography.caption)
         }
         InviteToggleButton(
@@ -654,10 +656,10 @@ private fun socialGameModeLabel(mode: GameType): String = mode.getName().replace
 //private fun socialGameModeLabel(mode: GameType): String = mode.key.replaceFirstChar { it.uppercase() }
 
 private fun socialCompatLabel(compat: HostWorldManager.Compat): String = when (compat) {
-    HostWorldManager.Compat.CURRENT -> "Compatible"
+    HostWorldManager.Compat.CURRENT -> trp("Compatible")
     HostWorldManager.Compat.OLDER -> "Needs backup/conversion"
-    HostWorldManager.Compat.NEWER -> "Created on a newer version"
-    HostWorldManager.Compat.INCOMPATIBLE -> "Incompatible"
+    HostWorldManager.Compat.NEWER -> trp("Created on a newer version")
+    HostWorldManager.Compat.INCOMPATIBLE -> trp("Incompatible")
 }
 
 @Composable

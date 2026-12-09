@@ -2,6 +2,8 @@
 
 package org.polyfrost.polyplus.client.gui.lobbyshell
 
+import org.polyfrost.polyplus.client.i18n.trp
+
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -80,7 +82,7 @@ private fun MusicOptions() {
     var volume by remember { mutableFloatStateOf(PolyPlusLobbyConfig.lobbyMusicVolume) }
     var unfocused by remember { mutableStateOf(PolyPlusLobbyConfig.muteLobbyMusicUnfocused) }
     val off = muted || music == LobbyMusic.OFF
-    PanelSection("Track", divider = false) {
+    PanelSection(trp("Track"), divider = false) {
         Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             LobbyMusic.entries.filter { it != LobbyMusic.OFF }.forEach { track ->
                 ChoiceRow(track.toString(), !off && music == track, musicDetail(track)) {
@@ -98,9 +100,9 @@ private fun MusicOptions() {
             }
         }
     }
-    PanelSection("Playback") {
+    PanelSection(trp("Playback")) {
         if (music == LobbyMusic.MINECRAFT) {
-            PanelHint("The game's own music uses its music volume.")
+            PanelHint(trp("The game's own music uses its music volume."))
         } else {
             PanelSlider(
                 "Volume",
@@ -130,8 +132,8 @@ private fun MusicOptions() {
 }
 
 private fun musicDetail(music: LobbyMusic): String? = when (music) {
-    LobbyMusic.MATCH_SCENE -> "Follows the scene and time of day"
-    LobbyMusic.MINECRAFT -> "The game's own menu music"
+    LobbyMusic.MATCH_SCENE -> trp("Follows the scene and time of day")
+    LobbyMusic.MINECRAFT -> trp("The game's own menu music")
     else -> null
 }
 
@@ -150,10 +152,10 @@ internal fun CapturePage(lobby: LobbyShell, state: CustomizeState) {
                     description = "Turn off to stop every capture, even by hand",
                     prominent = true,
                 )
-                PanelHint("Capture spots from the pause menu.")
+                PanelHint(trp("Capture spots from the pause menu."))
             }
             if (enabled) CaptureOptions()
-            PanelSection("Storage") {
+            PanelSection(trp("Storage")) {
                 key(LobbyPacks.revision) { StorageSummary { confirming = it } }
             }
             PanelSection(null) {
@@ -192,7 +194,7 @@ private fun CaptureOptions() {
     var frequency by remember { mutableStateOf(PolyPlusLobbyConfig.lobbyCaptureFrequency) }
     var view by remember { mutableStateOf(PolyPlusLobbyConfig.lobbyCaptureView) }
     var limit by remember { mutableFloatStateOf(PolyPlusLobbyConfig.sceneCaptureLimit) }
-    PanelSection("Save automatically") {
+    PanelSection(trp("Save automatically")) {
         Segmented(
             LobbyCaptureFrequency.entries,
             frequency,
@@ -202,9 +204,9 @@ private fun CaptureOptions() {
                 PolyPlusLobbyConfig.save()
             },
         )
-        if (frequency == LobbyCaptureFrequency.OFF) PanelHint("Only spots you capture by hand are saved.")
+        if (frequency == LobbyCaptureFrequency.OFF) PanelHint(trp("Only spots you capture by hand are saved."))
     }
-    PanelSection("View") {
+    PanelSection(trp("View")) {
         Segmented(
             LobbyCaptureView.entries,
             view,
@@ -214,9 +216,9 @@ private fun CaptureOptions() {
                 PolyPlusLobbyConfig.save()
             },
         )
-        PanelHint("Use the best view around you, or a random good one.")
+        PanelHint(trp("Use the best view around you, or a random good one."))
     }
-    PanelSection("Automatic scene limit") {
+    PanelSection(trp("Automatic scene limit")) {
         PanelSlider(
             "Keep",
             limit,
@@ -233,7 +235,7 @@ private fun CaptureOptions() {
             step = LIMIT_STEP,
             valueText = { if (it <= 0f) "No limit" else "${it.roundToInt()}" },
         )
-        PanelHint("The oldest automatic scenes go first.")
+        PanelHint(trp("The oldest automatic scenes go first."))
     }
 }
 
@@ -242,7 +244,7 @@ private fun StorageSummary(onDelete: (List<LobbySceneEntry>) -> Unit) {
     val all = LobbySceneStore.captures
     val clearable = LobbySceneStore.clearable
     PanelHint(storageSummary(all))
-    PanelHint("Favourites, manual captures and the scene you picked are never removed to make room.")
+    PanelHint(trp("Favourites, manual captures and the scene you picked are never removed to make room."))
     TextButton(
         text = "Delete automatic scenes",
         onClick = { onDelete(clearable) },
@@ -277,8 +279,8 @@ internal fun RevealPage(lobby: LobbyShell, state: CustomizeState) {
                     ChoiceRow(option.toString(), reveal == option, revealDetail(option)) { choose(option) }
                 }
             }
-            PanelHint("Plays each time the menu opens.")
-            if (Motion.reduced) PanelHint("Reduced motion is on, so the scene shows without an animation.")
+            PanelHint(trp("Plays each time the menu opens."))
+            if (Motion.reduced) PanelHint(trp("Reduced motion is on, so the scene shows without an animation."))
         }
         PanelSection(null) {
             ResetRow({ choose(LobbyReveal.RANDOM) })
@@ -287,14 +289,14 @@ internal fun RevealPage(lobby: LobbyShell, state: CustomizeState) {
 }
 
 private fun revealDetail(reveal: LobbyReveal): String? = when (reveal) {
-    LobbyReveal.RANDOM -> "A different one each time"
+    LobbyReveal.RANDOM -> trp("A different one each time")
     else -> null
 }
 
 @Composable
 internal fun WidgetsPage(lobby: LobbyShell, state: CustomizeState) {
     PanelPageColumn {
-        PanelHint("Turn widgets on and drag to reorder them.")
+        PanelHint(trp("Turn widgets on and drag to reorder them."))
         WidgetListEditor(WidgetSurface.LOBBY)
     }
 }

@@ -2,6 +2,8 @@
 
 package org.polyfrost.polyplus.client.gui.screens.world
 
+import org.polyfrost.polyplus.client.i18n.trp
+
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -114,14 +116,14 @@ fun CreateWorldContent(draft: WorldDraft, step: Int, invalidRules: MutableMap<St
 private fun CreateFooter(draft: WorldDraft, step: Int, count: Int, go: (Int) -> Unit, blocked: String?) {
     val theme = PolyTheme.current
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        TextButton("Cancel", draft::cancel, style = ControlStyle.Ghost, size = ControlSize.Large)
-        TextButton("Use vanilla screen", draft::useVanilla, style = ControlStyle.Ghost, size = ControlSize.Large)
+        TextButton(trp("Cancel"), draft::cancel, style = ControlStyle.Ghost, size = ControlSize.Large)
+        TextButton(trp("Use vanilla screen"), draft::useVanilla, style = ControlStyle.Ghost, size = ControlSize.Large)
         Spacer(Modifier.weight(1f))
         if (blocked != null) {
             Text(blocked, color = theme.error, style = theme.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
         }
-        if (step > 0) TextButton("Back", { go(step - 1) }, size = ControlSize.Large)
-        if (step < count - 1) TextButton("Next", { go(step + 1) }, size = ControlSize.Large)
+        if (step > 0) TextButton(trp("Back"), { go(step - 1) }, size = ControlSize.Large)
+        if (step < count - 1) TextButton(trp("Next"), { go(step + 1) }, size = ControlSize.Large)
         TextButton(
             if (draft.recreated) "Recreate world" else "Create world",
             draft::create,
@@ -162,12 +164,12 @@ private fun WorldStep(draft: WorldDraft, onNext: () -> Unit) {
         }
     }
     SectionSpace()
-    WorldBlock("Game mode", if (draft.gameModeLocked) "This world type always uses Spectator." else draft.gameMode.info) {
+    WorldBlock(trp("Game mode"), if (draft.gameModeLocked) trp("This world type always uses Spectator.") else draft.gameMode.info) {
         Segmented(draft.gameModes, draft.gameMode, { draft.gameMode = it }, label = { it.label }, enabled = !draft.gameModeLocked)
     }
     if (WorldSection.Difficulty in draft.sections) {
         SectionSpace()
-        WorldBlock("Difficulty", if (draft.difficultyLocked) (if (draft.gameMode == WorldGameMode.Hardcore) "Hardcore worlds are always on Hard." else "This world type is always on Peaceful.") else draft.difficulty.info) {
+        WorldBlock(trp("Difficulty"), if (draft.difficultyLocked) (if (draft.gameMode == WorldGameMode.Hardcore) trp("Hardcore worlds are always on Hard.") else trp("This world type is always on Peaceful.")) else draft.difficulty.info) {
             Segmented(WorldDifficulty.entries, draft.difficulty, { draft.difficulty = it }, label = { it.label }, enabled = !draft.difficultyLocked)
         }
     }
@@ -194,13 +196,13 @@ private fun GenerationStep(draft: WorldDraft) {
         val extra = draft.extraWorldTypes
         if (extra.isNotEmpty()) {
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Start) {
-                TextButton(if (more) "Hide extra types" else "Show extra types", { more = !more }, style = ControlStyle.Ghost)
+                TextButton(if (more) trp("Hide extra types") else trp("Show extra types"), { more = !more }, style = ControlStyle.Ghost)
             }
             if (more) TypeGrid(draft, extra, selected, locked)
         }
     }
     SectionSpace()
-    WorldBlock("Seed", "The same seed and settings always make the same world.") {
+    WorldBlock(trp("Seed"), trp("The same seed and settings always make the same world.")) {
         TextField(
             value = draft.seed,
             onValueChange = { draft.seed = it },
@@ -209,7 +211,7 @@ private fun GenerationStep(draft: WorldDraft) {
         )
     }
     SectionSpace()
-    WorldBlock("Structures") {
+    WorldBlock(trp("Structures")) {
         PanelToggle(
             "Generate structures",
             draft.generateStructures,
@@ -242,20 +244,20 @@ private fun AdvancedStep(draft: WorldDraft, invalidRules: MutableMap<String, Str
     val packs = WorldSection.DataPacks in draft.sections
     val experiments = WorldSection.Experiments in draft.sections
     if (packs || experiments) {
-        WorldBlock("Packs and experiments") {
+        WorldBlock(trp("Packs and experiments")) {
             Column(Modifier.fillMaxWidth().card(WorldKit.CardRadius).padding(4.dp)) {
                 if (packs) {
                     val count = draft.dataPackCount
-                    DrillRow("package-01", "Data packs", if (count == 0) "None added" else "$count added", draft::openDataPacks)
+                    DrillRow("package-01", trp("Data packs"), if (count == 0) trp("None added") else "$count added", draft::openDataPacks)
                 }
-                if (experiments) DrillRow("settings-02", "Experiments", if (draft.experimental) "On" else "Off", draft::openExperiments)
+                if (experiments) DrillRow("settings-02", trp("Experiments"), if (draft.experimental) "On" else trp("Off"), draft::openExperiments)
             }
         }
     }
     if (WorldSection.GameRules in draft.sections) {
         if (packs || experiments) SectionSpace()
         if (draft.gameRulesLocked) {
-            WorldBlock("Game rules", "This world type always uses the default game rules.") {}
+            WorldBlock(trp("Game rules"), trp("This world type always uses the default game rules.")) {}
         } else {
             GameRulesBlock(draft, invalidRules)
         }
@@ -264,7 +266,7 @@ private fun AdvancedStep(draft: WorldDraft, invalidRules: MutableMap<String, Str
 
 @Composable
 private fun OptionsBlock(draft: WorldDraft) {
-    WorldBlock("Options") {
+    WorldBlock(trp("Options")) {
         Column(Modifier.fillMaxWidth().card(WorldKit.CardRadius).padding(4.dp)) {
             PanelToggle(
                 "Allow commands",
@@ -313,7 +315,7 @@ private fun GameRulesBlock(draft: WorldDraft, invalidRules: MutableMap<String, S
         "Game rules",
         "Fine-tune how the world behaves. Most can be changed later with /gamerule.",
         trailing = {
-            TextButton("Reset all", {
+            TextButton(trp("Reset all"), {
                 rules.rules.forEach { rule ->
                     text[rule.id] = rule.defaultValue
                     rules.set(rule, rule.defaultValue)
@@ -333,7 +335,7 @@ private fun GameRulesBlock(draft: WorldDraft, invalidRules: MutableMap<String, S
                 style = PolyTheme.current.typography.small,
             )
         }
-        if (shown.isEmpty()) PanelHint("No game rules match that search.")
+        if (shown.isEmpty()) PanelHint(trp("No game rules match that search."))
         shown.groupBy { it.category }.forEach { (category, list) ->
             Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 Text(

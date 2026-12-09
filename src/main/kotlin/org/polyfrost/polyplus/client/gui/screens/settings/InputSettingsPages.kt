@@ -2,6 +2,8 @@
 
 package org.polyfrost.polyplus.client.gui.screens.settings
 
+import org.polyfrost.polyplus.client.i18n.trp
+
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
@@ -191,7 +193,7 @@ private fun LanguagePage() {
                 )
             }
             if (shown.isEmpty()) {
-                EmptyState("No languages match", Modifier.fillMaxWidth().height(160.dp), text = "Try a different search.")
+                EmptyState(trp("No languages match"), Modifier.fillMaxWidth().height(160.dp), text = trp("Try a different search."))
             } else {
                 Column(Modifier.fillMaxWidth().card(14.dp).padding(6.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                     shown.forEach { language ->
@@ -214,7 +216,7 @@ private fun LanguagePage() {
                                 overflow = TextOverflow.Ellipsis,
                                 softWrap = false,
                             )
-                            if (language.code == current) Badge("Current", tone = BadgeTone.Neutral)
+                            if (language.code == current) Badge(trp("Current"), tone = BadgeTone.Neutral)
                         }
                     }
                 }

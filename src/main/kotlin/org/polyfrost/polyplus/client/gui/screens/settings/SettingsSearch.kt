@@ -2,6 +2,8 @@
 
 package org.polyfrost.polyplus.client.gui.screens.settings
 
+import org.polyfrost.polyplus.client.i18n.trp
+
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -133,7 +135,7 @@ internal object SettingsSearch {
 @Composable
 internal fun SettingsSearchResults(hits: List<SettingsHit>, open: (SettingsHit) -> Unit, modifier: Modifier = Modifier) {
     if (hits.isEmpty()) {
-        EmptyState("Nothing matches", modifier.fillMaxSize(), icon = "search", text = "Try a different word.")
+        EmptyState(trp("Nothing matches"), modifier.fillMaxSize(), icon = "search", text = trp("Try a different word."))
         return
     }
     ScrollContainer(rememberScrollState(), modifier.fillMaxSize(), scrollbar = true, fadingEdges = true) {

@@ -2,6 +2,8 @@
 
 package org.polyfrost.polyplus.client.gui
 
+import org.polyfrost.polyplus.client.i18n.trp
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -61,7 +63,7 @@ private fun RamGuideContent(advice: JvmAdvisor.Advice, onDismiss: () -> Unit) {
         val scroll = rememberScrollState()
         ScrollContainer(scroll, Modifier.weight(1f, fill = false), scrollbar = false) {
             Column(Modifier.fillMaxWidth().padding(4.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
-                DialogTitle("Allocating RAM in OneClient")
+                DialogTitle(trp("Allocating RAM in OneClient"))
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -74,7 +76,7 @@ private fun RamGuideContent(advice: JvmAdvisor.Advice, onDismiss: () -> Unit) {
                 Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     steps.forEachIndexed { index, step -> GuideStep(index + 1, step) }
                 }
-                TextButton(text = "Got it", onClick = onDismiss, modifier = Modifier.fillMaxWidth(), style = ControlStyle.Primary, size = ControlSize.Large)
+                TextButton(text = trp("Got it"), onClick = onDismiss, modifier = Modifier.fillMaxWidth(), style = ControlStyle.Primary, size = ControlSize.Large)
             }
         }
     }

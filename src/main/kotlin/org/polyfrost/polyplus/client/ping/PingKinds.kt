@@ -1,5 +1,7 @@
 package org.polyfrost.polyplus.client.ping
 
+import org.polyfrost.polyplus.client.i18n.trp
+
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
@@ -20,17 +22,17 @@ internal val WHEEL_REPLIES = listOf(PingReply.SEEN, PingReply.COMING, PingReply.
 
 internal val PingReply.title: String
     get() = when (this) {
-        PingReply.SEEN -> "Seen"
-        PingReply.COMING -> "On my way"
-        PingReply.CANT -> "Can't make it"
+        PingReply.SEEN -> trp("Seen")
+        PingReply.COMING -> trp("On my way")
+        PingReply.CANT -> trp("Can't make it")
         PingReply.NONE -> ""
     }
 
 internal val PingReply.hint: String
     get() = when (this) {
-        PingReply.SEEN -> "Got it"
-        PingReply.COMING -> "Heading there"
-        PingReply.CANT -> "Not this time"
+        PingReply.SEEN -> trp("Got it")
+        PingReply.COMING -> trp("Heading there")
+        PingReply.CANT -> trp("Not this time")
         PingReply.NONE -> ""
     }
 
@@ -44,20 +46,20 @@ internal val PingReply.color: Int
 
 internal val PingKind.title: String
     get() = when (this) {
-        PingKind.GO -> "Go here"
-        PingKind.ENEMY -> "Enemy"
-        PingKind.LOOK -> "Look"
-        PingKind.LOOT -> "Loot"
-        PingKind.DANGER -> "Danger"
+        PingKind.GO -> trp("Go here")
+        PingKind.ENEMY -> trp("Enemy")
+        PingKind.LOOK -> trp("Look")
+        PingKind.LOOT -> trp("Loot")
+        PingKind.DANGER -> trp("Danger")
     }
 
 internal val PingKind.hint: String
     get() = when (this) {
-        PingKind.GO -> "Mark a spot"
-        PingKind.ENEMY -> "Enemy spotted"
-        PingKind.LOOK -> "Check this out"
-        PingKind.LOOT -> "Loot here"
-        PingKind.DANGER -> "Watch out"
+        PingKind.GO -> trp("Mark a spot")
+        PingKind.ENEMY -> trp("Enemy spotted")
+        PingKind.LOOK -> trp("Check this out")
+        PingKind.LOOT -> trp("Loot here")
+        PingKind.DANGER -> trp("Watch out")
     }
 
 internal val PingKind.color: Int

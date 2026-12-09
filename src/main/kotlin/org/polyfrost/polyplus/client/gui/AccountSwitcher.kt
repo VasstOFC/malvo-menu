@@ -3,6 +3,8 @@
 
 package org.polyfrost.polyplus.client.gui
 
+import org.polyfrost.polyplus.client.i18n.trp
+
 import org.polyfrost.polyplus.client.gui.screens.ShellModal
 import org.polyfrost.polyplus.client.gui.screens.shellModalSize
 import androidx.compose.animation.core.LinearEasing
@@ -271,21 +273,21 @@ private fun AccountsHome(state: AccountsPanelState) {
     val showAccounts = !PolyPlusMainMenuConfig.hideMainMenuAltManager
     PanelPageColumn {
         if (showAccounts) {
-            PanelSection("Minecraft accounts", divider = false) {
+            PanelSection(trp("Minecraft accounts"), divider = false) {
                 val accounts = actions.accounts
                 when {
                     accounts == null -> repeat(SKELETON_ROWS) { SkeletonRow() }
-                    accounts.isEmpty() -> PanelHint("No accounts yet. Add one below.")
+                    accounts.isEmpty() -> PanelHint(trp("No accounts yet. Add one below."))
                     else -> accounts.forEach { account -> key(account.id) { AccountRow(state, account) } }
                 }
                 if (state.page == AccountsPage.Home) AccountError(actions.error, actions.errorSteps)
-                DrillRow("globe-01", "Add Microsoft account", null, { state.open(AccountsPage.AddMicrosoft) }, enabled = actions.idle)
-                DrillRow("user-plus-01", "Add offline account", null, { state.open(AccountsPage.AddOffline) }, enabled = actions.idle)
+                DrillRow("globe-01", trp("Add Microsoft account"), null, { state.open(AccountsPage.AddMicrosoft) }, enabled = actions.idle)
+                DrillRow("user-plus-01", trp("Add offline account"), null, { state.open(AccountsPage.AddOffline) }, enabled = actions.idle)
             }
         }
-        PanelSection("Connected", divider = showAccounts) {
+        PanelSection(trp("Connected"), divider = showAccounts) {
             ConnectedRows(state)
-            PanelHint("More connections are coming.")
+            PanelHint(trp("More connections are coming."))
         }
     }
 }
@@ -321,9 +323,9 @@ private fun AccountRow(state: AccountsPanelState, account: OneLauncherAccounts.A
     val shape = PolyTheme.shape(CustomizeKit.RowRadius)
     val kind = if (account.microsoft) "Microsoft" else "Offline"
     val subtitle = when {
-        confirmRemove -> "Remove?"
+        confirmRemove -> trp("Remove?")
         busy -> actions.busy ?: kind
-        account.expired -> "Signed out. Sign in again to play online."
+        account.expired -> trp("Signed out. Sign in again to play online.")
         else -> kind
     }
     val warn = confirmRemove || (account.expired && !busy)
@@ -383,7 +385,7 @@ private fun AccountRow(state: AccountsPanelState, account: OneLauncherAccounts.A
             }
             else -> {
                 if (account.expired && account.refreshable) {
-                    TextButton(text = "Sign in again", onClick = { state.refresh(account) }, size = ControlSize.Compact, enabled = idle)
+                    TextButton(text = trp("Sign in again"), onClick = { state.refresh(account) }, size = ControlSize.Compact, enabled = idle)
                 } else if (revealed && account.refreshable) {
                     RowIcon("refresh-cw-01", "Refresh ${account.username}", theme.textColorSecondary, idle) { state.refresh(account) }
                 }
@@ -404,8 +406,8 @@ private fun AccountRow(state: AccountsPanelState, account: OneLauncherAccounts.A
 private fun ConnectedRows(state: AccountsPanelState) {
     val online = remember(state.consentVersion) { DiscordLink.available() }
     if (!online) {
-        DrillRow("globe-01", "Turn on online services", null, { state.open(AccountsPage.OnlineServices) })
-        PanelHint("Linking Discord needs online services.")
+        DrillRow("globe-01", trp("Turn on online services"), null, { state.open(AccountsPage.OnlineServices) })
+        PanelHint(trp("Linking Discord needs online services."))
         return
     }
     val active = state.actions.accounts?.firstOrNull { it.active }
@@ -426,19 +428,19 @@ private fun DiscordRow() {
     val name = with(DiscordLink) { link?.label() }
     val signedOut = state.unavailable == DiscordLink.Unavailable.SignedOut
     val subtitle = when {
-        signedOut -> "Couldn't sign in to PolyPlus"
-        state.waiting -> "Finish in your browser"
-        state.unlinking -> "Unlinking…"
-        confirmUnlink -> "Unlink?"
+        signedOut -> trp("Couldn't sign in to PolyPlus")
+        state.waiting -> trp("Finish in your browser")
+        state.unlinking -> trp("Unlinking…")
+        confirmUnlink -> trp("Unlink?")
         name != null -> name
-        !state.loaded -> "Checking…"
-        else -> "Not linked"
+        !state.loaded -> trp("Checking…")
+        else -> trp("Not linked")
     }
     ServiceRow("Discord", subtitle, confirmUnlink || signedOut) {
         val theme = PolyTheme.current
         when {
-            signedOut -> TextButton(text = "Retry", onClick = DiscordLink::refresh, size = ControlSize.Compact)
-            state.waiting -> TextButton(text = "Cancel", onClick = DiscordLink::cancelLink, size = ControlSize.Compact)
+            signedOut -> TextButton(text = trp("Retry"), onClick = DiscordLink::refresh, size = ControlSize.Compact)
+            state.waiting -> TextButton(text = trp("Cancel"), onClick = DiscordLink::cancelLink, size = ControlSize.Compact)
             state.unlinking -> Spinner(PolyTheme.accent)
             confirmUnlink && link != null -> {
                 RowIcon("check", "Unlink Discord", SocialDangerText, true) {
@@ -447,14 +449,14 @@ private fun DiscordRow() {
                 }
                 RowIcon("x-close", "Keep Discord linked", theme.textColorSecondary, true) { confirmUnlink = false }
             }
-            link != null -> TextButton(text = "Unlink", onClick = { confirmUnlink = true }, size = ControlSize.Compact)
-            state.loaded -> TextButton(text = "Link", onClick = DiscordLink::startLink, size = ControlSize.Compact, style = ControlStyle.Primary)
+            link != null -> TextButton(text = trp("Unlink"), onClick = { confirmUnlink = true }, size = ControlSize.Compact)
+            state.loaded -> TextButton(text = trp("Link"), onClick = DiscordLink::startLink, size = ControlSize.Compact, style = ControlStyle.Primary)
             else -> Spinner(theme.textColorSecondary)
         }
     }
     val url = state.url
     if (state.waiting && url != null) {
-        PanelHint("Browser didn't open? Copy the link and paste it into your browser.")
+        PanelHint(trp("Browser didn't open? Copy the link and paste it into your browser."))
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             TextButton(
                 text = "Copy link",
@@ -471,7 +473,7 @@ private fun DiscordRow() {
         }
     }
     if (link == null && state.loaded && !signedOut) {
-        PanelToggle("Join the Polyfrost Discord", state.joinServer, DiscordLink::setJoinServer)
+        PanelToggle(trp("Join the Polyfrost Discord"), state.joinServer, DiscordLink::setJoinServer)
     }
 }
 
@@ -511,7 +513,7 @@ private fun MicrosoftPage(state: AccountsPanelState) {
     PanelPageColumn {
         when {
             session != null -> {
-                PanelHint("We opened the Microsoft sign-in page in your browser. Finish there and you'll come back here.")
+                PanelHint(trp("We opened the Microsoft sign-in page in your browser. Finish there and you'll come back here."))
                 Box(
                     Modifier.fillMaxWidth().card(12.dp).padding(vertical = 18.dp),
                     contentAlignment = Alignment.Center,
@@ -539,7 +541,7 @@ private fun MicrosoftPage(state: AccountsPanelState) {
                         style = ControlStyle.Primary,
                     )
                 }
-                PanelHint("If the page didn't open, go to this link and enter the code:")
+                PanelHint(trp("If the page didn't open, go to this link and enter the code:"))
                 SelectionContainer {
                     Text(session.verificationUri, Modifier.fillMaxWidth(), color = PolyTheme.accent, style = theme.typography.small)
                 }
@@ -548,7 +550,7 @@ private fun MicrosoftPage(state: AccountsPanelState) {
             actions.busy != null -> BusyLine(actions.busy ?: "")
             else -> {
                 AccountError(actions.error ?: "Sign-in stopped.", actions.errorSteps)
-                TextButton(text = "Try again", onClick = state::startLogin, modifier = Modifier.fillMaxWidth(), style = ControlStyle.Primary)
+                TextButton(text = trp("Try again"), onClick = state::startLogin, modifier = Modifier.fillMaxWidth(), style = ControlStyle.Primary)
             }
         }
     }
@@ -570,7 +572,7 @@ private fun OfflinePage(state: AccountsPanelState) {
         }
     }
     PanelPageColumn {
-        PanelHint("Offline accounts can join singleplayer worlds and offline servers.")
+        PanelHint(trp("Offline accounts can join singleplayer worlds and offline servers."))
         TextField(
             value = username,
             onValueChange = { username = it },
@@ -585,8 +587,8 @@ private fun OfflinePage(state: AccountsPanelState) {
         val error = actions.error
         val hint = when {
             error != null && submitted == trimmed -> error
-            trimmed.isNotEmpty() && !validChars -> "Only letters, digits and underscores"
-            trimmed.isNotEmpty() && trimmed.length < 3 -> "At least 3 characters"
+            trimmed.isNotEmpty() && !validChars -> trp("Only letters, digits and underscores")
+            trimmed.isNotEmpty() && trimmed.length < 3 -> trp("At least 3 characters")
             else -> null
         }
         if (hint != null) DangerText(hint)

@@ -2,6 +2,8 @@
 
 package org.polyfrost.polyplus.client.gui.serveredit
 
+import org.polyfrost.polyplus.client.i18n.trp
+
 import androidx.compose.foundation.layout.Arrangement
 import org.polyfrost.polyplus.client.gui.KitDangerColor
 import androidx.compose.foundation.layout.Box
@@ -336,9 +338,9 @@ private fun CaptureRow(form: ServerEditForm) {
         onCheckedChange = { form.captureDraft = it },
         modifier = Modifier.fillMaxWidth().controllerFocusOnly(),
         description = when {
-            blocked -> "Blocked by this server"
-            on -> "Saves good spots while you play here"
-            else -> "Not saving spots on this server"
+            blocked -> trp("Blocked by this server")
+            on -> trp("Saves good spots while you play here")
+            else -> trp("Not saving spots on this server")
         },
         enabled = !blocked,
         control = ToggleControl.Switch,
@@ -347,9 +349,9 @@ private fun CaptureRow(form: ServerEditForm) {
 }
 
 private fun packHelp(status: ServerData.ServerPackStatus) = when (status) {
-    ServerData.ServerPackStatus.ENABLED -> "Use the server's resource pack without asking."
-    ServerData.ServerPackStatus.DISABLED -> "Never use the server's resource pack."
-    ServerData.ServerPackStatus.PROMPT -> "Ask each time the server offers a resource pack."
+    ServerData.ServerPackStatus.ENABLED -> trp("Use the server's resource pack without asking.")
+    ServerData.ServerPackStatus.DISABLED -> trp("Never use the server's resource pack.")
+    ServerData.ServerPackStatus.PROMPT -> trp("Ask each time the server offers a resource pack.")
 }
 
 @Composable
@@ -371,8 +373,8 @@ private fun RowScope.DialogFooter(
     save: () -> Unit,
 ) {
     val unfocusable = Modifier.controllerFocusOnly()
-    if (canDelete) TextButton(text = "Delete", icon = LobbyIcons.TRASH, onClick = { form.confirmingDelete = true }, modifier = unfocusable, style = ControlStyle.Danger, size = ControlSize.Large, dangerColor = KitDangerColor)
+    if (canDelete) TextButton(text = trp("Delete"), icon = LobbyIcons.TRASH, onClick = { form.confirmingDelete = true }, modifier = unfocusable, style = ControlStyle.Danger, size = ControlSize.Large, dangerColor = KitDangerColor)
     Spacer(Modifier.weight(1f))
-    TextButton(text = "Cancel", onClick = onDismiss, modifier = unfocusable.widthIn(min = ButtonWidth), style = ControlStyle.Secondary, size = ControlSize.Large)
-    TextButton(text = "Save", onClick = save, modifier = unfocusable.widthIn(min = ButtonWidth), style = ControlStyle.Primary, size = ControlSize.Large, enabled = form.addressValid)
+    TextButton(text = trp("Cancel"), onClick = onDismiss, modifier = unfocusable.widthIn(min = ButtonWidth), style = ControlStyle.Secondary, size = ControlSize.Large)
+    TextButton(text = trp("Save"), onClick = save, modifier = unfocusable.widthIn(min = ButtonWidth), style = ControlStyle.Primary, size = ControlSize.Large, enabled = form.addressValid)
 }

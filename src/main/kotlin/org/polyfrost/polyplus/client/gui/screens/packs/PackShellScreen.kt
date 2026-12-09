@@ -2,6 +2,8 @@
 
 package org.polyfrost.polyplus.client.gui.screens.packs
 
+import org.polyfrost.polyplus.client.i18n.trp
+
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import com.mojang.blaze3d.platform.InputConstants
@@ -45,7 +47,7 @@ internal class PackShellScreen(shell: ScreenShell, parent: Screen?, private val 
             onDispose { if (PackDrops.active === session) PackDrops.active = null }
         }
         PackBody(session) { hasSelection ->
-            TextButton("Done", session::commit, style = ControlStyle.Primary, enabled = hasSelection)
+            TextButton(trp("Done"), session::commit, style = ControlStyle.Primary, enabled = hasSelection)
         }
     }
 }

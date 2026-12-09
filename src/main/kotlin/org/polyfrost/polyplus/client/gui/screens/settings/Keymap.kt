@@ -2,6 +2,8 @@
 
 package org.polyfrost.polyplus.client.gui.screens.settings
 
+import org.polyfrost.polyplus.client.i18n.trp
+
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -496,8 +498,8 @@ private fun KeyLegend(label: String, state: KeyState) {
 }
 
 private fun stateText(target: KeyTarget): String = when (target.state) {
-    KeyState.Free -> "Free. Nothing uses this key yet."
-    KeyState.Conflict -> "Some of these clash"
+    KeyState.Free -> trp("Free. Nothing uses this key yet.")
+    KeyState.Conflict -> trp("Some of these clash")
     KeyState.Bound -> if (target.rows.size == 1) "Used by 1 key bind" else "Used by ${target.rows.size} key binds"
 }
 
@@ -537,9 +539,9 @@ private fun KeyTooltipCard(target: KeyTarget) {
         }
         Text(
             when {
-                selected -> "Click to show every key bind again"
-                target.rows.isEmpty() -> "Click to filter the list to this key"
-                else -> "Click to show only these key binds"
+                selected -> trp("Click to show every key bind again")
+                target.rows.isEmpty() -> trp("Click to filter the list to this key")
+                else -> trp("Click to show only these key binds")
             },
             color = theme.textColorSecondary,
             style = theme.typography.caption,

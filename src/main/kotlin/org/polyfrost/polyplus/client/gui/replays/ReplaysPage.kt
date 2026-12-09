@@ -2,6 +2,8 @@
 
 package org.polyfrost.polyplus.client.gui.replays
 
+import org.polyfrost.polyplus.client.i18n.trp
+
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import org.polyfrost.design.ui.ExperimentalDesignUiApi
 import org.polyfrost.design.ui.components.ControlSize
@@ -96,10 +98,10 @@ private fun ReplaysHeader(view: ReplaysView, onBack: () -> Unit) {
         },
     ) {
         if (ReplayLibrary.failed && ReplayLibrary.entries.isNotEmpty()) {
-            TextButton(text = "Some replays didn't load. Try again", onClick = { ReplayLibrary.reload() }, style = ControlStyle.Secondary, size = ControlSize.Large)
+            TextButton(text = trp("Some replays didn't load. Try again"), onClick = { ReplayLibrary.reload() }, style = ControlStyle.Secondary, size = ControlSize.Large)
         }
         if (focus != null) {
-            TextButton(text = "Open folder", icon = FOLDER_ICON, onClick = { focus.openFolderSafely() }, style = ControlStyle.Secondary, size = ControlSize.Large)
+            TextButton(text = trp("Open folder"), icon = FOLDER_ICON, onClick = { focus.openFolderSafely() }, style = ControlStyle.Secondary, size = ControlSize.Large)
             TextButton(text = "Open ${focus.name}", icon = VIDEO_ICON, onClick = { focus.openBrowserSafely() }, style = ControlStyle.Secondary, size = ControlSize.Large)
         } else {
             providers.forEach { provider ->
@@ -120,13 +122,13 @@ private fun ReplaysBody(
 ) {
     val entries = ReplayLibrary.entries
     when {
-        entries.isEmpty() && (ReplayLibrary.loading || !ReplayLibrary.loaded) -> EmptyState("Loading replays", modifier.panel())
-        entries.isEmpty() && ReplayLibrary.failed -> EmptyState("Couldn't load replays", modifier.panel(), "Your replay folder couldn't be read.") {
-            TextButton(text = "Try again", onClick = { ReplayLibrary.reload() }, style = ControlStyle.Primary, size = ControlSize.Large)
+        entries.isEmpty() && (ReplayLibrary.loading || !ReplayLibrary.loaded) -> EmptyState(trp("Loading replays"), modifier.panel())
+        entries.isEmpty() && ReplayLibrary.failed -> EmptyState(trp("Couldn't load replays"), modifier.panel(), trp("Your replay folder couldn't be read.")) {
+            TextButton(text = trp("Try again"), onClick = { ReplayLibrary.reload() }, style = ControlStyle.Primary, size = ControlSize.Large)
         }
-        entries.isEmpty() -> EmptyState("No replays yet", modifier.panel(), "Start recording from the pause menu.") {
+        entries.isEmpty() -> EmptyState(trp("No replays yet"), modifier.panel(), trp("Start recording from the pause menu.")) {
             view.provider(ReplayLibrary.providers)?.let { provider ->
-                TextButton(text = "Open folder", icon = FOLDER_ICON, onClick = { provider.openFolderSafely() }, style = ControlStyle.Primary, size = ControlSize.Large)
+                TextButton(text = trp("Open folder"), icon = FOLDER_ICON, onClick = { provider.openFolderSafely() }, style = ControlStyle.Primary, size = ControlSize.Large)
             }
         }
         else -> {
@@ -135,7 +137,7 @@ private fun ReplaysBody(
             when {
                 visible.isNotEmpty() -> ReplayGrid(visible, selected, onSelect, onWatch, modifier)
                 view.narrowed -> NoMatchState("replays", ReplayLibrary.providers.firstOrNull { it.id == view.providerId }?.name, view.query, modifier.panel())
-                else -> EmptyState("No other replays", modifier.panel(), "Your latest replay is above.")
+                else -> EmptyState(trp("No other replays"), modifier.panel(), trp("Your latest replay is above."))
             }
         }
     }

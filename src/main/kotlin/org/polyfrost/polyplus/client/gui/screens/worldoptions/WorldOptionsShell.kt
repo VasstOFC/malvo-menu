@@ -2,6 +2,8 @@
 
 package org.polyfrost.polyplus.client.gui.screens.worldoptions
 
+import org.polyfrost.polyplus.client.i18n.trp
+
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -92,12 +94,12 @@ internal class WorldOptionsShell(shell: ScreenShell, parent: Screen?, private va
             }
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 if (rules) {
-                    TextButton("Back", ::leave, style = ControlStyle.Ghost, size = ControlSize.Large)
+                    TextButton(trp("Back"), ::leave, style = ControlStyle.Ghost, size = ControlSize.Large)
                 } else {
-                    TextButton("Cancel", ::back, style = ControlStyle.Ghost, size = ControlSize.Large)
+                    TextButton(trp("Cancel"), ::back, style = ControlStyle.Ghost, size = ControlSize.Large)
                 }
                 Spacer(Modifier.weight(1f))
-                TextButton("Apply", ::applyOrAsk, style = ControlStyle.Primary, size = ControlSize.Large, enabled = session.dirty && session.valid)
+                TextButton(trp("Apply"), ::applyOrAsk, style = ControlStyle.Primary, size = ControlSize.Large, enabled = session.dirty && session.valid)
             }
         }
     }

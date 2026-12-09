@@ -2,6 +2,8 @@
 
 package org.polyfrost.polyplus.client.gui
 
+import org.polyfrost.polyplus.client.i18n.trp
+
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
@@ -145,11 +147,11 @@ private fun EmojiPickerPanel(onPick: (String) -> Unit) {
                     verticalArrangement = Arrangement.spacedBy(2.dp),
                 ) {
                     if (query.isBlank() && recents.isNotEmpty()) {
-                        item(span = { GridItemSpan(maxLineSpan) }) { SectionHeader("Recently used") }
+                        item(span = { GridItemSpan(maxLineSpan) }) { SectionHeader(trp("Recently used")) }
                         items(recents, key = { "recent-${it.glyph}" }) { entry ->
                             EmojiCell(entry, onHover = { hovered = it }, onClick = { pick(entry) })
                         }
-                        item(span = { GridItemSpan(maxLineSpan) }) { SectionHeader("All emoji") }
+                        item(span = { GridItemSpan(maxLineSpan) }) { SectionHeader(trp("All emoji")) }
                     }
                     items(results, key = { it.glyph }) { entry ->
                         EmojiCell(entry, onHover = { hovered = it }, onClick = { pick(entry) })
@@ -168,7 +170,7 @@ private fun EmojiPickerPanel(onPick: (String) -> Unit) {
                 EmojiGlyph(preview.glyph, Modifier.size(16.dp))
                 Text(":${preview.alias}:", color = SocialTextSecondary, style = PolyTheme.current.typography.small, maxLines = 1, softWrap = false)
             } else {
-                Text("Pick an emoji", color = SocialTextSecondary, style = PolyTheme.current.typography.small, maxLines = 1, softWrap = false)
+                Text(trp("Pick an emoji"), color = SocialTextSecondary, style = PolyTheme.current.typography.small, maxLines = 1, softWrap = false)
             }
         }
     }

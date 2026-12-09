@@ -1,5 +1,7 @@
 package org.polyfrost.polyplus.client.gui.screens.settings
 
+import org.polyfrost.polyplus.client.i18n.trp
+
 //? if > 1.8.9 {
 import net.minecraft.client.gui.screens.Screen
 //?} else {
@@ -71,10 +73,10 @@ internal object GeneralOptions {
         val volumes = listOfNotNull(row(o.getSoundSourceOptionInstance(SoundSource.MASTER), wide = true)) +
             SoundSource.entries.filter { it != SoundSource.MASTER }.mapNotNull { row(o.getSoundSourceOptionInstance(it)) }
         return listOf(
-            GeneralSection(SettingSection("Volume", volumes), soundTweaksActions(parent)),
-            GeneralSection(SettingSection("Output", listOfNotNull(row(o.soundDevice()), row(o.directionalAudio()), row(o.showSubtitles())))),
+            GeneralSection(SettingSection(trp("Volume"), volumes), soundTweaksActions(parent)),
+            GeneralSection(SettingSection(trp("Output"), listOfNotNull(row(o.soundDevice()), row(o.directionalAudio()), row(o.showSubtitles())))),
             //? if >= 1.21.11 {
-            GeneralSection(SettingSection("Music", listOfNotNull(row(o.musicFrequency()), row(o.musicToast())))),
+            GeneralSection(SettingSection(trp("Music"), listOfNotNull(row(o.musicFrequency()), row(o.musicToast())))),
             //?}
         )
     }
@@ -154,7 +156,7 @@ internal object GeneralOptions {
             GeneralSection(SettingSection(text("options.online.friends.header"), friends), listOf(xbox)),
             GeneralSection(SettingSection(text("options.online.servers.header"), listOfNotNull(row(o.allowServerListing())))),
             GeneralSection(SettingSection(text("options.online.realms.header"), listOfNotNull(row(o.realmsNotifications())))),
-            GeneralSection(SettingSection("Privacy", emptyList()), listOf(telemetry)),
+            GeneralSection(SettingSection(trp("Privacy"), emptyList()), listOf(telemetry)),
         )
     }
 
@@ -226,9 +228,9 @@ internal object GeneralOptions {
             telemetryAllowed,
         ) { parent()?.let { SettingsRoutes.pass(TelemetryInfoScreen(it, options)) } }
         return listOf(
-            GeneralSection(SettingSection("Servers", listOfNotNull(row(o.allowServerListing())))),
-            GeneralSection(SettingSection("Realms", listOfNotNull(row(o.realmsNotifications())))),
-            GeneralSection(SettingSection("Privacy", emptyList()), listOf(telemetry)),
+            GeneralSection(SettingSection(trp("Servers"), listOfNotNull(row(o.allowServerListing())))),
+            GeneralSection(SettingSection(trp("Realms"), listOfNotNull(row(o.realmsNotifications())))),
+            GeneralSection(SettingSection(trp("Privacy"), emptyList()), listOf(telemetry)),
         )
     }
     *///?}
@@ -256,7 +258,7 @@ internal object GeneralOptions {
     fun save() = SettingsLegacyOptions.save()
 
     fun sections(category: SettingsCategory, parent: () -> Screen?): List<GeneralSection> = when (category) {
-        SettingsCategory.Sound -> listOf(GeneralSection(SettingSection("Volume", SettingsLegacyOptions.soundRows()), soundTweaksActions(parent)))
+        SettingsCategory.Sound -> listOf(GeneralSection(SettingSection(trp("Volume"), SettingsLegacyOptions.soundRows()), soundTweaksActions(parent)))
         SettingsCategory.Mouse -> listOf(section("Movement", SettingsLegacyOptions.rows(GameOptions.Option.SENSITIVITY, GameOptions.Option.INVERT_MOUSE)))
         SettingsCategory.Chat -> listOf(
             section(

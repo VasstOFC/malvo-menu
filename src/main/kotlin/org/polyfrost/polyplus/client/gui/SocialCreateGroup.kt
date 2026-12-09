@@ -2,6 +2,8 @@
 
 package org.polyfrost.polyplus.client.gui
 
+import org.polyfrost.polyplus.client.i18n.trp
+
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -44,10 +46,10 @@ internal fun CreateGroupDialog(friends: List<Friend>, onCreate: (name: String, m
 
     ModalDialog(
         onDismiss,
-        title = { DialogTitle("New Group") },
+        title = { DialogTitle(trp("New Group")) },
         buttonLayout = DialogButtonLayout.Fill,
         buttons = {
-            TextButton(text = "Cancel", icon = SOCIAL_ASSETS + "x-close.svg", onClick = onDismiss, modifier = Modifier.weight(1f), size = ControlSize.Large)
+            TextButton(text = trp("Cancel"), icon = SOCIAL_ASSETS + "x-close.svg", onClick = onDismiss, modifier = Modifier.weight(1f), size = ControlSize.Large)
             TextButton(
                 text = "Create",
                 icon = SOCIAL_ASSETS + "user-plus-01.svg",
@@ -68,7 +70,7 @@ internal fun CreateGroupDialog(friends: List<Friend>, onCreate: (name: String, m
             maxLength = 32,
             fontSize = 14.sp,
         )
-        SectionHeader("Members")
+        SectionHeader(trp("Members"))
         if (friends.isEmpty()) {
             DialogHint("Add some friends first", Modifier.height(120.dp))
         } else {

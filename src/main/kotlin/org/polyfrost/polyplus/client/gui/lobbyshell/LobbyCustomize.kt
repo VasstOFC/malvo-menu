@@ -2,6 +2,8 @@
 
 package org.polyfrost.polyplus.client.gui.lobbyshell
 
+import org.polyfrost.polyplus.client.i18n.trp
+
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.ExperimentalFoundationApi
@@ -130,13 +132,13 @@ internal fun CustomizePanel(lobby: LobbyShell) {
 private fun HomePage(lobby: LobbyShell, state: CustomizeState) {
     val party by PartyRepository.party.collectAsState()
     PanelPageColumn(scroll = state.homeScroll) {
-        PanelSection("Scene", divider = false) { SceneSection(lobby, state) }
+        PanelSection(trp("Scene"), divider = false) { SceneSection(lobby, state) }
         AmbienceSection(state)
         TimeSection(state)
         EffectsSection()
         if (PartyScene.isMember(party)) PartySection()
         PanelSection(null) {
-            DrillRow("package-01", "Widgets", null, { state.open(CustomizePage.Widgets) })
+            DrillRow("package-01", trp("Widgets"), null, { state.open(CustomizePage.Widgets) })
         }
     }
 }
@@ -200,7 +202,7 @@ private fun AmbienceSection(state: CustomizeState) {
             enabled = playing && music != LobbyMusic.MINECRAFT,
             valueText = { "${it.roundToInt()}%" },
         )
-        DrillRow("headphones-02", "Music", music.toString(), { state.open(CustomizePage.Music) })
+        DrillRow("headphones-02", trp("Music"), music.toString(), { state.open(CustomizePage.Music) })
     }
 }
 
@@ -214,7 +216,7 @@ private fun TimeSection(state: CustomizeState) {
         }
     }
     val options = remember { TIME_ORDER + LobbyTime.entries.filterNot { it in TIME_ORDER } }
-    PanelSection("Time of day") {
+    PanelSection(trp("Time of day")) {
         Segmented(
             options,
             time,
@@ -226,7 +228,7 @@ private fun TimeSection(state: CustomizeState) {
             label = ::timeLabel,
             columns = 3,
         )
-        DrillRow("play-circle", "Opening animation", PolyPlusLobbyConfig.lobbyReveal.toString(), { state.open(CustomizePage.Reveal) })
+        DrillRow("play-circle", trp("Opening animation"), PolyPlusLobbyConfig.lobbyReveal.toString(), { state.open(CustomizePage.Reveal) })
     }
 }
 
@@ -239,7 +241,7 @@ private fun EffectsSection() {
             effects = PolyPlusLobbyConfig.lobbyEffects
         }
     }
-    PanelSection("Effects") {
+    PanelSection(trp("Effects")) {
         Segmented(
             LobbyEffects.entries,
             effects,
@@ -255,22 +257,22 @@ private fun EffectsSection() {
 
 private fun effectsHint(effects: LobbyEffects): String = when (effects) {
     LobbyEffects.AUTO -> "Using ${LobbySky.effects.toString().lowercase()} effects on your graphics card"
-    LobbyEffects.FULL -> "Blur, glow and depth of field at full quality"
-    LobbyEffects.REDUCED -> "Lighter blur and depth of field for a smoother lobby"
-    LobbyEffects.OFF -> "Plain scene with no post-processing"
+    LobbyEffects.FULL -> trp("Blur, glow and depth of field at full quality")
+    LobbyEffects.REDUCED -> trp("Lighter blur and depth of field for a smoother lobby")
+    LobbyEffects.OFF -> trp("Plain scene with no post-processing")
 }
 
 private fun timeLabel(time: LobbyTime): String = when (time) {
-    LobbyTime.CAPTURED -> "As captured"
-    LobbyTime.THEME -> "Match theme"
-    LobbyTime.REAL -> "Real time"
+    LobbyTime.CAPTURED -> trp("As captured")
+    LobbyTime.THEME -> trp("Match theme")
+    LobbyTime.REAL -> trp("Real time")
     else -> time.toString()
 }
 
 @Composable
 private fun PartySection() {
     val keepOwn = PartyScene.keepOwnBackdrop
-    PanelSection("Party") {
+    PanelSection(trp("Party")) {
         PanelToggle(
             "Keep my own backdrop",
             keepOwn,

@@ -2,6 +2,8 @@
 
 package org.polyfrost.polyplus.client.gui.replays
 
+import org.polyfrost.polyplus.client.i18n.trp
+
 import org.polyfrost.design.ui.ExperimentalDesignUiApi
 import org.polyfrost.polyplus.client.gui.lobbyshell.DangerTag
 import org.polyfrost.design.ui.components.ControlDefaults
@@ -63,8 +65,8 @@ internal const val VIDEO_ICON = SOCIAL_ASSETS + "video-recorder.svg"
 internal const val FOLDER_ICON = SOCIAL_ASSETS + "link-external-01.svg"
 
 internal fun replayMenuItems(entry: ReplayEntry, onWatch: (ReplayEntry) -> Unit): List<MenuAction> = listOfNotNull(
-    MenuAction("Watch", icon = VIDEO_ICON, enabled = entry.playable, onClick = { onWatch(entry) }),
-    MenuAction("Show in folder", icon = FOLDER_ICON, onClick = { entry.provider.openFolderSafely() }),
+    MenuAction(trp("Watch"), icon = VIDEO_ICON, enabled = entry.playable, onClick = { onWatch(entry) }),
+    MenuAction(trp("Show in folder"), icon = FOLDER_ICON, onClick = { entry.provider.openFolderSafely() }),
     MenuAction("Open ${entry.provider.name}", icon = VIDEO_ICON, onClick = { entry.provider.openBrowserSafely() }).takeIf { ReplayLibrary.providers.size > 1 },
 )
 
@@ -138,7 +140,7 @@ internal fun ReplayCard(entry: ReplayEntry, selected: Boolean, onSelect: (Replay
                     entry.world?.takeIf { it.isNotBlank() }?.let { Text(it, color = PolyTheme.current.mutedText, style = PolyTheme.current.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false) }
                     Text(entry.metaText(), color = PolyTheme.current.mutedText, style = PolyTheme.current.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
                 }
-                TextButton(text = "Watch", onClick = { onWatch(entry) }, style = ControlStyle.Primary, size = ControlSize.Large, enabled = entry.playable)
+                TextButton(text = trp("Watch"), onClick = { onWatch(entry) }, style = ControlStyle.Primary, size = ControlSize.Large, enabled = entry.playable)
             }
         }
         ReplayTags(entry, Modifier.padding(10.dp))
@@ -171,7 +173,7 @@ internal fun LatestReplayStrip(entry: ReplayEntry, selected: Boolean, onSelect: 
 internal fun ReplayDetailsPanel(entry: ReplayEntry?, onWatch: (ReplayEntry) -> Unit, modifier: Modifier) {
     Column(modifier.panel().padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         if (entry == null) {
-            EmptyState("No replay selected", Modifier.fillMaxSize(), "Select a replay to see its details.")
+            EmptyState(trp("No replay selected"), Modifier.fillMaxSize(), trp("Select a replay to see its details."))
             return@Column
         }
         ReplayThumb(entry, StripThumbWidth * 4, StripThumbHeight * 4)
@@ -180,17 +182,17 @@ internal fun ReplayDetailsPanel(entry: ReplayEntry?, onWatch: (ReplayEntry) -> U
             entry.world?.takeIf { it.isNotBlank() }?.let { Text(it, color = PolyTheme.current.mutedText, style = PolyTheme.current.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false) }
         }
         Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            entry.lengthText?.let { DetailRow("Length", it) }
-            DetailRow("Recorded", entry.fullDateText)
-            DetailRow("Size", entry.sizeText)
-            DetailRow("Recorded with", entry.provider.name)
+            entry.lengthText?.let { DetailRow(trp("Length"), it) }
+            DetailRow(trp("Recorded"), entry.fullDateText)
+            DetailRow(trp("Size"), entry.sizeText)
+            DetailRow(trp("Recorded with"), entry.provider.name)
         }
         if (!entry.playable || !entry.warning.isNullOrBlank()) Text(entry.problem, color = SocialDangerText, style = PolyTheme.current.typography.small, maxLines = 4, overflow = TextOverflow.Ellipsis)
         Spacer(Modifier.weight(1f))
         Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            TextButton(text = "Watch", icon = VIDEO_ICON, onClick = { onWatch(entry) }, modifier = Modifier.fillMaxWidth(), style = ControlStyle.Primary, size = ControlSize.Large, enabled = entry.playable)
+            TextButton(text = trp("Watch"), icon = VIDEO_ICON, onClick = { onWatch(entry) }, modifier = Modifier.fillMaxWidth(), style = ControlStyle.Primary, size = ControlSize.Large, enabled = entry.playable)
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                TextButton(text = "Show in folder", icon = FOLDER_ICON, onClick = { entry.provider.openFolderSafely() }, modifier = Modifier.weight(1f), style = ControlStyle.Secondary, size = ControlSize.Large)
+                TextButton(text = trp("Show in folder"), icon = FOLDER_ICON, onClick = { entry.provider.openFolderSafely() }, modifier = Modifier.weight(1f), style = ControlStyle.Secondary, size = ControlSize.Large)
                 TextButton(text = "Open ${entry.provider.name}", icon = VIDEO_ICON, onClick = { entry.provider.openBrowserSafely() }, modifier = Modifier.weight(1f), style = ControlStyle.Secondary, size = ControlSize.Large)
             }
         }

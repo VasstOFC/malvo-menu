@@ -2,6 +2,8 @@
 
 package org.polyfrost.polyplus.client.gui
 
+import org.polyfrost.polyplus.client.i18n.trp
+
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -46,10 +48,10 @@ internal fun InviteToGroupDialog(friends: List<Friend>, onInvite: (String) -> Un
     var invited by remember { mutableStateOf(setOf<String>()) }
     ModalDialog(
         onDismiss,
-        title = { DialogTitle("Invite Friends") },
+        title = { DialogTitle(trp("Invite Friends")) },
         buttonLayout = DialogButtonLayout.Fill,
         buttons = {
-            TextButton(text = "Done", icon = SOCIAL_ASSETS + "x-close.svg", onClick = onDismiss, modifier = Modifier.weight(1f), style = ControlStyle.Primary, size = ControlSize.Large)
+            TextButton(text = trp("Done"), icon = SOCIAL_ASSETS + "x-close.svg", onClick = onDismiss, modifier = Modifier.weight(1f), style = ControlStyle.Primary, size = ControlSize.Large)
         },
     ) {
         if (friends.isEmpty()) {

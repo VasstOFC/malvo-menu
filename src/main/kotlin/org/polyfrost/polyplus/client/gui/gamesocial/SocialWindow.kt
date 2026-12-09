@@ -2,6 +2,8 @@
 
 package org.polyfrost.polyplus.client.gui.gamesocial
 
+import org.polyfrost.polyplus.client.i18n.trp
+
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -451,8 +453,8 @@ private fun DetailPane(
                 Modifier.fillMaxWidth().height(64.dp).padding(horizontal = 24.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                PanelTitle("Blocked", Modifier.weight(1f))
-                IconButton(icon = LobbyIcons.CLOSE, contentDescription = "Close", onClick = { window.blockedOpen = false }, modifier = Modifier.size(34.dp), tint = PolyTheme.current.textColor, tooltipPlacement = TooltipPlacement.BelowStart)
+                PanelTitle(trp("Blocked"), Modifier.weight(1f))
+                IconButton(icon = LobbyIcons.CLOSE, contentDescription = trp("Close"), onClick = { window.blockedOpen = false }, modifier = Modifier.size(34.dp), tint = PolyTheme.current.textColor, tooltipPlacement = TooltipPlacement.BelowStart)
             }
             Divider()
             BlockedList(state, snapshot, Modifier.fillMaxWidth().weight(1f))
@@ -467,7 +469,7 @@ private fun DetailPane(
             offlineReason = "Reconnecting".takeIf { reconnecting },
             actions = { group -> HeaderAction(window, state, snapshot, detail.thread, group) },
             trailing = {
-                if (!layout.singlePane) IconButton(icon = LobbyIcons.CLOSE, contentDescription = "Close chat", onClick = { SocialChatLink.close() }, modifier = Modifier.size(34.dp), tint = PolyTheme.current.textColor, tooltipPlacement = TooltipPlacement.BelowStart)
+                if (!layout.singlePane) IconButton(icon = LobbyIcons.CLOSE, contentDescription = trp("Close chat"), onClick = { SocialChatLink.close() }, modifier = Modifier.size(34.dp), tint = PolyTheme.current.textColor, tooltipPlacement = TooltipPlacement.BelowStart)
             },
         )
         else -> OverviewPane(WindowHost, state, snapshot, invites, window::showVoice, modifier)
@@ -492,7 +494,7 @@ private fun RowScope.HeaderAction(window: SocialWindowState, state: SocialPageSt
 
 @Composable
 private fun InviteGroupButton(group: GroupSummary) {
-    TextButton(text = "Invite to world", onClick = { SocialHosting.inviteGroup(group, ChatIdentity.selfId()) }, modifier = Modifier, style = ControlStyle.Primary, size = ControlSize.Large)
+    TextButton(text = trp("Invite to world"), onClick = { SocialHosting.inviteGroup(group, ChatIdentity.selfId()) }, modifier = Modifier, style = ControlStyle.Primary, size = ControlSize.Large)
 }
 
 @Composable

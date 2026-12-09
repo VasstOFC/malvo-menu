@@ -2,6 +2,8 @@
 
 package org.polyfrost.polyplus.client.gui.lobbysocial
 
+import org.polyfrost.polyplus.client.i18n.trp
+
 import androidx.compose.ui.text.style.TextOverflow
 import org.polyfrost.design.ui.ExperimentalDesignUiApi
 import androidx.compose.foundation.background
@@ -59,10 +61,10 @@ internal fun ReplyFilterButton(filter: SpecialChatResponses.Filter, scanning: Bo
     IconButton(
         icon = SOCIAL_ASSETS + if (scanning) "loading-02.svg" else "check-circle.svg",
         contentDescription = when {
-            scanning -> "Checking replies..."
-            filter == SpecialChatResponses.Filter.Awaiting -> "Showing chats awaiting a reply"
-            filter == SpecialChatResponses.Filter.Responded -> "Showing chats that replied"
-            else -> "Filter by whether they replied"
+            scanning -> trp("Checking replies...")
+            filter == SpecialChatResponses.Filter.Awaiting -> trp("Showing chats awaiting a reply")
+            filter == SpecialChatResponses.Filter.Responded -> trp("Showing chats that replied")
+            else -> trp("Filter by whether they replied")
         },
         onClick = onClick,
         modifier = Modifier.size(34.dp),
@@ -158,7 +160,7 @@ internal fun ThreadRow(thread: SocialThread, selected: Boolean, menu: () -> List
 internal fun Roster(state: SocialPageState, people: List<SocialPerson>, modifier: Modifier, paging: ListPaging? = null) {
     if (people.isEmpty()) {
         FillWhenEmpty(paging)
-        EmptyState("No friends match that filter", modifier)
+        EmptyState(trp("No friends match that filter"), modifier)
         return
     }
     ScrollFade(modifier.padding(horizontal = 12.dp), 0.dp, paging = paging) { RosterSections(state, people) }
@@ -225,7 +227,7 @@ internal fun RequestList(state: SocialPageState, snapshot: SocialSnapshot, modif
     val paging = state.paging(snapshot, true, SocialList.Incoming, SocialList.Outgoing)
     if (requests.isEmpty()) {
         FillWhenEmpty(paging)
-        EmptyState(if (state.query.isBlank()) "No friend requests" else "No requests match that search", modifier)
+        EmptyState(if (state.query.isBlank()) trp("No friend requests") else trp("No requests match that search"), modifier)
         return
     }
     ScrollFade(modifier.padding(12.dp), 0.dp, paging = paging) {
@@ -237,7 +239,7 @@ internal fun RequestList(state: SocialPageState, snapshot: SocialSnapshot, modif
             ) {
                 PersonHead(request.person, 32.dp)
                 Text(request.person.name, modifier = Modifier.width(NameColumn), style = PolyTheme.current.typography.body.copy(fontWeight = FontWeight.Medium), maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
-                Text(if (request.incoming) "Wants to be friends" else "Request sent", modifier = Modifier.weight(1f), color = PolyTheme.current.mutedText, style = PolyTheme.current.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+                Text(if (request.incoming) trp("Wants to be friends") else trp("Request sent"), modifier = Modifier.weight(1f), color = PolyTheme.current.mutedText, style = PolyTheme.current.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
                 RequestActions(state, request)
             }
         }
@@ -245,13 +247,13 @@ internal fun RequestList(state: SocialPageState, snapshot: SocialSnapshot, modif
 }
 
 internal fun requestMenuItems(state: SocialPageState, request: SocialRequest): List<MenuAction> = if (request.incoming) {
-    listOf(MenuAction("Accept", { state.source.accept(request) }), MenuAction("Decline", { state.source.dismiss(request) }))
+    listOf(MenuAction(trp("Accept"), { state.source.accept(request) }), MenuAction(trp("Decline"), { state.source.dismiss(request) }))
 } else {
-    listOf(MenuAction("Cancel request", { state.source.dismiss(request) }))
+    listOf(MenuAction(trp("Cancel request"), { state.source.dismiss(request) }))
 }
 
 internal fun blockedMenuItems(state: SocialPageState, person: SocialPerson): List<MenuAction> =
-    listOf(MenuAction("Unblock", { state.source.unblock(person) }))
+    listOf(MenuAction(trp("Unblock"), { state.source.unblock(person) }))
 
 @Composable
 private fun RowScope.RequestActions(state: SocialPageState, request: SocialRequest) {
@@ -272,7 +274,7 @@ internal fun BlockedList(state: SocialPageState, snapshot: SocialSnapshot, modif
     val paging = state.paging(snapshot, true, SocialList.Blocked)
     if (blocked.isEmpty()) {
         FillWhenEmpty(paging)
-        EmptyState(if (state.query.isBlank()) "You haven't blocked anyone" else "No blocked players match that search", modifier)
+        EmptyState(if (state.query.isBlank()) trp("You haven't blocked anyone") else trp("No blocked players match that search"), modifier)
         return
     }
     ScrollFade(modifier.padding(12.dp), 0.dp, paging = paging) {

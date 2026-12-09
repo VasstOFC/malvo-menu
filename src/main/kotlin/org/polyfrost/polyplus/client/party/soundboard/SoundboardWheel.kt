@@ -2,6 +2,8 @@
 
 package org.polyfrost.polyplus.client.party.soundboard
 
+import org.polyfrost.polyplus.client.i18n.trp
+
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -92,16 +94,16 @@ object SoundboardKeybind {
                     label = sound.name,
                     icon = if (on) STOP_ICON else PLAY_ICON,
                     detail = when {
-                        on -> "Let go to stop it"
-                        sending -> "Let go to play it for your party"
-                        else -> "Only you'll hear this"
+                        on -> trp("Let go to stop it")
+                        sending -> trp("Let go to play it for your party")
+                        else -> trp("Only you'll hear this")
                     },
                 )
             }
         }
         val subtitle = when {
-            !voice.inVoice -> "Join voice so your party hears it"
-            !sending -> "Your party can't hear sounds right now"
+            !voice.inVoice -> trp("Join voice so your party hears it")
+            !sending -> trp("Your party can't hear sounds right now")
             total > 1 -> "Page ${page + 1} of $total · Scroll for more"
             else -> null
         }

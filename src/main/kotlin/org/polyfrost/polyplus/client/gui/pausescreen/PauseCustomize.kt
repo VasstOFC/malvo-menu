@@ -2,6 +2,8 @@
 
 package org.polyfrost.polyplus.client.gui.pausescreen
 
+import org.polyfrost.polyplus.client.i18n.trp
+
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
@@ -135,8 +137,8 @@ internal fun PauseCustomizePanel(screen: OneClientPauseScreen, modifier: Modifie
     ScrollContainer(scroll, modifier.blockPointer().width(PANEL_WIDTH).heightIn(max = popupMaxHeight()).pauseGlass(16.dp), scrollbar = false) {
         Column(Modifier.fillMaxWidth().padding(8.dp)) {
             Row(Modifier.fillMaxWidth().padding(start = ROW_PADDING), verticalAlignment = Alignment.CenterVertically) {
-                Text(text = "Customize", modifier = Modifier.weight(1f), color = theme.textColor, style = theme.typography.heading)
-                IconButton(icon = "close", contentDescription = "Close", onClick = close, tooltip = null)
+                Text(text = trp("Customize"), modifier = Modifier.weight(1f), color = theme.textColor, style = theme.typography.heading)
+                IconButton(icon = "close", contentDescription = trp("Close"), onClick = close, tooltip = null)
             }
             sections.forEach { section ->
                 SectionTitle(section.title)

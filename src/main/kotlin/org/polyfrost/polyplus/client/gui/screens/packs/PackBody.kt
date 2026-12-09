@@ -2,6 +2,8 @@
 
 package org.polyfrost.polyplus.client.gui.screens.packs
 
+import org.polyfrost.polyplus.client.i18n.trp
+
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.VectorConverter
@@ -202,9 +204,9 @@ internal fun PackBody(session: PackSession, modifier: Modifier = Modifier, trail
                     path,
                     availableLines,
                     when {
-                        filtering -> "No packs match."
-                        path.isNotEmpty() -> "This folder is empty. Drag packs here to move them in."
-                        else -> "Every pack is in use."
+                        filtering -> trp("No packs match.")
+                        path.isNotEmpty() -> trp("This folder is empty. Drag packs here to move them in.")
+                        else -> trp("Every pack is in use.")
                     },
                     view,
                     Modifier.weight(1f),
@@ -246,29 +248,29 @@ private fun PackColumn(side: PackSide, path: String, lines: List<PackLine>, empt
         Row(Modifier.fillMaxWidth().padding(start = 4.dp).height(ControlSize.Compact.height), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
             if (side == PackSide.Available && view.foldered) {
                 if (path.isNotEmpty()) {
-                    IconButton("left-arrow", "Back", { session.folder = PackFolders.parentOf(path) }, size = ControlSize.Compact)
+                    IconButton("left-arrow", trp("Back"), { session.folder = PackFolders.parentOf(path) }, size = ControlSize.Compact)
                 }
                 Breadcrumbs(path, view, Modifier.weight(1f))
             } else {
-                Text(if (side == PackSide.Available) "Available" else "Selected", Modifier.weight(1f), color = theme.textColor, style = theme.typography.bodyMedium, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+                Text(if (side == PackSide.Available) trp("Available") else trp("Selected"), Modifier.weight(1f), color = theme.textColor, style = theme.typography.bodyMedium, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
             }
             if (pickedHere.isNotEmpty()) {
                 Text("${pickedHere.size} picked", color = theme.mutedText, style = theme.typography.small, maxLines = 1, softWrap = false)
                 if (side == PackSide.Available) {
-                    IconButton("right-arrow", "Turn on picked packs", { session.transfer(side, pickedHere) }, size = ControlSize.Compact)
+                    IconButton("right-arrow", trp("Turn on picked packs"), { session.transfer(side, pickedHere) }, size = ControlSize.Compact)
                 } else {
-                    IconButton("left-arrow", "Turn off picked packs", { session.transfer(side, pickedHere) }, size = ControlSize.Compact)
+                    IconButton("left-arrow", trp("Turn off picked packs"), { session.transfer(side, pickedHere) }, size = ControlSize.Compact)
                 }
             } else {
                 Text(items.size.toString(), color = theme.mutedText, style = theme.typography.small, maxLines = 1, softWrap = false)
             }
             if (side == PackSide.Available) {
                 if (view.foldered && PackFolders.canAddFolder(path)) {
-                    IconButton("plus", "New folder", { session.dialog = PackDialog.NewFolder(path, emptyList()) }, size = ControlSize.Compact)
+                    IconButton("plus", trp("New folder"), { session.dialog = PackDialog.NewFolder(path, emptyList()) }, size = ControlSize.Compact)
                 }
-                IconButton("select-all", "Turn on every pack shown", { session.transfer(side, items.filter { it.canSelect }.map { it.id }) }, size = ControlSize.Compact, enabled = items.any { it.canSelect })
+                IconButton("select-all", trp("Turn on every pack shown"), { session.transfer(side, items.filter { it.canSelect }.map { it.id }) }, size = ControlSize.Compact, enabled = items.any { it.canSelect })
             } else {
-                IconButton("x-circle", "Turn off every pack shown", { session.transfer(side, items.filter { it.canUnselect }.map { it.id }) }, size = ControlSize.Compact, enabled = items.any { it.canUnselect })
+                IconButton("x-circle", trp("Turn off every pack shown"), { session.transfer(side, items.filter { it.canUnselect }.map { it.id }) }, size = ControlSize.Compact, enabled = items.any { it.canUnselect })
             }
         }
         val shape = PolyTheme.shape(14.dp)
@@ -444,7 +446,7 @@ private fun PackCard(item: PackItem, side: PackSide, visible: List<String>, view
             }
             if (item.server || !item.compatible) {
                 Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                    if (item.server) Badge("From server")
+                    if (item.server) Badge(trp("From server"))
                     if (!item.compatible) Badge(item.warning, tone = BadgeTone.Warning)
                 }
             }
@@ -459,14 +461,14 @@ private fun PackActions(item: PackItem, side: PackSide, visible: List<String>, v
     val configurable = remember(item.id, session.revision) { session.optionsFor(item) }
     var open by remember { mutableStateOf(false) }
     Row(verticalAlignment = Alignment.CenterVertically) {
-        if (configurable) IconButton("settings", "Pack options", { if (interactive) session.openOptions(item) })
+        if (configurable) IconButton("settings", trp("Pack options"), { if (interactive) session.openOptions(item) })
         if (item.selected) {
-            IconButton("minus", "Turn off", { if (interactive) session.unselect(item) }, enabled = item.canUnselect)
+            IconButton("minus", trp("Turn off"), { if (interactive) session.unselect(item) }, enabled = item.canUnselect)
         } else {
-            IconButton("plus", "Turn on", { if (interactive) session.select(item) }, enabled = item.canSelect)
+            IconButton("plus", trp("Turn on"), { if (interactive) session.select(item) }, enabled = item.canSelect)
         }
         Box {
-            IconButton("dots-vertical", "More actions", { if (interactive) open = !open }, active = open, tooltip = if (open || !interactive) null else "More actions")
+            IconButton("dots-vertical", trp("More actions"), { if (interactive) open = !open }, active = open, tooltip = if (open || !interactive) null else trp("More actions"))
             if (interactive) {
                 DropdownMenu(open, { open = false }, if (open) packMenu(item, side, visible, view) else emptyList(), placement = Placement.BelowEnd)
             }
@@ -487,36 +489,36 @@ private fun packMenu(item: PackItem, side: PackSide, visible: List<String>, view
         if (item.selected) {
             add(MenuAction(if (many) "Turn off ${groupItems.size} packs" else "Turn off", { session.unselect(groupItems.map { it.id }) }, icon = "minus", enabled = groupItems.any { it.canUnselect }, shortcutHint = "Enter"))
             if (!many) {
-                add(MenuAction("Move to top", { session.moveToTop(item) }, icon = "up", enabled = item.canMoveUp))
-                add(MenuAction("Move to bottom", { session.moveToBottom(item) }, icon = "down", enabled = item.canMoveDown))
+                add(MenuAction(trp("Move to top"), { session.moveToTop(item) }, icon = "up", enabled = item.canMoveUp))
+                add(MenuAction(trp("Move to bottom"), { session.moveToBottom(item) }, icon = "down", enabled = item.canMoveDown))
             }
         } else {
             add(MenuAction(if (many) "Turn on ${groupItems.size} packs" else "Turn on", { session.request(PackPlacement(groupItems.map { it.id }, null, false)) }, icon = "plus", enabled = groupItems.any { it.canSelect }, shortcutHint = "Enter"))
         }
-        if (!many && session.optionsFor(item)) add(MenuAction("Options", { session.openOptions(item) }, icon = "settings"))
+        if (!many && session.optionsFor(item)) add(MenuAction(trp("Options"), { session.openOptions(item) }, icon = "settings"))
         val files = groupItems.filter { it.file != null }
         val outside = session.foldersEnabled && files.isEmpty() && groupItems.any { it.external }
         if (outside) {
             add(MenuSeparator)
-            add(MenuAction("Show in folder", {}, icon = "external-link", enabled = false, disabledReason = OUTSIDE_REASON))
-            add(MenuAction("Move to folder", {}, icon = "move", enabled = false, disabledReason = OUTSIDE_REASON))
+            add(MenuAction(trp("Show in folder"), {}, icon = "external-link", enabled = false, disabledReason = OUTSIDE_REASON))
+            add(MenuAction(trp("Move to folder"), {}, icon = "move", enabled = false, disabledReason = OUTSIDE_REASON))
             add(MenuSeparator)
-            add(MenuAction("Delete", {}, icon = "trash", danger = true, enabled = false, disabledReason = OUTSIDE_REASON))
+            add(MenuAction(trp("Delete"), {}, icon = "trash", danger = true, enabled = false, disabledReason = OUTSIDE_REASON))
         }
         if (session.foldersEnabled && files.isNotEmpty()) {
             add(MenuSeparator)
-            if (!many) add(MenuAction("Show in folder", { session.showInFolder(item) }, icon = "external-link"))
+            if (!many) add(MenuAction(trp("Show in folder"), { session.showInFolder(item) }, icon = "external-link"))
             val ids = files.map { it.id }
             val here = files.map { it.folder }.toSet()
             val destinations = buildList<MenuEntry> {
-                if (here != setOf("")) add(MenuAction("Main pack folder", { session.movePacks(ids, "") }, icon = "folder"))
+                if (here != setOf("")) add(MenuAction(trp("Main pack folder"), { session.movePacks(ids, "") }, icon = "folder"))
                 session.folders.allPaths(view.everything).filter { here != setOf(it) && PackFolders.canHoldPacks(it) }.forEach { path ->
                     add(MenuAction(path, { session.movePacks(ids, path) }, icon = "folder"))
                 }
                 if (isNotEmpty()) add(MenuSeparator)
-                add(MenuAction("New folder", { session.dialog = PackDialog.NewFolder(session.folder, ids) }, icon = "plus", enabled = PackFolders.canAddFolder(session.folder), disabledReason = PackFolders.TOO_DEEP))
+                add(MenuAction(trp("New folder"), { session.dialog = PackDialog.NewFolder(session.folder, ids) }, icon = "plus", enabled = PackFolders.canAddFolder(session.folder), disabledReason = PackFolders.TOO_DEEP))
             }
-            add(MenuAction("Move to folder", {}, icon = "move", children = destinations))
+            add(MenuAction(trp("Move to folder"), {}, icon = "move", children = destinations))
         }
         val deletable = groupItems.filter { it.deletable }
         if (deletable.isNotEmpty()) {
@@ -530,14 +532,14 @@ private fun folderMenu(folder: PackFolder, view: PackView): List<MenuEntry> {
     val session = view.session
     val ids = folder.packs.filter { it.canSelect }.map { it.id }
     return buildList {
-        add(MenuAction("Open", { session.folder = folder.path }, icon = "folder"))
-        add(MenuAction("Turn on every pack", { session.transfer(PackSide.Available, ids) }, icon = "plus", enabled = ids.isNotEmpty()))
+        add(MenuAction(trp("Open"), { session.folder = folder.path }, icon = "folder"))
+        add(MenuAction(trp("Turn on every pack"), { session.transfer(PackSide.Available, ids) }, icon = "plus", enabled = ids.isNotEmpty()))
         add(MenuSeparator)
-        add(MenuAction("New folder inside", { session.dialog = PackDialog.NewFolder(folder.path, emptyList()) }, icon = "plus", enabled = PackFolders.canAddFolder(folder.path), disabledReason = PackFolders.TOO_DEEP))
-        add(MenuAction("Rename", { session.dialog = PackDialog.RenameFolder(folder.path) }, icon = "text-input"))
-        session.folders.dir(folder.path)?.let { dir -> add(MenuAction("Show in folder", { PackFiles.reveal(dir) }, icon = "external-link")) }
+        add(MenuAction(trp("New folder inside"), { session.dialog = PackDialog.NewFolder(folder.path, emptyList()) }, icon = "plus", enabled = PackFolders.canAddFolder(folder.path), disabledReason = PackFolders.TOO_DEEP))
+        add(MenuAction(trp("Rename"), { session.dialog = PackDialog.RenameFolder(folder.path) }, icon = "text-input"))
+        session.folders.dir(folder.path)?.let { dir -> add(MenuAction(trp("Show in folder"), { PackFiles.reveal(dir) }, icon = "external-link")) }
         add(MenuSeparator)
-        add(MenuAction("Delete", { session.deleteFolder(folder) }, icon = "trash", danger = true))
+        add(MenuAction(trp("Delete"), { session.deleteFolder(folder) }, icon = "trash", danger = true))
     }
 }
 
@@ -604,7 +606,7 @@ private fun FolderCard(folder: PackFolder, view: PackView, interactive: Boolean)
             Text(folder.name, color = theme.textColor, style = theme.typography.body, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
             val enabled = folder.enabled
             val summary = when {
-                folder.packs.isEmpty() -> "Empty"
+                folder.packs.isEmpty() -> trp("Empty")
                 enabled == 0 -> packCount(folder.packs.size)
                 else -> "${packCount(folder.packs.size)}, $enabled on"
             }
@@ -617,7 +619,7 @@ private fun FolderCard(folder: PackFolder, view: PackView, interactive: Boolean)
             )
         }
         Box {
-            IconButton("dots-vertical", "More actions", { if (interactive) open = !open }, active = open, tooltip = if (open || !interactive) null else "More actions")
+            IconButton("dots-vertical", trp("More actions"), { if (interactive) open = !open }, active = open, tooltip = if (open || !interactive) null else trp("More actions"))
             if (interactive) DropdownMenu(open, { open = false }, if (open) folderMenu(folder, view) else emptyList(), placement = Placement.BelowEnd)
         }
         Box(Modifier.size(PackIconSize - 8.dp), contentAlignment = Alignment.Center) {
@@ -802,7 +804,7 @@ private fun PackDialogs(session: PackSession) {
             { session.dialog = null },
             subtitle = when {
                 dialog.moving.isNotEmpty() -> "The ${if (dialog.moving.size == 1) "pack moves" else "packs move"} into the new folder."
-                dialog.parent.isEmpty() -> "Creates a folder in your pack folder."
+                dialog.parent.isEmpty() -> trp("Creates a folder in your pack folder.")
                 else -> "Creates a folder inside ${PackFolders.nameOf(dialog.parent)}."
             },
             placeholder = "Folder name",
