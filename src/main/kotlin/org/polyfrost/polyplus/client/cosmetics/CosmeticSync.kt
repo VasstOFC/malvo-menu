@@ -20,6 +20,7 @@ import org.polyfrost.oneconfig.api.event.v1.events.TickEvent
 import org.polyfrost.oneconfig.api.event.v1.events.WorldEvent
 import org.polyfrost.oneconfig.api.ui.v1.ExperimentalOneConfigUiApi
 import org.polyfrost.oneconfig.api.ui.v1.OneConfigUI
+import org.polyfrost.polyplus.client.CosmeticSwitch
 import org.polyfrost.polyplus.client.PolyPlusBadge
 import org.polyfrost.polyplus.client.PolyPlusClient
 import org.polyfrost.polyplus.client.PolyPlusCosmeticsConfig
@@ -1009,7 +1010,7 @@ object CosmeticSync {
     //?}
 
     private fun subscribePlayers(players: Iterable<String>): Result<Unit> {
-        if (!org.polyfrost.polyplus.client.CosmeticSwitch.ENABLED) return Result.success(Unit)
+        if (!CosmeticSwitch.ENABLED) return Result.success(Unit)
         val added = ArrayList<String>()
         var dropped = 0
         for (player in players.mapNotNull(::normalizePlayerUuid)) {
