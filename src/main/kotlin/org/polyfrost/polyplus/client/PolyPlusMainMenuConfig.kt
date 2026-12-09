@@ -37,12 +37,8 @@ object PolyPlusMainMenuConfig : Config(
     @JvmStatic @Include
     var lastSeenNewsMillis = 0L
 
+    // Fixed to the lobby: switching back to the default menus is no longer offered.
     @JvmStatic
-    @Dropdown(
-        title = "Main Menu",
-        description = "Choose which main menu the game starts on.",
-        options = ["Lobby", "OneClient v1", "Vanilla"],
-    )
     var mainMenu: MainMenuChoice = MainMenuChoice.LOBBY
 
     @JvmStatic
@@ -192,10 +188,6 @@ object PolyPlusMainMenuConfig : Config(
 
         addDependency("mainMenuBackground", "Main Menu") {
             if (mainMenu == MainMenuChoice.POLYPLUS) Display.SHOWN else Display.DISABLED
-        }
-
-        addCallback("mainMenu") {
-            if (mainMenu != MainMenuChoice.LOBBY) LobbyScene.stop()
         }
 
         addDependency("customPanorama", "Custom Panorama is unavailable") {
