@@ -1009,6 +1009,7 @@ object CosmeticSync {
     //?}
 
     private fun subscribePlayers(players: Iterable<String>): Result<Unit> {
+        if (!org.polyfrost.polyplus.client.CosmeticSwitch.ENABLED) return Result.success(Unit)
         val added = ArrayList<String>()
         var dropped = 0
         for (player in players.mapNotNull(::normalizePlayerUuid)) {

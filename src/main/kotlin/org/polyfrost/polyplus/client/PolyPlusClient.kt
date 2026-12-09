@@ -228,8 +228,6 @@ object PolyPlusClient {
         //? if > 1.8.9
         step("wavey capes compat") { WaveyCapesCompat.register() }
 
-        //? if >= 1.21.1 || = 1.8.9
-        step("early init CosmeticSync") { CosmeticSync.earlyInitialize() }
         step("early init FriendsRepository") { FriendsRepository.earlyInitialize() }
         step("early init GroupsRepository") { GroupsRepository.earlyInitialize() }
         // global chat is disabled for now
@@ -251,13 +249,6 @@ object PolyPlusClient {
                 LOGGER.info("Connected to PolyPlus WebSocket server.")
 
                 SCOPE.launch {
-                    PolyConnection.sendPacket(ServerboundPacket.GetActiveCosmetics(ClientPlatform.localPlayerUuid().toString()))
-                    CosmeticSync.syncPetPreferences()
-                    //? if >= 1.21.1 || = 1.8.9
-                    CosmeticSync.resubscribeVisiblePlayers()
-                    if (Minecraft.getInstance().player != null) {
-                        refreshCosmetics()
-                    }
 
                     FriendsRepository.refreshAll()
                     GroupsRepository.refreshGroups()
@@ -272,7 +263,6 @@ object PolyPlusClient {
         step("session accounts") { SessionAccounts.capture() }
         step("play sessions") { PlaySessions.initialize() }
 
-        step("cosmetics prefetch") { refreshCosmetics() }
         step("commands") { PolyPlusCommands.register() }
         step("host world") { HostWorldManager.registerLanPublishHook() }
         //? if >= 1.21.11
@@ -287,23 +277,25 @@ object PolyPlusClient {
         SCOPE.launch {
             runSuspendCatching { PolyAuthorization.reset() }
 
-            runCatching {
-                CosmeticCatalog.reset()
-                CosmeticAssetCache.reset()
+            if (CosmeticSwitch.ENABLED) {
+                runCatching {
+                    CosmeticCatalog.reset()
+                    CosmeticAssetCache.reset()
+                }
+                runCatching { DiscoveredBonuses.syncAccount() }
             }
-            runCatching { DiscoveredBonuses.syncAccount() }
 
             runCatching { PolyConnection.reconnect() }
             runCatching { P2PSessionManager.reconnect() }
             runCatching { FeaturedServers.refresh(force = true) }
 
-            refreshCosmeticsInternal()
+            if (CosmeticSwitch.ENABLED) refreshCosmeticsInternal()
         }
     }
 
     // Refetches cosmetics without wiping auth or caches
     fun refreshCosmetics() {
-        if (!PrivacyConsent.allowsOnlineServices()) return
+        if (!CosmeticSwitch.ENABLED || !PrivacyConsent.allowsOnlineServices()) return
         if (!cosmeticsRefreshInProgress.compareAndSet(false, true)) {
             cosmeticsRefreshQueued.set(true)
             return
@@ -321,7 +313,7 @@ object PolyPlusClient {
 
     // Covers a command running before the join refresh finishes
     fun refreshCosmeticsIfNeeded() {
-        if (!PrivacyConsent.allowsOnlineServices()) return
+        if (!CosmeticSwitch.ENABLED || !PrivacyConsent.allowsOnlineServices()) return
         if (CosmeticCatalog.ownedIds().isNotEmpty() || CosmeticCatalog.allDefinitions().isNotEmpty()) {
             CosmeticLoadProgress.markLoaded()
             return
