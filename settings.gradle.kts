@@ -41,9 +41,9 @@ dependencyResolutionManagement {
 
 stonecutter.create(rootProject) {
     // Per-version dependencies live in stonecutter.properties.toml
-    val mcVersions = listOf("1.21.1", "1.21.11", "26.1", "26.2", "26.3")
+    val mcVersions = listOf("26.3")
     versions(mcVersions.associateBy { "$it-fabric" })
-    version("1.8.9-ornithe", "1.8.9")
+    // version("1.8.9-ornithe", "1.8.9")  // disabled — build only 26.3 for now
     vcsVersion = "26.3-fabric"
 }
 
